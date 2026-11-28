@@ -6,6 +6,8 @@ sem perder o cliente nem esgotar a equipe.
 
 **Jogar agora:** https://delmonaco-tech.github.io/sprint-office/
 
+**Relatório do trabalho:** [PDF](docs/relatorio-sprint-office.pdf) · [texto](docs/relatorio-sprint-office.md)
+
 ## Como executar
 
 - **Online:** abra o link acima em qualquer navegador, no computador ou no celular.
