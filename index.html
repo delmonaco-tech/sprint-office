@@ -1,0 +1,1279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sprint Office</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+/* Layout: HUD no topo; palco com o escritório isométrico (canvas) à esquerda e o painel de decisões à direita; empilha no celular.
+   Cor: azul de escritório como acento; verde, âmbar e vermelho só para estado (entregue, atenção, defeito). */
+:root{
+  --bg:#ECEFF3; --panel:#FFFFFF; --soft:#F2F4F7; --ink:#17202B; --muted:#576274; --line:#D2D8E1;
+  --acc:#2C59CF; --acc-ink:#FFFFFF; --acc-soft:#E2E9FB;
+  --ok:#1C7C44; --ok-soft:#DFF2E6; --warn:#946500; --warn-soft:#FFF0C7; --bad:#BB2E3A; --bad-soft:#FBE3E5;
+  --scene:#D7DEE8;
+  --f-pixel:"Pixelify Sans",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,-apple-system,sans-serif;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10151C; --panel:#18202A; --soft:#1F2833; --ink:#E6EBF2; --muted:#9AA6B7; --line:#2C3645;
+    --acc:#8CA9FF; --acc-ink:#0D1220; --acc-soft:#1F2A47;
+    --ok:#63CF93; --ok-soft:#15301F; --warn:#F0C24B; --warn-soft:#3A2E0E; --bad:#FF8A93; --bad-soft:#3B1B1F;
+    --scene:#1A2230; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10151C; --panel:#18202A; --soft:#1F2833; --ink:#E6EBF2; --muted:#9AA6B7; --line:#2C3645;
+  --acc:#8CA9FF; --acc-ink:#0D1220; --acc-soft:#1F2A47;
+  --ok:#63CF93; --ok-soft:#15301F; --warn:#F0C24B; --warn-soft:#3A2E0E; --bad:#FF8A93; --bad-soft:#3B1B1F;
+  --scene:#1A2230; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto;padding-block:16px 40px;display:grid;gap:14px}
+h2{font-family:var(--f-pixel);font-weight:700;font-size:1.5rem;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+ul{margin:0;padding-left:1.2em;display:grid;gap:5px}
+button{font:inherit}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* HUD */
+.hud{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.brand svg{flex:none}
+.brand b{font-family:var(--f-pixel);font-size:1.4rem;letter-spacing:.02em;display:block;line-height:1.1}
+.brand small{display:block;color:var(--muted);font-size:.8rem;line-height:1.25}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stat{display:grid;gap:3px;min-width:92px;background:var(--soft);border-radius:8px;padding:6px 10px}
+.stat span{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.stat b{font-family:var(--f-pixel);font-size:1.05rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.meter{height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--acc)}
+.meter.good i{background:var(--ok)}.meter.mid i{background:var(--warn)}.meter.low i{background:var(--bad)}
+.btn-rules{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+.btn-rules:hover{border-color:var(--acc)}
+.rules{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;display:grid;gap:10px;font-size:.95rem}
+
+/* Palco */
+.stage{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:14px;align-items:start}
+.scenewrap{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);background:var(--scene);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;aspect-ratio:560/400;max-width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 12px;font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);background:var(--panel)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:11px;height:9px;border-radius:2px;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:14px;min-width:0}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ph{display:grid;gap:4px}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.hint{font-size:.88rem;color:var(--muted)}
+.msg{background:var(--warn-soft);border:1px solid var(--warn);border-radius:8px;padding:8px 12px;font-size:.93rem}
+.msg.info{background:var(--acc-soft);border-color:var(--acc)}
+.msg.good{background:var(--ok-soft);border-color:var(--ok)}
+.goal{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:.93rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* Radar */
+.radar{width:150px;height:125px;flex:none}
+.radar .rg{fill:none;stroke:var(--muted);stroke-opacity:.4;stroke-width:1}
+.radar .rq{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.radar .rd{fill:none;stroke:var(--bad);stroke-width:2}
+.radar text{fill:var(--muted);font-size:9.5px;font-family:var(--f-body)}
+
+/* Candidatos */
+.cands{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.cand{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:6px;background:var(--panel);justify-items:start}
+.cand.on{border-color:var(--acc);background:var(--acc-soft)}
+.cand .radar{justify-self:center}
+.cand .nm{display:flex;align-items:center;gap:6px;font-weight:700}
+.lvls{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* Equipe */
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mate{background:var(--soft);border-radius:10px;padding:8px 10px;display:grid;gap:3px;font-size:.84rem;min-width:0;align-content:start}
+.mate.abs{opacity:.6}
+.mate .nm{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.92rem}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.mate .sk{color:var(--muted);font-size:.78rem;overflow-wrap:anywhere}
+.mate .ld.over{color:var(--bad);font-weight:700}
+.summary{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.9rem;background:var(--soft);border-radius:8px;padding:8px 12px}
+
+/* Demandas */
+.tks{display:grid;gap:10px}
+.tk{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:8px;background:var(--panel)}
+.tk.acc{background:var(--acc-soft);border-color:var(--acc)}
+.tk.rw{border-style:dashed}
+.tk-h{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tk-h b{margin-right:auto}
+.tag{font-size:.74rem;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap;background:var(--panel)}
+.tag.ok{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.tag.warn{color:var(--warn);border-color:var(--warn);background:var(--warn-soft)}
+.tag.bad{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+.tag.acc{color:var(--acc);border-color:var(--acc);background:var(--panel)}
+.tk-d{font-size:.9rem;color:var(--muted)}
+.tk-d q{font-style:italic;color:var(--ink)}
+.odds{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.odds .pct{display:grid;gap:2px;min-width:0}
+.odds .pct b{font-family:var(--f-pixel);font-size:1.7rem;line-height:1}
+.odds .pct b.hi{color:var(--ok)}.odds .pct b.md{color:var(--warn)}.odds .pct b.lo{color:var(--bad)}
+.odds ul{list-style:none;padding:0;gap:2px;font-size:.8rem;color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.b{font-size:.88rem;padding:6px 11px;border-radius:8px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.b:hover:not(:disabled){border-color:var(--acc)}
+.b.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.b:disabled{opacity:.45;cursor:not-allowed}
+.go{justify-self:start;font-size:1rem;font-weight:700;padding:10px 20px;border-radius:10px;border:0;background:var(--acc);color:var(--acc-ink);cursor:pointer}
+.go:hover{filter:brightness(1.08)}
+.cc{font-style:normal;font-size:.7rem;font-weight:700;letter-spacing:.02em;padding:1px 6px;border-radius:4px;background:var(--acc-soft);color:var(--acc);white-space:nowrap}
+
+/* Registros */
+.log{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.log li{display:grid;grid-template-columns:7.4rem minmax(0,1fr);gap:10px;align-items:start;font-size:.92rem}
+.log .ccs{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:4px;vertical-align:middle}
+.st{font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 6px;border-radius:4px;text-align:center;background:var(--soft);color:var(--muted)}
+.st.ok,.st.up{background:var(--ok-soft);color:var(--ok)}
+.st.caught,.st.warn{background:var(--warn-soft);color:var(--warn)}
+.st.bug,.st.bad{background:var(--bad-soft);color:var(--bad)}
+.st.info,.st.rh,.st.cost{background:var(--acc-soft);color:var(--acc)}
+.dice{font-family:var(--f-pixel);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kpis div{background:var(--soft);border-radius:8px;padding:8px;display:grid;text-align:center}
+.kpis b{font-family:var(--f-pixel);font-size:1.4rem;font-variant-numeric:tabular-nums}
+.kpis span{font-size:.72rem;color:var(--muted)}
+
+/* Escolhas */
+.choice{display:grid;gap:8px}
+.grp{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:6px}
+.opt{text-align:left;display:grid;gap:4px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc);background:var(--acc-soft)}
+.opt:disabled{opacity:.5;cursor:not-allowed}
+.opt .t{font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.opt small{color:var(--muted);font-size:.86rem}
+
+/* Diagnóstico e fim */
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.86rem}
+.formula .f{background:var(--soft);border-radius:6px;padding:4px 9px}
+.formula .op{color:var(--muted);font-weight:700}
+.tblw{overflow-x:auto}
+table.dg{width:100%;border-collapse:collapse;font-size:.88rem}
+.dg th,.dg td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.dg th{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dg small{color:var(--muted)}
+.dg td.c{text-align:center;white-space:nowrap}
+.dg.end{min-width:720px}
+.dg.end th{white-space:nowrap}
+.dg.end td:last-child{min-width:10rem}
+.y{color:var(--ok);font-weight:700}.n{color:var(--bad);font-weight:700}
+.lad{display:flex;gap:5px;align-items:flex-end;height:70px}
+.lad div{flex:1;border-radius:4px 4px 2px 2px;background:var(--line);display:grid;place-items:end center;font-family:var(--f-pixel);font-size:.85rem;color:var(--muted);padding-bottom:3px}
+.lad div.on{background:var(--acc);color:var(--acc-ink)}
+.lad div.next{outline:2px dashed var(--acc);outline-offset:-2px;color:var(--acc);background:transparent}
+.box{border-radius:10px;padding:12px 14px;background:var(--soft);display:grid;gap:6px;font-size:.93rem}
+.box.win{background:var(--ok-soft)}
+.box.lose{background:var(--bad-soft)}
+.checks{list-style:none;padding:0}
+.checks li::before{content:"✗ ";color:var(--bad);font-weight:700}
+.checks li.ok::before{content:"✓ ";color:var(--ok)}
+footer{font-size:.8rem;color:var(--muted);text-align:center}
+
+@media (max-width:980px){
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .scenewrap{position:static}
+}
+@media (max-width:520px){
+  .crew{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .log li{grid-template-columns:minmax(0,1fr);gap:3px}
+  .st{justify-self:start}
+  .stat{min-width:0;flex:1 1 40%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hud">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3 31 10 17 17 3 10Z" fill="#7FA3F5"/><path d="M3 10 17 17v14L3 24Z" fill="#2C59CF"/><path d="M31 10 17 17v14l14-7Z" fill="#1D3E96"/></svg>
+      <div><b>Sprint Office</b><small>Melhoria de processos com MR-MPS-SW</small></div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <button class="btn-rules" id="btnRules" type="button" aria-expanded="false" aria-controls="rules">Regras</button>
+  </header>
+  <section class="rules" id="rules" hidden></section>
+  <div class="stage">
+    <div class="scenewrap" id="sceneWrap">
+      <canvas id="scene" role="img" aria-label="Escritório em visão isométrica com a equipe, o quadro de tarefas e o quadro de maturidade MR-MPS-SW"></canvas>
+      <div class="legend" aria-label="Legenda do quadro de tarefas">
+        <span><i style="background:#F6D365"></i>a fazer</span>
+        <span><i style="background:#7FB2F0"></i>fazendo</span>
+        <span><i style="background:#7ED69B"></i>entregue</span>
+        <span><i style="background:#F4A259"></i>pego na revisão</span>
+        <span><i style="background:#EF6B73"></i>defeito no cliente</span>
+        <span><i style="background:#B79CED"></i>retrabalho</span>
+      </div>
+    </div>
+    <section class="panel" id="panel" aria-label="Decisões do sprint"></section>
+  </div>
+  <p class="sr" id="status" role="status" aria-live="polite"></p>
+  <footer id="foot">Jogo educativo da disciplina Qualidade de Software. O nível mostrado é um diagnóstico interno inspirado no Guia Geral MPS de Software:2024 (SOFTEX), não uma avaliação oficial.</footer>
+</div>
+
+<script>
+'use strict';
+// ==== INICIO REGRAS ====
+// Regras do jogo. Este bloco não desenha nada: só guarda o estado (S) e aplica as decisões.
+
+// ---------- Configuração (números para o grupo validar) ----------
+const SPRINTS = 5;           // partida curta: 5 sprints
+const META = 55;             // satisfação mínima do cliente para vencer (calibrada por simulação)
+const BUDGET = 270;          // orçamento da equipe: soma do custo por hora das 3 pessoas
+const SEED = 2026;           // semente do modo demonstração (sorteio reproduzível)
+const AXES = ['Frontend', 'Backend', 'API', 'Autenticação', 'Dados'];
+const AX_SHORT = {Frontend:'Front', Backend:'Back', API:'API', 'Autenticação':'Aut.', Dados:'Dados'};
+
+// Candidatos: nível de 1 a 5 em cada especialidade e custo por hora (mais habilidade, mais caro).
+const CANDIDATES = {
+  Ana:   {rate:90,  perfil:'Frontend forte e Backend bom',  lv:{Frontend:4, Backend:3, API:2, 'Autenticação':1, Dados:1}},
+  Bruno: {rate:80,  perfil:'Especialista em API',           lv:{Frontend:1, Backend:2, API:4, 'Autenticação':1, Dados:2}},
+  Carla: {rate:80,  perfil:'Especialista em dados',         lv:{Frontend:2, Backend:1, API:1, 'Autenticação':2, Dados:4}},
+  Diego: {rate:105, perfil:'Backend e segurança, sênior',   lv:{Frontend:1, Backend:4, API:3, 'Autenticação':4, Dados:1}},
+  Elis:  {rate:95,  perfil:'Generalista',                   lv:{Frontend:3, Backend:2, API:2, 'Autenticação':2, Dados:3}}
+};
+const CANDS = Object.keys(CANDIDATES);
+
+// Demandas: o que cada uma exige (1 ou 2 especialidades, nível 1 a 4).
+// vg = como o cliente pede (vago); cl = requisito esclarecido (REQ 1).
+const POOL = [
+  {nm:'Tela de login',        req:{'Autenticação':3, Frontend:2}, vg:'Quero um login seguro e fácil.', cl:'E-mail e senha, bloqueio após 5 tentativas e mensagem de erro clara.'},
+  {nm:'Relatório mensal',     req:{Dados:3},                    vg:'Preciso de um relatório completo.', cl:'Vendas por mês e por loja, exportável em CSV.'},
+  {nm:'Cadastro de clientes', req:{Frontend:3},                 vg:'Um cadastro simples de clientes.', cl:'Nome, CPF e e-mail; CPF validado; campos obrigatórios marcados.'},
+  {nm:'Carrinho de compras',  req:{Frontend:3, Backend:2},      vg:'O carrinho tem que ser rápido.', cl:'Adicionar e remover itens com o total atualizado em até 1 segundo.'},
+  {nm:'API de pagamentos',    req:{API:3, 'Autenticação':2},    vg:'Integrar com pagamento.', cl:'Cobrança por cartão no gateway contratado, com retorno aprovado ou recusado.'},
+  {nm:'Painel de métricas',   req:{Dados:3, Frontend:2},        vg:'Um painel bonito com tudo.', cl:'Três gráficos: vendas do dia, ticket médio e pedidos por status.'},
+  {nm:'Busca de produtos',    req:{Backend:3, Dados:2},         vg:'A busca precisa achar tudo.', cl:'Busca por nome e categoria, ignorando acentos, 20 resultados por página.'},
+  {nm:'Notificações',         req:{Backend:2, API:2},           vg:'Avisar o cliente das coisas.', cl:'E-mail quando o pedido mudar para enviado ou entregue.'},
+  {nm:'Exportar PDF',         req:{Backend:2},                  vg:'Dar para baixar em PDF.', cl:'Botão que gera o PDF do pedido com logo, itens e total.'},
+  {nm:'Perfil do usuário',    req:{Frontend:2},                 vg:'Uma página de perfil moderna.', cl:'Editar nome, foto e telefone, salvando com confirmação.'},
+  {nm:'Recuperar senha',      req:{'Autenticação':2, Backend:2}, vg:'O esqueci a senha tem que funcionar.', cl:'Link de redefinição por e-mail, válido por 30 minutos.'},
+  {nm:'Chat de suporte',      req:{API:3, Frontend:1},          vg:'Um chat para falar com a gente.', cl:'Widget que abre chamado no sistema de suporte com o histórico da conversa.'}
+];
+
+// Melhorias da retrospectiva. Cada processo do MR-MPS-SW muda uma regra do jogo.
+const IMP = {
+  GPR:{nm:'Plano de sprint', grp:'G', ref:'GPR 4 · GPR 6 · GPR 11 · GPR 14', ef:'Mostra a carga de cada pessoa contra as horas disponíveis e a estimativa de custo do sprint, e avisa quando o plano é inviável.'},
+  REQ:{nm:'Checklist de requisitos', grp:'G', ref:'REQ 1 · REQ 4 · REQ 5', ef:'Esclarecer requisito vago e analisar o impacto de uma mudança passam a custar 0h.'},
+  CAP:{nm:'Plano de capacitação', grp:'G', ref:'CAP 1 · CAP 2', ef:'Cada pessoa sobe 1 nível na especialidade que você escolher, e a chance de aprender ao entregar acima do próprio nível sobe de 30% para 50%.'},
+  VV: {nm:'Revisão por pares', grp:'F', ref:'VV 1 a VV 4', ef:'A revisão passa a pegar 100% dos defeitos (antes, 70%).'},
+  MED:{nm:'Medição do processo', grp:'F', ref:'MED 1 a MED 5', ef:'Mostra a chance de sucesso de cada pessoa em cada demanda antes de você atribuir.'},
+  GCO:{nm:'Gerência de configuração', grp:'F', ref:'GCO 1 a GCO 4', ef:'Com baseline e controle de versões, defeito no cliente vira 1h de retrabalho (antes, 2h) e mudança sem análise deixa de somar risco.'},
+  RH: {nm:'Gestão de pessoas', grp:'RH', ref:'MR-MPS-RH · GPE 7 a 9', ef:'Sobrecarga tira metade da moral, a recuperação dobra e moral baixa deixa de reduzir as horas.'},
+  EXTRA:{nm:'Hora extra no próximo sprint', grp:'X', ref:'atalho, não é processo', ef:'+1h para cada pessoa no próximo sprint, paga a 1,5×, e −15 de moral para todos no fim dele.'}
+};
+const G_PROCS = ['GPR', 'REQ', 'CAP'];
+const F_PROCS = ['VV', 'MED', 'GCO'];
+const PROC_NAME = {GPR:'Gerência de Projetos', REQ:'Engenharia de Requisitos', CAP:'Capacitação', VV:'Verificação e Validação', MED:'Medição', GCO:'Gerência de Configuração'};
+const EVID = {
+  GPR:'Ninguém planejado acima das horas disponíveis (plano viável).',
+  REQ:'Requisitos vagos esclarecidos e mudanças analisadas antes de executar.',
+  CAP:'Ninguém trabalha mais de 1 nível abaixo do exigido (aprender fazendo, com preparo).'
+};
+
+// ---------- Sorteio ----------
+// Modo normal: Math.random. Modo demonstração: gerador com semente fixa, mesma partida toda vez.
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let RNG = Math.random;
+const rnd = n => Math.floor(RNG() * n);
+const d100 = () => 1 + rnd(100);                     // dado de 100 faces: 1 a 100
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const k = rnd(i + 1); [a[i], a[k]] = [a[k], a[i]]; } return a; };
+
+let S;                      // estado da partida
+let onChange = () => {};    // a interface troca esta função para redesenhar o painel
+
+function init(demo = false) {
+  RNG = demo ? mulberry32(SEED) : Math.random;
+  const late = shuffle(['change', 'absence']);
+  S = {
+    demo, n:1, phase:'intro', team:[],
+    lv:Object.fromEntries(CANDS.map(p => [p, {...CANDIDATES[p].lv}])),
+    moral:Object.fromEntries(CANDS.map(p => [p, 80])),
+    sat:0, satStart:0, imp:[], extraNext:false, extraNow:false, extraUsed:0,
+    rw:[], tk:[], absent:null, recycle:{}, recycleNext:{},
+    events:{2:'change', 3:'absence', 4:late[0], 5:late[1]},   // eventos fixos ajudam na demonstração
+    evType:null, evDone:false, ev:null,
+    msg:'', pre:[], log:[], out:[], overSnap:{}, hist:[], est:0, costTotal:0,
+    gEver:false, gActive:false, gFirst:false, diag:null, burn:false,
+    st:{ok:0, caught:0, bug:0, ups:0, recic:0}, causes:{}, train:{}
+  };
+  onChange();
+}
+
+const team = () => S.team;
+const has = k => S.imp.includes(k);
+const present = () => team().filter(p => p !== S.absent);
+const accepted = () => S.tk.filter(o => o.acc);
+const T = id => S.tk.find(o => o.id === id);
+const rateOf = p => CANDIDATES[p].rate;
+const teamRate = () => team().reduce((s, p) => s + rateOf(p), 0);
+// Déficit: quanto falta, em níveis, para a pessoa atender ao que a demanda exige.
+const gaps = (o, p) => Object.entries(o.req).map(([ax, r]) => ({ax, d:r - S.lv[p][ax]})).filter(x => x.d > 0);
+const deficit = (o, p) => gaps(o, p).reduce((s, x) => s + x.d, 0);
+const fit = o => !o.rw && !!o.who && deficit(o, o.who) === 0;
+// Horas disponíveis no sprint (GPR 6): 3h, ou 2h com moral baixa, ou 1h em reciclagem; hora extra soma 1h.
+const baseHours = p => S.recycle[p] ? 1 : (S.moral[p] >= 50 || has('RH')) ? 3 : 2;
+const hoursOf = p => p === S.absent ? 0 : baseHours(p) + (S.extraNow ? 1 : 0);
+// Esforço de uma demanda: base; −1h para quem atende ao nível; +1h para esclarecer, analisar mudança ou revisar.
+const costOf = o => o.rw ? o.eff
+  : Math.max(1, o.eff + o.chg - (fit(o) ? 1 : 0))
+    + (o.vague && o.clar && !has('REQ') ? 1 : 0)
+    + (o.anal && !has('REQ') ? 1 : 0)
+    + (o.rev ? 1 : 0);
+const valueOf = o => o.rw ? 0 : o.val + (fit(o) ? 2 : 0);
+const loadOf = p => accepted().filter(o => o.who === p).reduce((s, o) => s + costOf(o), 0);
+const overloaded = p => loadOf(p) > hoursOf(p);
+const avgMoral = () => team().length ? Math.round(team().reduce((s, p) => s + S.moral[p], 0) / team().length) : 80;
+
+// Risco de defeito em pontos percentuais: cada falha de processo soma uma parcela.
+function riskParts(o) {
+  const parts = [{p: S.gActive ? 5 : 10, txt: S.gActive ? 'base com nível G' : 'base', cc:null}];
+  if (o.vague && !o.clar) parts.push({p:40, txt:'requisito vago não esclarecido', cc:'REQ 1'});
+  if (o.who && overloaded(o.who)) parts.push({p:25, txt:`${o.who} acima das horas disponíveis`, cc:'GPR 11'});
+  if (o.who) { const g = gaps(o, o.who), d = deficit(o, o.who); if (d > 0) parts.push({p:Math.min(30, 10 * d), txt:`déficit em ${g.map(x => `${AX_SHORT[x.ax]} (falta ${x.d})`).join(' e ')}`, cc:'CAP'}); }
+  if (o.chgBlind && !has('GCO')) parts.push({p:30, txt:'mudança aceita sem análise de impacto', cc:'REQ 5'});
+  return parts;
+}
+const riskPct = o => Math.min(95, riskParts(o).reduce((s, x) => s + x.p, 0));
+const successPct = o => 100 - riskPct(o);
+function successIf(o, p) { const prev = o.who; o.who = p; const s = successPct(o); o.who = prev; return s; }
+
+// Evidência de execução dos processos do nível G neste sprint.
+function evidence() {
+  const work = accepted().filter(o => !o.rw);
+  if (!work.length) return {GPR:false, REQ:false, CAP:false};
+  return {
+    GPR: present().every(p => !overloaded(p)),
+    REQ: work.every(o => !o.vague || o.clar) && !work.some(o => o.chgBlind),
+    CAP: work.every(o => gaps(o, o.who).every(g => g.d <= 1))   // nenhuma especialidade mais de 1 nível abaixo
+  };
+}
+
+// Custo (GPR 4): estimativa = horas planejadas × custo/hora + reciclagem (2h paradas).
+function costPlan() {
+  return present().reduce((s, p) => s + loadOf(p) * rateOf(p) + (S.recycle[p] ? 2 * rateOf(p) : 0), 0);
+}
+// Custo real: horas trabalhadas (inclui retrabalho) + 50% sobre as horas além das horas normais
+// da pessoa (hora extra e sobrecarga) + reciclagem.
+function costReal() {
+  const c = {horas:0, extra:0, recic:0};
+  present().forEach(p => {
+    const l = loadOf(p), r = rateOf(p);
+    c.horas += l * r; c.extra += Math.max(0, l - baseHours(p)) * r * .5; if (S.recycle[p]) c.recic += 2 * r;
+  });
+  c.total = Math.round(c.horas + c.extra + c.recic);
+  return c;
+}
+
+function newSprint() {
+  S.extraNow = S.extraNext; S.extraNext = false;
+  S.recycle = S.recycleNext; S.recycleNext = {};
+  S.absent = null; S.evDone = false; S.ev = null; S.pre = []; S.out = []; S.msg = '';
+  S.evType = S.events[S.n] || null;
+  S.satStart = S.sat;
+  S.tk = shuffle(POOL).slice(0, 5).map((t, i) => {
+    const eff = 1 + rnd(3);
+    return {id:`t${S.n}_${i}`, nm:t.nm, req:t.req, vg:t.vg, cl:t.cl, eff, val:eff * 2, vague:RNG() < .4,
+            clar:false, acc:false, who:null, rev:false, chg:0, anal:false, chgBlind:false, rw:false, status:'todo'};
+  });
+  S.rw.forEach((r, i) => S.tk.unshift({id:`r${S.n}_${i}`, nm:'Retrabalho: ' + r.nm, req:{}, eff:r.h, val:0, vague:false,
+            clar:false, acc:true, who:null, rev:false, chg:0, anal:false, chgBlind:false, rw:true, status:'todo'}));
+  S.rw = [];
+  S.phase = 'plan';
+}
+
+// ---- Montagem da equipe: 3 de 5 candidatos (MR-MPS-RH, GRC; GPR 6) ----
+function toggleCand(p) {
+  if (S.team.includes(p)) S.team = S.team.filter(x => x !== p);
+  else if (S.team.length >= 3) { S.msg = 'A equipe tem 3 pessoas. Tire alguém antes de escolher outra.'; return onChange(); }
+  else S.team.push(p);
+  S.msg = ''; onChange();
+}
+function confirmTeam() {
+  if (S.team.length !== 3) { S.msg = 'Escolha exatamente 3 pessoas.'; return onChange(); }
+  if (teamRate() > BUDGET) { S.msg = `Essa equipe custa R$ ${teamRate()}/h e o orçamento é R$ ${BUDGET}/h.`; return onChange(); }
+  newSprint(); onChange();
+}
+
+// ---- Planejamento (GPR 1, 4, 6, 11 · REQ 1 · VV) ----
+function accept(id) { const o = T(id); if (o.rw) return; o.acc = !o.acc; if (!o.acc) { o.who = null; o.rev = false; } S.msg = ''; onChange(); }
+function assign(id, p) { const o = T(id); if (p === S.absent) return; o.who = o.who === p ? null : p; S.msg = ''; onChange(); }
+function clarify(id) { T(id).clar = true; onChange(); }
+function review(id) { const o = T(id); o.rev = !o.rev; onChange(); }
+
+function startSprint() {
+  const acc = accepted();
+  if (acc.some(o => !o.who)) { S.msg = 'Atribua alguém a todas as demandas aceitas, inclusive ao retrabalho.'; return onChange(); }
+  if (!acc.some(o => !o.rw)) { S.msg = 'Aceite pelo menos uma demanda nova do cliente.'; return onChange(); }
+  S.est = costPlan();                      // a estimativa vale a partir daqui; mudança sem replanejar gera desvio
+  if (S.evType && !S.evDone) {
+    if (S.evType === 'change') {
+      const c = acc.filter(o => !o.rw && !o.chg);
+      if (c.length) { S.ev = c[rnd(c.length)].id; S.phase = 'event'; return onChange(); }
+    } else {
+      const c = present().filter(p => acc.some(o => o.who === p));
+      const pool = c.length ? c : present();
+      S.ev = pool[rnd(pool.length)]; S.phase = 'event'; return onChange();
+    }
+    S.evDone = true;
+  }
+  run();
+}
+
+// ---- Eventos ----
+function chooseChange(opt) {
+  const o = T(S.ev); S.evDone = true;
+  if (opt === 'analisar') {           // REQ 4/5: rastrear o impacto e replanejar
+    o.chg = 1; o.val += 2; o.anal = true;
+    S.msg = `Impacto analisado: “${o.nm}” agora custa mais. Confira a carga antes de iniciar.`;
+    S.pre.push({k:'info', txt:`Mudança em “${o.nm}” analisada e replanejada antes de executar.`, cc:['REQ 4', 'REQ 5']});
+    S.phase = 'plan'; return onChange();
+  }
+  if (opt === 'aceitar') {            // mudança sem análise: plano e testes ficam inconsistentes
+    o.chg = 1; o.val += 2; o.chgBlind = true;
+    S.pre.push({k:'warn', txt:`Mudança em “${o.nm}” aceita sem análise: o plano, a estimativa e os testes ficaram desatualizados.`, cc:['REQ 5']});
+  } else {
+    S.sat -= 3;
+    S.pre.push({k:'bad', txt:`Mudança em “${o.nm}” recusada: o cliente ficou insatisfeito (−3).`, cc:['gestão de mudanças']});
+  }
+  run();
+}
+function confirmAbsence() {
+  const p = S.ev; S.absent = p; S.evDone = true;
+  S.tk.forEach(o => { if (o.who === p) o.who = null; });
+  const strong = AXES.filter(ax => S.lv[p][ax] >= 3 && !present().some(q => S.lv[q][ax] >= 3));
+  S.msg = `${p} não estará neste sprint. Redistribua as demandas ou tire-as do escopo.` + (strong.length ? ` Ninguém mais tem nível 3 em ${strong.join(' e ')}.` : '');
+  S.pre.push({k:'rh', txt:`${p} faltou neste sprint.` + (strong.length ? ` Só ${p} tinha nível 3 em ${strong.join(' e ')}: a equipe dependia de uma pessoa só.` : ' Outras pessoas cobriam as especialidades.'), cc:['MR-MPS-RH']});
+  S.phase = 'plan'; onChange();
+}
+
+// ---- Execução do sprint: um dado de 100 faces por demanda ----
+function failedAxis(o, p) {
+  const g = gaps(o, p).sort((a, b) => b.d - a.d);
+  if (g.length) return g[0].ax;
+  return Object.keys(o.req).sort((a, b) => (S.lv[p][a] - o.req[a]) - (S.lv[p][b] - o.req[b]))[0];
+}
+function run() {
+  S.diag = {ev: evidence()};
+  S.overSnap = Object.fromEntries(team().map(p => [p, p !== S.absent && overloaded(p)]));
+  S.cost = costReal();
+  const order = accepted().slice().sort((a, b) => team().indexOf(a.who) - team().indexOf(b.who));
+  S.out = order.map(o => {
+    const base = {id:o.id, nm:o.nm, who:o.who, done:false};
+    if (o.rw) return {...base, kind:'rw', d:0, h:o.eff};
+    const v = valueOf(o), parts = riskParts(o), sp = successPct(o), roll = d100();
+    if (roll <= sp) {
+      // Aprender fazendo: entregou acima do próprio nível, chance de subir 1 nível (CAP).
+      const g = gaps(o, o.who).sort((a, b) => b.d - a.d)[0];
+      let grow = null;
+      if (g) { const ch = has('CAP') ? 50 : 30, r = d100(); grow = {ax:g.ax, ch, r, ok:r <= ch}; }
+      return {...base, kind:'ok', d:v, fit:fit(o), sp, roll, grow};
+    }
+    const causes = parts.filter(x => x.cc);
+    if (o.rev) {
+      const rp = has('VV') ? 100 : 70, rr = d100();
+      if (rr <= rp) return {...base, kind:'caught', d:Math.floor(v / 2), causes, rwh:1, sp, roll, rp, rr};
+      return {...base, kind:'bug', d:-v, causes, rwh:has('GCO') ? 1 : 2, sp, roll, rp, rr, rev:true, ax:failedAxis(o, o.who)};
+    }
+    return {...base, kind:'bug', d:-v, causes, rwh:has('GCO') ? 1 : 2, sp, roll, rev:false, ax:failedAxis(o, o.who)};
+  });
+  S.phase = 'exec'; onChange();
+}
+function applyOutcome(i) {
+  const x = S.out[i]; if (!x || x.done) return;
+  x.done = true; S.sat += x.d;
+  const o = T(x.id); if (o) o.status = x.kind;
+}
+function finish() {
+  S.out.forEach((_, i) => applyOutcome(i));
+  const L = [...S.pre];
+  const why = x => x.causes.length ? x.causes.map(c => c.txt).join(', ') : 'falha ocasional';
+  const dice = x => `dado ${x.roll} ${x.roll <= x.sp ? '≤' : '>'} ${x.sp}%`;
+  S.out.forEach(x => {
+    if (x.kind === 'rw') { L.push({k:'rw', txt:`${x.who} gastou ${x.h}h em “${x.nm.replace('Retrabalho: ', '')}” sem gerar valor novo.`, cc:['custo do retrabalho']}); return; }
+    if (x.kind === 'ok') {
+      S.st.ok++;
+      L.push({k:'ok', txt:`“${x.nm}” entregue por ${x.who} (${dice(x)}): +${x.d}.` + (x.fit ? ' Atendia ao nível exigido: menos esforço e mais valor.' : ''), cc:x.fit ? ['CAP'] : []});
+      if (x.grow && x.grow.ok && S.lv[x.who][x.grow.ax] < 5) {
+        S.lv[x.who][x.grow.ax]++; S.st.ups++;
+        L.push({k:'up', txt:`${x.who} subiu ${x.grow.ax} para ${S.lv[x.who][x.grow.ax]} ao entregar acima do próprio nível (dado ${x.grow.r} ≤ ${x.grow.ch}%).`, cc:['CAP', 'MR-MPS-RH']});
+      }
+      return;
+    }
+    x.causes.forEach(c => { S.causes[c.cc] = (S.causes[c.cc] || 0) + 1; });
+    S.rw.push({nm:x.nm, h:x.rwh});
+    if (x.kind === 'caught') {
+      S.st.caught++;
+      L.push({k:'caught', txt:`“${x.nm}”: defeito (${dice(x)}; ${why(x)}). A revisão pegou (dado ${x.rr} ≤ ${x.rp}%): entrega parcial +${x.d} e 1h de retrabalho no próximo sprint.`, cc:['VV', ...x.causes.map(c => c.cc)]});
+    } else {
+      S.st.bug++;
+      L.push({k:'bug', txt:`“${x.nm}”: o defeito chegou ao cliente (${dice(x)}; ${why(x)}). ${x.rev ? `A revisão não pegou (dado ${x.rr} > ${x.rp}%).` : 'Ninguém revisou.'} ${x.d} de satisfação e ${x.rwh}h de retrabalho no próximo sprint.`, cc:x.causes.map(c => c.cc)});
+      if (!S.recycleNext[x.who]) { S.recycleNext[x.who] = x.ax; S.st.recic++; L.push({k:'rh', txt:`${x.who} vai para a reciclagem no próximo sprint: estuda ${x.ax}, rende só 1h e volta com +1 nível.`, cc:['CAP', 'VV']}); }
+    }
+  });
+  // Quem estava em reciclagem neste sprint volta com +1 nível no eixo da falha.
+  // Quem faltou durante a reciclagem não estudou: a reciclagem passa para o próximo sprint.
+  Object.entries(S.recycle).forEach(([p, ax]) => {
+    if (p === S.absent) { if (!S.recycleNext[p]) S.recycleNext[p] = ax; L.push({k:'rh', txt:`${p} faltou e não fez a reciclagem: ela fica para o próximo sprint.`, cc:['CAP']}); return; }
+    if (S.lv[p][ax] < 5) S.lv[p][ax]++;
+    L.push({k:'up', txt:`${p} voltou da reciclagem com ${ax} ${S.lv[p][ax]}.`, cc:['CAP']});
+  });
+  // Moral (MR-MPS-RH): sobrecarga derruba, ritmo sustentável recupera.
+  present().forEach(p => {
+    if (S.overSnap[p]) { const d = has('RH') ? 10 : 20; S.moral[p] = Math.max(0, S.moral[p] - d); L.push({k:'rh', txt:`${p} trabalhou acima das horas disponíveis: moral −${d}.`, cc:['GPR 11', 'MR-MPS-RH']}); }
+    else S.moral[p] = Math.min(100, S.moral[p] + (has('RH') ? 10 : 5));
+  });
+  if (S.absent) S.moral[S.absent] = Math.min(100, S.moral[S.absent] + 5);
+  if (S.extraNow) { S.extraUsed++; team().forEach(p => S.moral[p] = Math.max(0, S.moral[p] - 15)); L.push({k:'rh', txt:'A hora extra cobrou o preço: todos perderam 15 de moral.', cc:['MR-MPS-RH']}); }
+  if (!has('RH')) team().filter(p => S.moral[p] < 50).forEach(p => L.push({k:'rh', txt:`${p} está com moral ${S.moral[p]}: rende só 2h no próximo sprint.`, cc:['MR-MPS-RH']}));
+  // Custo do sprint (indicador).
+  const est = has('GPR') ? S.est : null;
+  S.costTotal += S.cost.total;
+  L.push({k:'cost', txt:`Custo real do sprint: R$ ${S.cost.total}` + (est !== null ? ` (estimado R$ ${est}, desvio ${S.cost.total - est >= 0 ? '+' : '−'}R$ ${Math.abs(S.cost.total - est)}).` : '. Sem o processo de Gerência de Projetos não havia estimativa para comparar.'), cc:['GPR 4']});
+  // Diagnóstico: processos adotados + execução com evidência = nível G.
+  const e = S.diag.ev, g = G_PROCS.every(k => has(k) && e[k]);
+  S.diag.g = g; S.gFirst = g && !S.gEver; if (g) S.gEver = true; S.gActive = g;
+  S.hist.push({n:S.n, gain:S.sat - S.satStart, ok:S.out.filter(x => x.kind === 'ok').length,
+    caught:S.out.filter(x => x.kind === 'caught').length, bug:S.out.filter(x => x.kind === 'bug').length,
+    ev:{...e}, g, imp:null, est, real:S.cost.total});
+  S.log = L;
+  S.burn = avgMoral() < 30;
+  S.phase = S.burn ? 'end' : 'result';
+  onChange();
+}
+
+// ---- Diagnóstico e retrospectiva ----
+function toDiag() { S.phase = 'diag'; onChange(); }
+function afterDiag() { S.phase = S.n >= SPRINTS ? 'end' : 'retro'; onChange(); }
+function pick(k) {
+  S.hist[S.hist.length - 1].imp = k;
+  if (k === 'EXTRA') S.extraNext = true; else S.imp.push(k);
+  if (k === 'CAP') { S.train = {}; S.phase = 'train'; return onChange(); }
+  nextSprint();
+}
+function trainAdd(p, ax) { S.train[p] = S.train[p] === ax ? null : ax; onChange(); }
+function trainDone() {
+  team().forEach(p => { const ax = S.train[p]; if (ax && S.lv[p][ax] < 5) S.lv[p][ax]++; });
+  nextSprint();
+}
+function nextSprint() { S.n++; newSprint(); onChange(); }
+const isWin = () => S.gEver && S.sat >= META && avgMoral() >= 40 && !S.burn;
+// ==== FIM REGRAS ====
+
+// =====================================================================
+// INTERFACE: painel de decisões e HUD
+// =====================================================================
+const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LOOK = {
+  Ana:  {shirt:'#2A9D8F', pants:'#34495E', hair:'#4A2C1D', skin:'#F0C6A2'},
+  Bruno:{shirt:'#E0782F', pants:'#3A3F4B', hair:'#1E1A17', skin:'#B98059'},
+  Carla:{shirt:'#7B5CC4', pants:'#2E3A55', hair:'#A2461F', skin:'#F4D3B9'},
+  Diego:{shirt:'#B5527A', pants:'#2F3640', hair:'#2B1B12', skin:'#8D5A3B'},
+  Elis: {shirt:'#A88412', pants:'#3B4252', hair:'#D9B26F', skin:'#F1CFB0'}
+};
+const CLIENT = {shirt:'#455A64', pants:'#263238', hair:'#9E9E9E', skin:'#E8B896'};
+const LABEL = {ok:'entregue', caught:'pego na revisão', bug:'no cliente', rw:'retrabalho', info:'evento', warn:'atenção', bad:'cliente', rh:'pessoas', up:'aprendizado', cost:'custo', wait:'em andamento'};
+const $panel = document.getElementById('panel');
+const $stats = document.getElementById('stats');
+const $rules = document.getElementById('rules');
+const $sceneWrap = document.getElementById('sceneWrap');
+const $foot = document.getElementById('foot');
+const $status = document.getElementById('status');   // aviso curto para leitores de tela a cada troca de fase
+const PHASE_NAME = {intro:'como jogar', team:'escolha da equipe', plan:'planejamento', event:'evento', exec:'execução', result:'resultado', diag:'diagnóstico', retro:'retrospectiva', train:'capacitação', end:'fim de jogo'};
+function statusText() {
+  if (S.phase === 'intro' || S.phase === 'team') return `Sprint Office: ${PHASE_NAME[S.phase]}.`;
+  if (S.phase === 'result') { const h = S.hist[S.hist.length - 1]; return `Sprint ${S.n}: ${h.gain >= 0 ? '+' : ''}${h.gain} de satisfação, ${h.ok} sem defeito, ${h.caught} pegos na revisão, ${h.bug} no cliente.`; }
+  if (S.phase === 'end') return isWin() ? 'Fim de jogo: meta batida.' : 'Fim de jogo: meta não atingida.';
+  return `Sprint ${S.n}: ${PHASE_NAME[S.phase]}.`;
+}
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
+const ccs = list => list && list.length ? `<span class="ccs">${list.map(c => `<i class="cc">${esc(c)}</i>`).join('')}</span>` : '';
+const meterClass = v => v >= 60 ? 'good' : v >= 40 ? 'mid' : 'low';
+const msgHTML = () => S.msg ? `<div class="msg">${esc(S.msg)}</div>` : '';
+const brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+const lvLine = p => AXES.map(ax => `${AX_SHORT[ax]} ${S.lv[p][ax]}`).join(' · ');
+
+// Radar de 5 eixos: contorno escuro = o que a demanda exige; área colorida = níveis da pessoa; círculo vermelho = déficit.
+function radarSVG(lv, req, color) {
+  const cx0 = 90, cy0 = 70, R = 46, n = AXES.length;
+  const pt = (k, v) => { const a = -Math.PI / 2 + k * 2 * Math.PI / n, r = R * v / 5; return [cx0 + r * Math.cos(a), cy0 + r * Math.sin(a)]; };
+  const path = vals => vals.map((v, k) => pt(k, v).map(x => x.toFixed(1)).join(',')).join(' ');
+  let s = `<svg class="radar" viewBox="0 0 180 140" role="img" aria-label="Radar: ${AXES.map(ax => `${ax} ${lv[ax]}${req && req[ax] ? ` (exige ${req[ax]})` : ''}`).join(', ')}">`;
+  for (let r = 1; r <= 5; r++) s += `<polygon class="rg" points="${path(AXES.map(() => r))}"/>`;
+  AXES.forEach((_, k) => { const [x, y] = pt(k, 5); s += `<line class="rg" x1="${cx0}" y1="${cy0}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`; });
+  s += `<polygon points="${path(AXES.map(ax => lv[ax]))}" fill="${color}" fill-opacity=".35" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>`;
+  if (req) {
+    s += `<polygon class="rq" points="${path(AXES.map(ax => req[ax] || 0))}"/>`;
+    AXES.forEach((ax, k) => { if ((req[ax] || 0) > lv[ax]) { const [x, y] = pt(k, req[ax]); s += `<circle class="rd" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5"/>`; } });
+  }
+  AXES.forEach((ax, k) => {
+    const [x, y] = pt(k, 6.35), anchor = Math.abs(x - cx0) < 4 ? 'middle' : x < cx0 ? 'end' : 'start';
+    s += `<text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" text-anchor="${anchor}">${AX_SHORT[ax]}</text>`;
+  });
+  return s + '</svg>';
+}
+
+const RULES_HTML = `
+<ul>
+  <li><b>Monte a equipe:</b> escolha 3 de 5 candidatos. Cada um tem nível de 1 a 5 em cinco especialidades e um custo por hora; a equipe pode custar até R$ ${BUDGET}/h.</li>
+  <li><b>Planeje</b> cada sprint: aceite demandas do cliente e atribua cada uma a alguém. Cada pessoa tem 3h por sprint.</li>
+  <li>Cada demanda exige um nível em 1 ou 2 especialidades. O <b>radar</b> compara o exigido com a pessoa: cada nível que falta soma 10% de risco, até 30%. Quem atende ao nível gasta 1h a menos e gera +2 de valor.</li>
+  <li>Requisito <b>vago</b> soma 40% de risco e <b>esclarecer</b> custa 1h. Pessoa acima das horas soma 25%.</li>
+  <li>A etiqueta mostra a <b>chance de sucesso</b>: 100% menos o risco. Na execução, um <b>dado de 100 faces</b> decide: dá certo se o número for menor ou igual à chance.</li>
+  <li><b>Revisar</b> custa 1h. Se der defeito, outro dado pega o defeito em 70% dos casos. Defeito vira <b>retrabalho</b>; se chegar ao cliente, tira satisfação e manda quem fez para a <b>reciclagem</b> (1h no sprint seguinte, volta com +1 nível).</li>
+  <li>Entregar acima do próprio nível dá 30% de chance de subir 1 nível naquela especialidade.</li>
+  <li>Sobrecarga derruba a <b>moral</b>; abaixo de 50, a pessoa rende 2h. Do sprint 2 em diante há <b>eventos</b>: o cliente muda uma demanda ou alguém falta.</li>
+  <li>Depois de cada sprint, o <b>diagnóstico</b> mostra se os processos foram executados, e na <b>retrospectiva</b> você adota uma melhoria que muda as regras.</li>
+</ul>
+<div class="goal"><b>Vitória:</b> alcançar o nível G e terminar os ${SPRINTS} sprints com satisfação ≥ ${META} e moral média ≥ 40. <b>Derrota:</b> moral média abaixo de 30, a equipe se esgota. O custo do sprint é só um indicador.</div>`;
+$rules.innerHTML = RULES_HTML;
+document.getElementById('btnRules').addEventListener('click', e => {
+  $rules.hidden = !$rules.hidden; e.currentTarget.setAttribute('aria-expanded', String(!$rules.hidden));
+});
+
+function renderStats() {
+  if (S.phase === 'intro' || S.phase === 'team') {
+    $stats.innerHTML = `<div class="stat"><span>Objetivo</span><b>Nível G + ${META} pontos</b></div><div class="stat"><span>Duração</span><b>${SPRINTS} sprints</b></div>${S.demo ? `<div class="stat"><span>Sorteio</span><b>semente ${SEED}</b></div>` : ''}`;
+    return;
+  }
+  const pct = Math.max(0, Math.min(100, S.sat / META * 100)), am = avgMoral();
+  const lvl = S.gActive ? 'G' : S.gEver ? 'G em risco' : 'nenhum';
+  $stats.innerHTML = `
+    <div class="stat"><span>Sprint</span><b>${S.n} de ${SPRINTS}</b></div>
+    <div class="stat"><span>Satisfação</span><b>${S.sat} / ${META}</b><div class="meter"><i style="width:${pct}%"></i></div></div>
+    <div class="stat"><span>Moral média</span><b>${am}</b><div class="meter ${meterClass(am)}"><i style="width:${am}%"></i></div></div>
+    <div class="stat"><span>Nível MR-MPS-SW</span><b>${lvl}</b></div>
+    <div class="stat"><span>Custo acumulado</span><b>${brl(S.costTotal)}</b></div>
+    <div class="stat"><span>Processos adotados</span><b>${S.imp.length ? S.imp.map(k => `<i class="cc">${k}</i>`).join(' ') : 'nenhum'}</b></div>`;
+}
+
+function crewHTML() {
+  return `<div class="crew">${team().map(p => {
+    const abs = p === S.absent, h = hoursOf(p), l = loadOf(p), over = l > h;
+    const loadTxt = abs ? 'ausente neste sprint'
+      : has('GPR') ? `carga <b>${l}h</b> de ${h}h disponíveis`
+      : `${h}h disponíveis · carga não acompanhada`;
+    return `<div class="mate ${abs ? 'abs' : ''}">
+      <div class="nm"><i class="dot" style="background:${LOOK[p].shirt}"></i>${p} <span class="sk">${brl(rateOf(p))}/h</span></div>
+      <div class="sk">${lvLine(p)}</div>
+      <div class="meter ${meterClass(S.moral[p])}"><i style="width:${S.moral[p]}%"></i></div>
+      <div class="sk">moral ${S.moral[p]}${S.recycle[p] ? ` · em reciclagem (${S.recycle[p]})` : ''}</div>
+      <div class="ld ${has('GPR') && over && !abs ? 'over' : ''}">${loadTxt}</div></div>`;
+  }).join('')}</div>`;
+}
+
+function planSummaryHTML() {
+  if (!has('GPR')) return `<p class="hint">Sem o processo de Gerência de Projetos ninguém soma a carga nem estima o custo. Some você mesmo pelas horas de cada demanda, ou adote o <b>Plano de sprint (GPR)</b> na retrospectiva.</p>`;
+  const tot = accepted().reduce((s, o) => s + costOf(o), 0), cap = present().reduce((s, p) => s + hoursOf(p), 0);
+  const over = present().filter(overloaded);
+  return `<div class="summary"><span>Esforço planejado <b>${tot}h</b></span><span>Horas disponíveis <b>${cap}h</b></span><span>Estimativa do sprint <b>${brl(costPlan())}</b></span>
+    ${over.length ? `<span class="tag bad">plano inviável: ${over.map(p => `${p} +${loadOf(p) - hoursOf(p)}h`).join(', ')}</span>` : `<span class="tag ok">plano viável</span>`}
+    <i class="cc">GPR 4</i><i class="cc">GPR 11</i></div>`;
+}
+
+function oddsHTML(o) {
+  const sp = successPct(o), cls = sp >= 75 ? 'hi' : sp >= 50 ? 'md' : 'lo';
+  return `<div class="odds">${radarSVG(S.lv[o.who], o.req, LOOK[o.who].shirt)}
+    <div class="pct"><b class="${cls}">${sp}%</b><span class="hint">de sucesso com ${o.who}</span>
+    <ul>${riskParts(o).map(x => `<li>−${x.p}% ${esc(x.txt)}${x.cc ? ` <i class="cc">${x.cc}</i>` : ''}</li>`).join('')}</ul></div></div>`;
+}
+
+function ticketHTML(o) {
+  let tags = '';
+  if (o.rw) tags = `<span class="tag bad">sem valor novo</span><span class="tag">${o.eff}h</span>`;
+  else {
+    tags = Object.entries(o.req).map(([ax, r]) => {
+      if (!o.who) return `<span class="tag">${AX_SHORT[ax]} ${r}</span>`;
+      const l = S.lv[o.who][ax];
+      return `<span class="tag ${l >= r ? 'ok' : 'warn'}">${AX_SHORT[ax]} ${r}${l >= r ? ' ✓' : ` (tem ${l})`}</span>`;
+    }).join('') + `<span class="tag">${costOf(o)}h</span><span class="tag acc">valor ${valueOf(o)}</span>`;
+    if (o.chg) tags += `<span class="tag warn">mudança ${o.anal ? 'analisada' : 'sem análise'}</span>`;
+  }
+  const desc = o.rw
+    ? `<p class="tk-d">Correção de um defeito do sprint anterior. Ocupa horas e não gera valor.</p>`
+    : o.vague && !o.clar
+      ? `<p class="tk-d"><span class="tag warn">requisito vago</span> <q>${esc(o.vg)}</q></p>`
+      : `<p class="tk-d">${o.vague ? '<span class="tag ok">esclarecido</span> ' : ''}${esc(o.cl)}</p>`;
+  let a = '';
+  if (!o.rw) a += `<button class="b ${o.acc ? 'on' : ''}" data-a="acc" data-x="${o.id}">${o.acc ? 'Aceita' : 'Aceitar'}</button>`;
+  if (o.acc) {
+    a += present().concat(S.absent ? [S.absent] : []).map(p => {
+      const label = has('MED') && !o.rw && p !== S.absent ? `${p} ${successIf(o, p)}%` : p;
+      return `<button class="b ${o.who === p ? 'on' : ''}" data-a="who" data-x="${o.id}" data-y="${p}" ${p === S.absent ? 'disabled' : ''}>${label}</button>`;
+    }).join('');
+    if (!o.rw) {
+      if (o.vague && !o.clar) a += `<button class="b" data-a="clar" data-x="${o.id}">Esclarecer requisito (+${has('REQ') ? 0 : 1}h)</button>`;
+      a += `<button class="b ${o.rev ? 'on' : ''}" data-a="rev" data-x="${o.id}">${o.rev ? 'Revisão planejada' : 'Revisar (+1h)'}</button>`;
+    }
+  }
+  const odds = o.acc && o.who && !o.rw ? oddsHTML(o) : '';
+  return `<article class="tk ${o.acc ? 'acc' : ''} ${o.rw ? 'rw' : ''}"><div class="tk-h"><b>${esc(o.nm)}</b>${tags}</div>${desc}${odds}<div class="acts">${a}</div></article>`;
+}
+
+// Linhas da execução: atualizadas sozinhas durante a animação, sem recriar o botão "Pular animação".
+const execItems = () => S.out.map(x => `<li><span class="st ${x.done ? x.kind : 'wait'}">${x.done ? LABEL[x.kind] : 'em andamento'}</span><span>${esc(x.nm)} · ${x.who}${x.kind === 'rw' ? '' : ` · <span class="dice">${x.sp}%</span>`}${x.done && x.kind !== 'rw' ? ` · <span class="dice">dado ${x.roll}</span>${x.rr ? ` · revisão <span class="dice">${x.rr}</span>` : ''}` : ''}${x.done && x.d ? ` (${x.d > 0 ? '+' : ''}${x.d})` : ''}</span></li>`).join('');
+
+const logItem = l =>`<li><span class="st ${l.k}">${LABEL[l.k]}</span><span>${esc(l.txt)}${ccs(l.cc)}</span></li>`;
+
+const VIEWS = {
+  intro: () => `
+    <div class="ph"><span class="eyebrow">Como jogar</span><h2>Bem-vindo à Sprint Office</h2></div>
+    <p>Você lidera uma pequena software house. A cada sprint, o cliente envia demandas. Entregue valor sem esgotar a equipe e amadureça o processo até o <b>nível G do MR-MPS-SW</b>.</p>
+    ${RULES_HTML}
+    <p class="hint">O nível do jogo é um diagnóstico interno inspirado no Guia Geral MPS de Software:2024. Não é uma avaliação oficial.</p>
+    <div class="row"><button class="go" data-a="toTeam">Escolher a equipe</button>
+    <button class="b ${S.demo ? 'on' : ''}" data-a="demo">${S.demo ? `Modo demonstração ligado (semente ${SEED})` : 'Modo demonstração: sorteio fixo'}</button></div>`,
+
+  team: () => {
+    const best = AXES.map(ax => `${AX_SHORT[ax]} ${team().length ? Math.max(...team().map(p => S.lv[p][ax])) : 0}`).join(' · ');
+    const r = teamRate(), over = r > BUDGET;
+    return `
+    <div class="ph"><span class="eyebrow">Preparação</span><h2>Escolha 3 de 5 candidatos</h2></div>
+    <p>Cada pessoa tem nível de 1 a 5 em cada especialidade. Mais habilidade custa mais caro, e o orçamento da equipe é de <b>${brl(BUDGET)} por hora</b>.</p>
+    ${msgHTML()}
+    <div class="cands">${CANDS.map(p => `<div class="cand ${team().includes(p) ? 'on' : ''}">
+      <div class="nm"><i class="dot" style="background:${LOOK[p].shirt}"></i>${p}<span class="tag">${brl(rateOf(p))}/h</span></div>
+      ${radarSVG(S.lv[p], null, LOOK[p].shirt)}
+      <span class="hint">${CANDIDATES[p].perfil}</span>
+      <span class="lvls">${lvLine(p)}</span>
+      <button class="b ${team().includes(p) ? 'on' : ''}" data-a="cand" data-x="${p}">${team().includes(p) ? 'Escolhida' : 'Escolher'}</button></div>`).join('')}</div>
+    <div class="summary"><span>Equipe <b>${team().length} de 3</b></span><span>Custo <b class="${over ? 'n' : ''}">${brl(r)} de ${brl(BUDGET)} por hora</b></span><span>Melhor nível por especialidade: ${best}</span><i class="cc">GRC</i><i class="cc">GPR 6</i></div>
+    <p class="hint">Especialidade sem ninguém de nível 3 ou mais vai gerar déficit nas demandas que a exigem.</p>
+    <button class="go" data-a="team">Contratar e começar o sprint 1</button>`;
+  },
+
+  plan: () => {
+    const n = accepted().length;
+    const notes = [];
+    if (S.extraNow) notes.push('<div class="msg info">Hora extra ativa: +1h para cada pessoa neste sprint, paga a 1,5×.</div>');
+    if (S.gActive) notes.push('<div class="msg good">Nível G mantido: o risco base de defeito caiu de 10% para 5%.</div>');
+    Object.entries(S.recycle).filter(([p]) => p !== S.absent).forEach(([p, ax]) => notes.push(`<div class="msg info">${p} está em reciclagem: estuda ${ax}, rende só 1h e volta com +1 nível.</div>`));
+    return `
+    <div class="ph"><span class="eyebrow">Sprint ${S.n} de ${SPRINTS} · Planejamento</span><h2>Monte o plano do sprint</h2></div>
+    ${msgHTML()}${notes.join('')}
+    ${crewHTML()}
+    ${planSummaryHTML()}
+    <div class="tks">${S.tk.map(ticketHTML).join('')}</div>
+    <button class="go" data-a="start">Iniciar sprint (${n} ${n === 1 ? 'demanda' : 'demandas'})</button>`;
+  },
+
+  event: () => {
+    if (S.evType === 'change') {
+      const o = T(S.ev);
+      return `
+      <div class="ph"><span class="eyebrow">Sprint ${S.n} · Evento</span><h2>O cliente pediu uma mudança</h2></div>
+      <p>Na daily, o cliente pediu uma regra a mais em <b>${esc(o.nm)}</b>, que está com ${o.who}: esforço +1h e valor +2.</p>
+      <div class="choice">
+        <button class="opt" data-a="chg" data-x="analisar"><span class="t">Analisar impacto e replanejar ${ccs(['REQ 4', 'REQ 5'])}</span><small>Custa ${has('REQ') ? '0h, com o checklist de requisitos' : '+1h'}. Você volta ao plano para ajustar a carga e a estimativa antes de começar.</small></button>
+        <button class="opt" data-a="chg" data-x="aceitar"><span class="t">Aceitar direto, sem análise</span><small>O sprint começa já. O plano, a estimativa e os testes ficam desatualizados${has('GCO') ? '; a baseline da gerência de configuração segura o risco extra' : ' e o risco de defeito sobe 30%'}.</small></button>
+        <button class="opt" data-a="chg" data-x="recusar"><span class="t">Recusar a mudança</span><small>O sprint segue como planejado e o cliente perde 3 de satisfação.</small></button>
+      </div>`;
+    }
+    const p = S.ev, strong = AXES.filter(ax => S.lv[p][ax] >= 3 && !team().filter(q => q !== p).some(q => S.lv[q][ax] >= 3));
+    return `
+    <div class="ph"><span class="eyebrow">Sprint ${S.n} · Evento</span><h2>${p} vai faltar neste sprint</h2></div>
+    <p>${p} avisou na daily que precisa se ausentar. As demandas de ${p} voltam para o planejamento.</p>
+    ${strong.length ? `<div class="msg">Só ${p} tem nível 3 ou mais em <b>${strong.join(' e ')}</b>. Quem assumir essas demandas trabalha com déficit, mais risco e mais esforço.</div>`
+                    : `<div class="msg good">Outras pessoas também cobrem as especialidades fortes de ${p}.</div>`}
+    <button class="go" data-a="abs">Redistribuir as demandas</button>`;
+  },
+
+  exec: () => `
+    <div class="ph"><span class="eyebrow">Sprint ${S.n} · Execução</span><h2>Sprint em andamento</h2></div>
+    <p>Cada demanda rola um dado de 100 faces contra a chance de sucesso. Acompanhe o quadro na parede do escritório.</p>
+    <ul class="log" id="execLog">${execItems()}</ul>
+    <button class="b" data-a="skip">Pular animação</button>`,
+
+  result: () => {
+    const h = S.hist[S.hist.length - 1];
+    return `
+    <div class="ph"><span class="eyebrow">Sprint ${S.n} · Resultado</span><h2>O que aconteceu no sprint</h2></div>
+    <div class="kpis"><div><b>${h.gain >= 0 ? '+' : ''}${h.gain}</b><span>satisfação</span></div><div><b>${h.ok}</b><span>sem defeito</span></div><div><b>${h.caught}</b><span>pegos na revisão</span></div><div><b>${h.bug}</b><span>no cliente</span></div></div>
+    <ul class="log">${S.log.map(logItem).join('')}</ul>
+    <button class="go" data-a="diag">Ver diagnóstico do processo</button>`;
+  },
+
+  diag: () => {
+    const e = S.diag.ev, missingAdopt = G_PROCS.filter(k => !has(k)), noEvid = G_PROCS.filter(k => has(k) && !e[k]);
+    let box;
+    if (S.diag.g && S.gFirst) box = `<div class="box win"><b>Nível G alcançado!</b><p>GPR, REQ e CAP foram adotados e executados com evidência no mesmo sprint. Com o processo gerenciado, o risco base de defeito cai de 10% para 5% e os processos do nível F aparecem na retrospectiva.</p></div>`;
+    else if (S.diag.g) box = `<div class="box win"><b>Nível G mantido.</b><p>Os resultados são cumulativos: o G continua valendo enquanto o processo for executado.</p></div>`;
+    else {
+      const parts = [];
+      if (missingAdopt.length) parts.push(`Falta adotar: <b>${missingAdopt.join(', ')}</b>. Sem processo definido, acertar uma vez não se sustenta.`);
+      if (noEvid.length) parts.push(`<b>${noEvid.join(', ')}</b> foi adotado mas não foi executado neste sprint. Processo só no papel não conta.`);
+      if (S.gEver) parts.push('O nível G não foi mantido: o bônus de risco fica suspenso até o processo voltar a ser executado.');
+      box = `<div class="box lose"><b>Nível G ainda não alcançado neste sprint.</b>${parts.map(t => `<p>${t}</p>`).join('')}</div>`;
+    }
+    const lv = ['G','F','E','D','C','B','A'];
+    return `
+    <div class="ph"><span class="eyebrow">Sprint ${S.n} · Diagnóstico interno</span><h2>O processo aconteceu de verdade?</h2></div>
+    <div class="formula"><span class="f">Processos adotados</span><span class="op">+</span><span class="f">Execução com evidência</span><span class="op">=</span><span class="f">Nível de maturidade</span></div>
+    <div class="tblw"><table class="dg"><thead><tr><th>Processo do nível G</th><th>Adotado</th><th>Evidência no sprint</th></tr></thead><tbody>
+      ${G_PROCS.map(k => `<tr><td><b>${k}</b> · ${PROC_NAME[k]}<br><small>${EVID[k]}</small></td><td class="c ${has(k) ? 'y' : 'n'}">${has(k) ? 'sim' : 'não'}</td><td class="c ${e[k] ? 'y' : 'n'}">${e[k] ? '✓ executado' : '✗ faltou'}</td></tr>`).join('')}
+    </tbody></table></div>
+    ${box}
+    <div class="lad" aria-label="Escada de maturidade do G ao A">${lv.map((l, i) => `<div class="${i === 0 && S.gActive ? 'on' : (i === 0 || (i === 1 && S.gEver)) ? 'next' : ''}" style="height:${30 + i * 10}%">${l}</div>`).join('')}</div>
+    <p class="hint">No MR-MPS-SW:2024 o nível G reúne Gerência de Projetos, Engenharia de Requisitos e Capacitação. O F acrescenta, entre outros, Verificação e Validação, Medição e Gerência de Configuração.</p>
+    <button class="go" data-a="next">${S.n >= SPRINTS ? 'Ver resultado final' : 'Ir para a retrospectiva'}</button>`;
+  },
+
+  retro: () => {
+    const opt = (k, locked) => `<button class="opt" data-a="pick" data-x="${k}" ${locked ? 'disabled' : ''}>
+      <span class="t">${IMP[k].nm} <i class="cc">${k === 'EXTRA' ? 'atalho' : k === 'RH' ? 'MR-MPS-RH' : k + ' · nível ' + IMP[k].grp}</i></span>
+      <small>${IMP[k].ef}</small><small>${IMP[k].ref}</small></button>`;
+    const g = G_PROCS.filter(k => !has(k)), f = F_PROCS.filter(k => !has(k)), left = SPRINTS - S.n;
+    return `
+    <div class="ph"><span class="eyebrow">Sprint ${S.n} · Retrospectiva</span><h2>Escolha uma melhoria</h2></div>
+    <p>Até agora: <b>${S.st.caught}</b> defeitos pegos na revisão, <b>${S.st.bug}</b> que chegaram ao cliente e <b>${S.st.ups}</b> níveis aprendidos. Restam <b>${left}</b> ${left === 1 ? 'sprint' : 'sprints'}.${g.length ? ` Para alcançar o nível G ainda falta adotar <b>${g.join(', ')}</b>.` : ''}</p>
+    <div class="choice">
+      <div class="grp">Processos do nível G · MR-MPS-SW</div>
+      ${g.length ? g.map(k => opt(k)).join('') : '<p class="hint">Todos os processos do nível G já foram adotados.</p>'}
+      <div class="grp">Processos do nível F · MR-MPS-SW</div>
+      ${S.gEver ? (f.length ? f.map(k => opt(k)).join('') : '<p class="hint">Todos adotados.</p>')
+                : `<p class="hint">Liberam quando a equipe alcançar o nível G: no modelo, os resultados são cumulativos.</p>${F_PROCS.map(k => opt(k, true)).join('')}`}
+      <div class="grp">Gestão de pessoas</div>
+      ${has('RH') ? '<p class="hint">Já adotada.</p>' : opt('RH')}
+      <div class="grp">Atalho</div>
+      ${opt('EXTRA')}
+    </div>`;
+  },
+
+  train: () => `
+    <div class="ph"><span class="eyebrow">Capacitação</span><h2>Plano de capacitação</h2></div>
+    <p>Escolha uma especialidade para cada pessoa subir 1 nível (máximo 5). Pessoas preparadas cobrem faltas e erram menos.</p>
+    ${team().map(p => `<div class="tk"><div class="tk-h"><b><i class="dot" style="background:${LOOK[p].shirt}"></i> ${p}</b><span class="tag">${lvLine(p)}</span></div>
+      <div class="acts">${AXES.filter(ax => S.lv[p][ax] < 5).map(ax => `<button class="b ${S.train[p] === ax ? 'on' : ''}" data-a="tr" data-x="${p}" data-y="${ax}">${ax} ${S.lv[p][ax]} → ${S.lv[p][ax] + 1}</button>`).join('')}</div></div>`).join('')}
+    <button class="go" data-a="trd">Concluir capacitação</button>`,
+
+  end: () => {
+    const win = isWin(), am = avgMoral();
+    const title = S.burn ? 'Equipe esgotada' : win ? 'Meta batida!' : 'Meta não atingida';
+    const lead = S.burn ? 'A sobrecarga constante derrubou a moral. Sem gestão de pessoas, nenhum processo se sustenta.'
+      : win ? 'Você equilibrou escopo, verificação e ritmo da equipe, e o processo amadureceu até o nível G.'
+      : 'Veja abaixo onde o processo falhou e onde o retrabalho se acumulou.';
+    const LESSON = {
+      'REQ 1':'Requisitos vagos sem esclarecimento foram uma fonte importante de defeitos (REQ 1).',
+      'GPR 11':'Planejar acima das horas disponíveis gerou defeitos e derrubou a moral (GPR 11).',
+      'CAP':'Demandas feitas abaixo do nível exigido erraram mais (Capacitação).',
+      'REQ 5':'Mudanças aceitas sem análise de impacto deixaram plano e testes inconsistentes (REQ 5).'
+    };
+    const lessons = Object.entries(S.causes).sort((a, b) => b[1] - a[1]).map(([k, v]) => LESSON[k] ? `${LESSON[k]} Aconteceu ${v} ${v === 1 ? 'vez' : 'vezes'}.` : null).filter(Boolean);
+    if (S.st.bug > S.st.caught) lessons.push('Mais defeitos chegaram ao cliente do que foram pegos na revisão. Detectar cedo custa metade e evita a reciclagem.');
+    if (S.st.ups) lessons.push(`A equipe aprendeu ${S.st.ups} ${S.st.ups === 1 ? 'nível' : 'níveis'} fazendo: arriscar com déficit hoje forma a equipe para depois.`);
+    if (S.st.recic) lessons.push(`${S.st.recic} ${S.st.recic === 1 ? 'pessoa foi' : 'vezes alguém foi'} para a reciclagem: a falha vira aprendizado, mas custa capacidade no sprint seguinte.`);
+    if (!S.gEver) lessons.push('O nível G exige os três processos adotados e executados no mesmo sprint. Adotar sem executar, ou executar sem adotar, não basta.');
+    if (S.extraUsed) lessons.push(`A hora extra foi usada ${S.extraUsed} ${S.extraUsed === 1 ? 'vez' : 'vezes'}: resolve o sprint, mas cobra moral, custa 1,5× e não muda o processo.`);
+    if (!lessons.length) lessons.push('Processo executado com disciplina: poucos defeitos, pouco retrabalho e equipe saudável.');
+    const yn = b => b ? '<span class="y">✓</span>' : '<span class="n">✗</span>';
+    return `
+    <div class="ph"><span class="eyebrow">Fim de jogo</span><h2>${title}</h2></div>
+    <p>${lead}</p>
+    <ul class="checks">
+      <li class="${S.gEver ? 'ok' : ''}">Alcançar o nível G do MR-MPS-SW</li>
+      <li class="${S.sat >= META ? 'ok' : ''}">Satisfação de pelo menos ${META} (terminou com ${S.sat})</li>
+      <li class="${am >= 40 && !S.burn ? 'ok' : ''}">Moral média de pelo menos 40 (terminou com ${am})</li>
+    </ul>
+    <p class="hint">Custo total da partida: <b>${brl(S.costTotal)}</b> (indicador, não conta para a vitória).</p>
+    <div class="tblw"><table class="dg end"><thead><tr><th>Sprint</th><th>Satisf.</th><th>Ok / revisão / cliente</th><th>GPR</th><th>REQ</th><th>CAP</th><th>Nível</th><th>Custo est. / real</th><th>Melhoria escolhida</th></tr></thead><tbody>
+      ${S.hist.map(h => `<tr><td class="c">${h.n}</td><td class="c">${h.gain >= 0 ? '+' : ''}${h.gain}</td><td class="c">${h.ok} / ${h.caught} / ${h.bug}</td><td class="c">${yn(h.ev.GPR)}</td><td class="c">${yn(h.ev.REQ)}</td><td class="c">${yn(h.ev.CAP)}</td><td class="c">${h.g ? 'G' : '—'}</td><td class="c">${h.est !== null ? brl(h.est) : '—'} / ${brl(h.real)}</td><td>${h.imp ? IMP[h.imp].nm : '—'}</td></tr>`).join('')}
+    </tbody></table></div>
+    <p class="hint">GPR, REQ e CAP: evidência de execução em cada sprint. O nível só conta quando os três estão adotados e executados. A estimativa de custo só existe com o processo de Gerência de Projetos.</p>
+    <div class="box"><b>O que a partida mostrou</b><ul>${lessons.map(l => `<li>${l}</li>`).join('')}</ul></div>
+    <button class="go" data-a="again">Jogar de novo</button>`;
+  }
+};
+
+let lastPhase = null;
+function render() {
+  // guarda o foco do teclado para não perdê-lo ao redesenhar
+  const f = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset : null;
+  const key = f && f.a ? `${f.a}|${f.x || ''}|${f.y || ''}` : null;
+  renderStats();
+  $panel.innerHTML = VIEWS[S.phase]();
+  $foot.textContent = 'Jogo educativo da disciplina Qualidade de Software. O nível mostrado é um diagnóstico interno inspirado no Guia Geral MPS de Software:2024 (SOFTEX), não uma avaliação oficial.' + (S.demo ? ` Modo demonstração: semente ${SEED}.` : '');
+  if (key) { const [a, x, y] = key.split('|'); const el = [...$panel.querySelectorAll('[data-a]')].find(b => b.dataset.a === a && (b.dataset.x || '') === x && (b.dataset.y || '') === y); if (el) el.focus({preventScroll:true}); }
+  if (S.phase !== lastPhase) {
+    const first = lastPhase === null; lastPhase = S.phase;
+    $status.textContent = statusText();
+    if (S.phase === 'exec') startAnim();
+    if (!first) phaseScroll();
+  }
+}
+function phaseScroll() {
+  const narrow = window.matchMedia('(max-width: 980px)').matches;
+  const target = narrow && S.phase === 'exec' ? $sceneWrap : $panel;
+  const r = target.getBoundingClientRect();
+  if (r.top < 0 || (narrow && r.top > window.innerHeight * .5)) target.scrollIntoView({behavior: RM ? 'auto' : 'smooth', block:'start'});
+}
+onChange = render;
+
+const ACT = {
+  toTeam: () => { S.phase = 'team'; onChange(); },
+  demo: () => { init(!S.demo); resetChars(); },
+  cand: p => toggleCand(p), team: () => confirmTeam(),
+  acc: id => accept(id), who: (id, p) => assign(id, p), clar: id => clarify(id), rev: id => review(id),
+  start: () => startSprint(), chg: x => chooseChange(x), abs: () => confirmAbsence(),
+  skip: () => skipAnim(), diag: () => toDiag(), next: () => afterDiag(),
+  pick: k => pick(k), tr: (p, k) => trainAdd(p, k), trd: () => trainDone(),
+  again: () => { init(S.demo); resetChars(); S.phase = 'team'; onChange(); }
+};
+$panel.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]');
+  if (!b || b.disabled || !ACT[b.dataset.a]) return;
+  ACT[b.dataset.a](b.dataset.x, b.dataset.y);
+});
+
+// =====================================================================
+// ESCRITÓRIO ISOMÉTRICO (canvas)
+// =====================================================================
+const cv = document.getElementById('scene'), cx = cv.getContext('2d');
+const LW = 560, LH = 400, TW = 56, TH = 28, COLS = 10, ROWS = 8, WH = 112;
+const OX = LW / 2 - (COLS - ROWS) * TW / 4, OY = 128;
+let SC = 1, DPR = 1;
+function fitCanvas() {
+  const w = cv.clientWidth || LW;
+  DPR = Math.min(2, window.devicePixelRatio || 1); SC = w / LW;
+  cv.width = Math.round(w * DPR); cv.height = Math.round(w * LH / LW * DPR);
+}
+new ResizeObserver(fitCanvas).observe(cv); fitCanvas();
+// Mudar a janela para outra tela troca a densidade de pixels sem mudar o tamanho: refaz o canvas.
+const dprNow = () => Math.min(2, window.devicePixelRatio || 1);
+
+// Converte coordenadas do piso (i, j) e altura z para a tela.
+const iso = (i, j, z = 0) => [OX + (i - j) * TW / 2, OY + (i + j) * TH / 2 - z];
+const EDGE = 'rgba(18,26,38,.38)';
+function poly(pts, fill, stroke) {
+  cx.beginPath(); pts.forEach(([x, y], k) => k ? cx.lineTo(x, y) : cx.moveTo(x, y)); cx.closePath();
+  if (fill) { cx.fillStyle = fill; cx.fill(); }
+  if (stroke) { cx.strokeStyle = stroke; cx.lineWidth = .8; cx.stroke(); }
+}
+function shade(hex, f) {
+  const n = parseInt(hex.slice(1), 16);
+  const c = v => Math.max(0, Math.min(255, Math.round(v * f)));
+  return `rgb(${c(n >> 16)},${c(n >> 8 & 255)},${c(n & 255)})`;
+}
+const tone = hex => ({top:shade(hex, 1.12), left:shade(hex, .93), right:shade(hex, .78)});
+// Bloco isométrico: face de cima, face voltada para +j (esquerda) e para +i (direita).
+function box(i, j, w, d, h, c, z0 = 0) {
+  const zt = z0 + h;
+  const A = z => iso(i, j, z), B = z => iso(i + w, j, z), C = z => iso(i + w, j + d, z), D = z => iso(i, j + d, z);
+  poly([D(z0), C(z0), C(zt), D(zt)], c.left, EDGE);
+  poly([B(z0), C(z0), C(zt), B(zt)], c.right, EDGE);
+  poly([A(zt), B(zt), C(zt), D(zt)], c.top, EDGE);
+}
+const R = (x, y, w, h, c) => { cx.fillStyle = c; cx.fillRect(Math.round(x), Math.round(y), w, h); };
+function txt(s, x, y, color, size, weight = 500, align = 'left') {
+  cx.fillStyle = color; cx.font = `${weight} ${size}px "Pixelify Sans", ui-monospace, monospace`; cx.textAlign = align; cx.textBaseline = 'alphabetic'; cx.fillText(s, x, y);
+}
+function rrect(x, y, w, h, r, fill, stroke) {
+  cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r); cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath();
+  if (fill) { cx.fillStyle = fill; cx.fill(); } if (stroke) { cx.strokeStyle = stroke; cx.lineWidth = 1; cx.stroke(); }
+}
+// Desenho sobre as paredes: "a" anda ao longo da parede, "b" desce.
+const U = 0.894427, V = 0.447214;
+function onRightWall(i0, z0, fn) { const [x, y] = iso(i0, 0, z0); cx.save(); cx.transform(U, V, 0, 1, x, y); fn(); cx.restore(); }
+function onLeftWall(j0, z0, fn) { const [x, y] = iso(0, j0, z0); cx.save(); cx.transform(U, -V, 0, 1, x, y); fn(); cx.restore(); }
+
+// Posições no escritório: 3 mesas (uma por pessoa contratada), mesa de reunião, fila de candidatos e porta.
+const DESK = [{i:1.2, j:1.6}, {i:3.8, j:1.6}, {i:6.4, j:1.6}];
+const AT_DESK = s => ({i:DESK[s].i + .85, j:DESK[s].j + 1.35});
+const AT_TABLE = [{i:4.3, j:5.0}, {i:5.3, j:5.0}, {i:6.3, j:5.0}];
+const LINEUP = {Ana:{i:1.6, j:4.3}, Bruno:{i:2.9, j:4.3}, Carla:{i:4.2, j:4.3}, Diego:{i:5.5, j:4.3}, Elis:{i:6.8, j:4.3}};
+const DOOR = {i:.7, j:6.95};
+const AISLE = 4.3;
+const CH = {};
+function resetChars() { CANDS.forEach(p => CH[p] = {i:LINEUP[p].i, j:LINEUP[p].j, path:[], face:'front', walking:false, vis:true}); }
+resetChars();
+
+function goTo(p, t) {
+  const c = CH[p], end = c.path.length ? c.path[c.path.length - 1] : c;
+  if (Math.abs(end.i - t.i) < .01 && Math.abs(end.j - t.j) < .01) return;
+  c.path = [{i:c.i, j:AISLE}, {i:t.i, j:AISLE}, {i:t.i, j:t.j}];
+}
+function updateTargets() {
+  CANDS.forEach(p => {
+    const c = CH[p];
+    if (S.phase === 'intro' || S.phase === 'team') { c.vis = true; goTo(p, LINEUP[p]); return; }
+    if (!team().includes(p)) {           // não contratado: sai pela porta
+      if (!c.vis) return;
+      goTo(p, DOOR);
+      if (!c.path.length && Math.abs(c.i - DOOR.i) < .02 && Math.abs(c.j - DOOR.j) < .02) c.vis = false;
+      return;
+    }
+    c.vis = S.absent !== p;
+    if (!c.vis) return;
+    const s = team().indexOf(p);
+    goTo(p, S.phase === 'exec' ? AT_DESK(s) : AT_TABLE[s]);
+  });
+}
+function step(dt) {
+  CANDS.forEach(p => {
+    const c = CH[p];
+    if (!c.path.length) { c.walking = false; return; }
+    const t = c.path[0], dx = t.i - c.i, dy = t.j - c.j, dist = Math.hypot(dx, dy), sp = (RM ? 60 : 3.4) * dt;
+    if (dist <= sp) { c.i = t.i; c.j = t.j; c.path.shift(); } else { c.i += dx / dist * sp; c.j += dy / dist * sp; }
+    c.walking = c.path.length > 0;
+    if (dist > .001) c.face = (dx + dy) < 0 ? 'back' : 'front';
+  });
+}
+
+// Animação da execução: cada demanda passa por "fazendo" e termina com o resultado do dado.
+let ANIM = null;
+const POPS = [];
+function startAnim() {
+  const base = RM ? .3 : 1.2, gap = RM ? .35 : .9;
+  ANIM = {t0:performance.now() / 1000, items:S.out.map((_, k) => ({at:base + k * gap, started:false})), end:base + S.out.length * gap + (RM ? .3 : .9)};
+}
+function popupFor(x) {
+  const c = CH[x.who]; if (!c) return;
+  const text = x.kind === 'rw' ? `−${x.h}h` : x.kind === 'caught' ? `${x.roll} > ${x.sp}% · revisão +${x.d}` : x.kind === 'bug' ? `${x.roll} > ${x.sp}% · ${x.d}` : `${x.roll} ≤ ${x.sp}% · +${x.d}`;
+  const color = {ok:'#1E9E58', caught:'#D9822B', bug:'#D93A48', rw:'#7C6BB0'}[x.kind];
+  POPS.push({i:c.i, j:c.j, text, color, kind:x.kind, dice:x.kind !== 'rw', t0:performance.now() / 1000});
+}
+function tickAnim(now) {
+  if (!ANIM || S.phase !== 'exec') return;
+  const t = now - ANIM.t0;
+  let changed = false;
+  ANIM.items.forEach((it, k) => {
+    const x = S.out[k], o = T(x.id);
+    if (!it.started && t >= it.at) { it.started = true; if (o) o.status = 'doing'; }
+    if (!x.done && t >= it.at + .65) { applyOutcome(k); popupFor(x); changed = true; }
+  });
+  if (changed) { renderStats(); const ul = document.getElementById('execLog'); if (ul) ul.innerHTML = execItems(); }
+  if (t >= ANIM.end) { ANIM = null; finish(); }
+}
+function skipAnim() {
+  if (!ANIM) return;
+  S.out.forEach((x, k) => { if (!x.done) { applyOutcome(k); popupFor(x); } });
+  ANIM = null; finish();
+}
+
+// ---- Cenário ----
+function drawFloor() {
+  poly([iso(0, ROWS), iso(COLS, ROWS), iso(COLS, ROWS, -12), iso(0, ROWS, -12)], '#8994A4');
+  poly([iso(COLS, 0), iso(COLS, ROWS), iso(COLS, ROWS, -12), iso(COLS, 0, -12)], '#727E8F');
+  for (let i = 0; i < COLS; i++) for (let j = 0; j < ROWS; j++)
+    poly([iso(i, j), iso(i + 1, j), iso(i + 1, j + 1), iso(i, j + 1)], (i + j) % 2 ? '#C3CCD7' : '#CBD3DD');
+  poly([iso(3.9, 4.75), iso(6.9, 4.75), iso(6.9, 7.3), iso(3.9, 7.3)], '#9FB3D4', '#8399BF');
+}
+function drawWalls(t) {
+  box(-.25, -.25, COLS + .25, .25, WH, {top:'#F2F4F7', left:'#DAE1EA', right:'#A7B2C0'});
+  box(-.25, 0, .25, ROWS, WH, {top:'#F2F4F7', left:'#A7B2C0', right:'#C6CFDB'});
+  poly([iso(0, 0), iso(COLS, 0), iso(COLS, 0, 7), iso(0, 0, 7)], '#8C97A6');
+  poly([iso(0, 0), iso(0, ROWS), iso(0, ROWS, 7), iso(0, 0, 7)], '#7D8898');
+  drawWindow(t); drawKanban(); drawPoster(); drawDoor(); drawClock(t);
+}
+function drawWindow(t) {
+  onRightWall(6.7, 98, () => {
+    R(-3, -3, 86, 56, '#E9EEF4');
+    const g = cx.createLinearGradient(0, 0, 0, 50); g.addColorStop(0, '#8EC3EE'); g.addColorStop(1, '#D4EBFA');
+    cx.fillStyle = g; cx.fillRect(0, 0, 80, 50);
+    const off = RM ? 20 : (t * 4) % 110;
+    [[off - 20, 14], [off + 25, 28]].forEach(([x, y]) => { const xx = ((x % 110) + 110) % 110 - 15; cx.fillStyle = 'rgba(255,255,255,.85)'; cx.fillRect(xx, y, 16, 5); cx.fillRect(xx + 4, y - 3, 8, 3); });
+    cx.fillStyle = '#6F8199'; cx.fillRect(0, 36, 80, 14);
+    [[4, 26, 10], [18, 30, 8], [30, 22, 12], [46, 28, 9], [60, 24, 13]].forEach(([x, y, w]) => { cx.fillStyle = '#5A6B83'; cx.fillRect(x, y, w, 50 - y); });
+    R(39, 0, 2, 50, '#E9EEF4'); R(0, 24, 80, 2, '#E9EEF4');
+  });
+}
+function noteColor(o) {
+  if (o.rw) return o.status === 'rw' ? '#CDBFF2' : '#B79CED';
+  return {todo:'#F6D365', doing:'#7FB2F0', ok:'#7ED69B', caught:'#F4A259', bug:'#EF6B73'}[o.status] || '#F6D365';
+}
+function drawKanban() {
+  onRightWall(.7, 102, () => {
+    R(-3, -3, 134, 68, '#66717F'); R(0, 0, 128, 62, '#FBFCFD');
+    ['A FAZER', 'FAZENDO', 'FEITO'].forEach((c, k) => { txt(c, 4 + k * 42.5, 9, '#4A5565', 7, 700); if (k) R(k * 42.5, 2, 1, 58, '#D5DBE3'); });
+    if (!['plan', 'event', 'exec', 'result', 'diag', 'retro', 'train', 'end'].includes(S.phase)) return;
+    const cnt = [0, 0, 0];
+    accepted().forEach(o => {
+      const col = o.status === 'todo' ? 0 : o.status === 'doing' ? 1 : 2, k = cnt[col]++;
+      if (k > 11) return;
+      const x = 3 + col * 42.5 + (k % 3) * 13, y = 14 + Math.floor(k / 3) * 11;
+      R(x, y, 11, 9, noteColor(o)); R(x, y, 11, 2, 'rgba(0,0,0,.12)');
+      if (o.status === 'bug') { R(x + 4, y + 3, 3, 4, '#5A1A20'); R(x + 3, y + 4, 1, 1, '#5A1A20'); R(x + 7, y + 4, 1, 1, '#5A1A20'); }
+      if (o.status === 'ok') { R(x + 3, y + 5, 2, 1, '#1D6B3C'); R(x + 5, y + 6, 1, 1, '#1D6B3C'); R(x + 6, y + 3, 1, 3, '#1D6B3C'); }
+    });
+  });
+}
+function drawPoster() {
+  onLeftWall(4.35, 102, () => {
+    R(-2, -2, 92, 74, '#66717F'); R(0, 0, 88, 70, '#FFFFFF');
+    txt('MR-MPS-SW', 5, 10, '#2C59CF', 8, 700);
+    const g = S.gActive, ever = S.gEver;
+    ['G', 'F', 'E', 'D', 'C', 'B', 'A'].forEach((l, k) => {
+      const h = 7 + k * 4.5, x = 5 + k * 11.4, y = 56 - h;
+      const col = k === 0 ? (g ? '#2C59CF' : ever ? '#9DB3EE' : '#D3D9E2') : (k === 1 && ever) ? '#E2E9FB' : '#E3E7ED';
+      R(x, y, 9, h, col);
+      txt(l, x + 4.5, y - 2, k === 0 && g ? '#2C59CF' : '#5B6676', 7, 700, 'center');
+    });
+    txt(g ? 'nível atual: G' : ever ? 'G não mantido' : 'sem nível ainda', 5, 66, '#4A5565', 7, 500);
+  });
+}
+function drawDoor() {
+  onLeftWall(7.75, 74, () => {
+    R(-3, -3, 46, 77, '#6E5A48'); R(0, 0, 40, 74, '#9C7B5E'); R(4, 4, 32, 30, '#A88866'); R(4, 38, 32, 32, '#A88866');
+    R(32, 38, 4, 3, '#E3C46A');
+  });
+}
+function drawClock(t) {
+  onRightWall(5.05, 104, () => {
+    cx.fillStyle = '#FFFFFF'; cx.beginPath(); cx.arc(12, 12, 11, 0, 7); cx.fill(); cx.strokeStyle = '#66717F'; cx.lineWidth = 2; cx.stroke();
+    const a = RM ? 1 : t * .5, b = RM ? 3 : t * .04;
+    cx.strokeStyle = '#2B313B'; cx.lineWidth = 1.2;
+    cx.beginPath(); cx.moveTo(12, 12); cx.lineTo(12 + Math.sin(a) * 8, 12 - Math.cos(a) * 8); cx.stroke();
+    cx.beginPath(); cx.moveTo(12, 12); cx.lineTo(12 + Math.sin(b) * 5, 12 - Math.cos(b) * 5); cx.stroke();
+  });
+}
+function drawDesk(s, t) {
+  const {i, j} = DESK[s], p = team()[s], c = p ? CH[p] : null;
+  box(i, j, 1.7, .85, 20, tone('#B5824F'));
+  box(i + .55, j + .1, .62, .1, 18, tone('#2B313B'), 20);
+  const sj = j + .2;
+  const on = !!c && S.phase === 'exec' && c.vis && !c.walking;
+  poly([iso(i + .6, sj, 23), iso(i + 1.12, sj, 23), iso(i + 1.12, sj, 36), iso(i + .6, sj, 36)], on ? '#163556' : '#3A4A5E');
+  if (on) ['#7FDBCA', '#F6D365', '#C3A6FF', '#9AD1FF'].forEach((col, k) => {
+    const w = .1 + ((Math.sin((RM ? 1 : t) * 5 + k * 1.7 + i) + 1) / 2) * .34, z = 33.5 - k * 3;
+    const a = iso(i + .64, sj, z), b = iso(i + .64 + w, sj, z);
+    cx.strokeStyle = col; cx.lineWidth = 1.3; cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke();
+  });
+  box(i + .5, j + .45, .7, .22, 1.5, tone('#DDE2E8'), 20);
+  box(i + 1.38, j + .3, .13, .13, 5, tone('#F4F6F8'), 20);
+  if (p && S.recycle[p]) { box(i + .12, j + .35, .3, .22, 3, tone('#3B6FD6'), 20); box(i + .12, j + .35, .3, .22, 2, tone('#E9C46A'), 23); }
+  if (p && S.absent === p) { box(i + .15, j + .3, .25, .2, .5, tone('#F6D365'), 20); }
+}
+function drawTable() {
+  box(4.3, 5.6, 2.0, 1.0, 15, tone('#CFA274'));
+  poly([iso(4.6, 5.8, 15.2), iso(5.0, 5.8, 15.2), iso(5.0, 6.1, 15.2), iso(4.6, 6.1, 15.2)], '#FFFFFF');
+  poly([iso(5.4, 5.9, 15.2), iso(5.9, 5.9, 15.2), iso(5.9, 6.3, 15.2), iso(5.4, 6.3, 15.2)], '#FFF4C2');
+}
+function drawCounter(t) {
+  box(8.3, .15, 1.5, .8, 22, tone('#8E9AAB'));
+  box(8.45, .25, .45, .4, 16, tone('#2E3440'), 22);
+  box(9.2, .3, .2, .2, 6, tone('#C0663E'), 22);
+  const [px, py] = iso(9.3, .4, 30); cx.fillStyle = '#3F9A5B'; cx.beginPath(); cx.arc(px, py, 5, 0, 7); cx.fill();
+  if (!RM) for (let k = 0; k < 3; k++) { const f = (t * .6 + k / 3) % 1, [sx, sy] = iso(8.67, .45, 40 + f * 16); cx.fillStyle = `rgba(255,255,255,${.6 * (1 - f)})`; cx.beginPath(); cx.arc(sx + Math.sin(f * 6 + k) * 2, sy, 2 + f * 2, 0, 7); cx.fill(); }
+}
+function drawPlant(i, j) {
+  box(i, j, .42, .42, 11, tone('#C0663E'));
+  const [x, y] = iso(i + .21, j + .21, 11);
+  [['#2F7D4A', 0, -12, 9], ['#3F9A5B', -6, -8, 7], ['#4FB06C', 6, -9, 7], ['#3F9A5B', 0, -20, 6]].forEach(([c, dx, dy, r]) => { cx.fillStyle = c; cx.beginPath(); cx.arc(x + dx, y + dy, r, 0, 7); cx.fill(); });
+}
+function drawChar(i, j, L, face, o) {
+  const [x, y0] = iso(i, j), t = o.t;
+  const bob = o.walking && !RM ? Math.abs(Math.sin(t * 10)) * 1.6 : 0, y = y0 - bob;
+  if (o.ring) { cx.strokeStyle = o.ring; cx.lineWidth = 2; cx.beginPath(); cx.ellipse(x, y0, 13, 6.5, 0, 0, 7); cx.stroke(); }
+  cx.fillStyle = 'rgba(20,30,45,.22)'; cx.beginPath(); cx.ellipse(x, y0, 9, 4.2, 0, 0, 7); cx.fill();
+  const ls = o.walking && !RM ? Math.sin(t * 10) * 2 : 0;
+  R(x - 6, y - 13 - Math.max(0, ls), 5, 13, L.pants); R(x + 1, y - 13 - Math.max(0, -ls), 5, 13, shade(L.pants, .85));
+  R(x - 6, y - 2, 5, 2, '#1F2328'); R(x + 1, y - 2, 5, 2, '#1F2328');
+  R(x - 8, y - 31, 16, 19, L.shirt); R(x + 4, y - 31, 4, 19, shade(L.shirt, .8));
+  if (o.typing) { const a = RM ? 0 : Math.sin(t * 16) * 1.2; R(x - 11, y - 29 + a, 4, 9, L.shirt); R(x + 7, y - 29 - a, 4, 9, shade(L.shirt, .8)); }
+  else { R(x - 11, y - 30, 4, 14, L.shirt); R(x + 7, y - 30, 4, 14, shade(L.shirt, .8)); R(x - 11, y - 16, 4, 3, L.skin); R(x + 7, y - 16, 4, 3, shade(L.skin, .9)); }
+  R(x - 7, y - 46, 14, 15, L.skin);
+  if (face === 'back') R(x - 7, y - 47, 14, 13, L.hair);
+  else {
+    R(x - 7, y - 47, 14, 5, L.hair); R(x - 7, y - 44, 2, 7, L.hair); R(x + 5, y - 44, 2, 7, L.hair);
+    R(x - 4, y - 40, 2, 2, '#1B1B1B'); R(x + 2, y - 40, 2, 2, '#1B1B1B');
+    const m = o.mood, mc = '#7A3B2E';
+    if (m >= 60) { R(x - 2, y - 35, 4, 1, mc); R(x - 3, y - 36, 1, 1, mc); R(x + 2, y - 36, 1, 1, mc); }
+    else if (m >= 35) R(x - 2, y - 35, 4, 1, mc);
+    else { R(x - 2, y - 36, 4, 1, mc); R(x - 3, y - 35, 1, 1, mc); R(x + 2, y - 35, 1, 1, mc); }
+  }
+  cx.strokeStyle = 'rgba(18,26,38,.35)'; cx.lineWidth = .8; cx.strokeRect(Math.round(x - 8) + .4, Math.round(y - 31) + .4, 16, 19); cx.strokeRect(Math.round(x - 7) + .4, Math.round(y - 47) + .4, 14, 16);
+}
+function drawPerson(p, t) {
+  const c = CH[p], atWork = S.phase === 'exec' && !c.walking && team().includes(p);
+  const ring = S.phase === 'team' && team().includes(p) ? '#2C59CF' : null;
+  drawChar(c.i, c.j, LOOK[p], c.walking ? c.face : (atWork ? 'back' : 'front'), {t, walking:c.walking, typing:atWork, mood:S.moral[p], ring});
+}
+function bubble(x, y, text) {
+  cx.font = '600 9px "Pixelify Sans", ui-monospace, monospace';
+  const w = cx.measureText(text).width + 12, bx = Math.max(4, Math.min(LW - w - 4, x - w / 2));
+  rrect(bx, y - 16, w, 16, 4, '#FFFFFF', '#2B313B');
+  poly([[x - 4, y], [x + 4, y], [x, y + 6]], '#FFFFFF');
+  cx.strokeStyle = '#2B313B'; cx.beginPath(); cx.moveTo(x - 4, y); cx.lineTo(x, y + 6); cx.lineTo(x + 4, y); cx.stroke();
+  txt(text, bx + w / 2, y - 5, '#1B2430', 9, 600, 'center');
+}
+function drawOverlay(t) {
+  CANDS.forEach(p => {
+    const c = CH[p]; if (!c.vis) return;
+    const [x, y] = iso(c.i, c.j);
+    cx.font = '700 8px "Pixelify Sans", ui-monospace, monospace';
+    const w = cx.measureText(p).width + 10;
+    rrect(x - w / 2, y - 62, w, 11, 3, LOOK[p].shirt); txt(p, x, y - 53.5, '#FFFFFF', 8, 700, 'center');
+    if (!team().includes(p)) return;
+    if (S.phase === 'exec' && S.recycle[p] && !c.walking) bubble(x, y - 66, `estudando ${AX_SHORT[S.recycle[p]]}`);
+    else if (S.phase === 'exec' && S.overSnap[p] && !c.walking) {
+      const bobY = RM ? 0 : Math.sin(t * 8) * 1.5;
+      rrect(x + 9, y - 76 + bobY, 12, 12, 6, '#D93A48'); txt('!', x + 15, y - 66.5 + bobY, '#FFFFFF', 9, 700, 'center');
+      cx.fillStyle = '#7FC4F0'; cx.beginPath(); cx.arc(x - 9, y - 44 + ((t * 20) % 8), 1.6, 0, 7); cx.fill();
+    } else if (S.moral[p] < 50) {
+      cx.fillStyle = '#8A94A3'; [[0, 0, 4], [5, -1, 5], [10, 0, 4]].forEach(([dx, dy, r]) => { cx.beginPath(); cx.arc(x + 10 + dx, y - 70 + dy, r, 0, 7); cx.fill(); });
+      R(x + 12, y - 64 + ((t * 10) % 6), 1, 2, '#6FA8DC'); R(x + 17, y - 63 + ((t * 12) % 6), 1, 2, '#6FA8DC');
+    }
+  });
+  if (S.phase === 'event') {
+    if (S.evType === 'change') { const [x, y] = iso(DOOR.i, DOOR.j); bubble(x + 30, y - 66, 'Quero mudar uma demanda!'); }
+    else { const c = CH[S.ev]; if (c && c.vis) { const [x, y] = iso(c.i, c.j); bubble(x, y - 66, 'Vou precisar faltar...'); } }
+  }
+  if (S.absent && team().includes(S.absent)) { const d = DESK[team().indexOf(S.absent)], [x, y] = iso(d.i + .3, d.j + .4, 30); bubble(x, y, `${S.absent} ausente`); }
+  for (let k = POPS.length - 1; k >= 0; k--) {
+    const P = POPS[k], age = t - P.t0;
+    if (age > 2) { POPS.splice(k, 1); continue; }
+    const [x, y] = iso(P.i, P.j);
+    cx.globalAlpha = Math.max(0, 1 - Math.max(0, age - 1.3) / .7);
+    cx.font = '700 10px "Pixelify Sans", ui-monospace, monospace';
+    const pad = P.dice ? 20 : 12, w = cx.measureText(P.text).width + pad, py = y - 84 - age * 12;
+    const bx = Math.max(4, Math.min(LW - w - 4, x - w / 2));
+    rrect(bx, py, w, 15, 4, P.color);
+    if (P.dice) { R(bx + 4, py + 3, 9, 9, '#FFFFFF'); R(bx + 6, py + 5, 2, 2, P.color); R(bx + 9, py + 8, 2, 2, P.color); }
+    txt(P.text, bx + pad - 4 + (w - pad) / 2, py + 11, '#FFFFFF', 10, 700, 'center');
+    cx.globalAlpha = 1;
+  }
+}
+function draw(now) {
+  const t = now / 1000;
+  cx.setTransform(DPR * SC, 0, 0, DPR * SC, 0, 0);
+  cx.clearRect(0, 0, LW, LH);
+  drawFloor(); drawWalls(t);
+  const items = [];
+  DESK.forEach((d, s) => items.push({k:d.i + .85 + d.j + .42, f:() => drawDesk(s, t)}));
+  items.push({k:5.3 + 6.1, f:drawTable});
+  items.push({k:9.05 + .55, f:() => drawCounter(t)});
+  items.push({k:9.5 + 6.9, f:() => drawPlant(9.25, 6.75)});
+  items.push({k:.55 + 3.6, f:() => drawPlant(.3, 3.4)});
+  CANDS.forEach(p => { if (CH[p].vis) items.push({k:CH[p].i + CH[p].j, f:() => drawPerson(p, t)}); });
+  if (S.phase === 'event' && S.evType === 'change') items.push({k:DOOR.i + DOOR.j, f:() => drawChar(DOOR.i, DOOR.j, CLIENT, 'front', {t, mood:40})});
+  items.sort((a, b) => a.k - b.k).forEach(x => x.f());
+  drawOverlay(t);
+}
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (dprNow() !== DPR) fitCanvas();
+  updateTargets(); step(dt); tickAnim(now / 1000);
+  draw(now);
+  requestAnimationFrame(loop);
+}
+
+init();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
