@@ -1,12 +1,12 @@
 # Relatório do jogo Sprint Office
 
-Atualizado em 28/11/2026. Versão em PDF: [relatorio-sprint-office.pdf](relatorio-sprint-office.pdf).
+Atualizado em 01/12/2026. Versão em PDF: [relatorio-sprint-office.pdf](relatorio-sprint-office.pdf).
 
 ## Identificação
 
 **Sprint Office** é um jogo digital de gerenciamento para 1 jogador (na apresentação, a turma vota as decisões): montar uma equipe, planejar 5 sprints em 5 a 10 minutos e levar o processo ao nível G do MR-MPS-SW sem perder o cliente nem esgotar a equipe.
 
-- **Grupo:** [nomes dos integrantes].
+- **Grupo:** João Pedro Delmonaco, Arlley Sousa e Igor Duim.
 - **Recursos:** navegador; o jogo está publicado em [delmonaco-tech.github.io/sprint-office](https://delmonaco-tech.github.io/sprint-office/) e o código, com instruções, em [github.com/delmonaco-tech/sprint-office](https://github.com/delmonaco-tech/sprint-office). O arquivo único `index.html` também roda sem instalação nem internet. Modo demonstração com sorteio fixo (semente 2026). Feito em HTML, CSS e JavaScript, com apoio de IA, como o enunciado permite.
 
 ## Regras, mecânicas e fim de jogo

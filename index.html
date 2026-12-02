@@ -38,10 +38,12 @@
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-body);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1280px;margin:0 auto;padding-block:16px 40px;display:grid;gap:14px}
+.wrap{max-width:1320px;margin:0 auto;padding-block:12px;display:grid;gap:12px}
 h2{font-family:var(--f-pixel);font-weight:700;font-size:1.5rem;line-height:1.15;margin:0;text-wrap:balance}
 p{margin:0}
 ul{margin:0;padding-left:1.2em;display:grid;gap:5px}
+.steps{margin:0;padding-left:1.4em;display:grid;gap:6px;font-size:1.02rem}
+.steps li::marker{font-family:var(--f-pixel);color:var(--acc)}
 button{font:inherit}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
@@ -69,7 +71,11 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:560/400;max-width:100%}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 12px;font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);background:var(--panel)}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 .legend i{width:11px;height:9px;border-radius:2px;display:inline-block;border:1px solid rgba(0,0,0,.15)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:14px;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px 0;display:grid;gap:12px;min-width:0;align-content:start}
+.panel > :last-child:not(.actbar){margin-bottom:16px}
+/* Barra do botão principal: fica presa no pé do painel (ou da tela, no celular). */
+.actbar{position:sticky;bottom:0;margin:4px -16px 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));background:var(--panel);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;z-index:2;border-radius:0 0 12px 12px}
+.b.ghost{border-style:dashed;color:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .ph{display:grid;gap:4px}
 .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
@@ -88,10 +94,11 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:560/400;max-width:100%}
 .radar text{fill:var(--muted);font-size:9.5px;font-family:var(--f-body)}
 
 /* Candidatos */
-.cands{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.cand{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:6px;background:var(--panel);justify-items:start}
+.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.cand{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:4px;background:var(--panel);justify-items:start;text-align:left;color:var(--ink);cursor:pointer}
+.cand:hover{border-color:var(--acc)}
 .cand.on{border-color:var(--acc);background:var(--acc-soft)}
-.cand .radar{justify-self:center}
+.cand .radar{justify-self:center;width:130px;height:100px}
 .cand .nm{display:flex;align-items:center;gap:6px;font-weight:700}
 .lvls{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
 
@@ -102,6 +109,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:560/400;max-width:100%}
 .mate .nm{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.92rem}
 .dot{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
 .mate .sk{color:var(--muted);font-size:.78rem;overflow-wrap:anywhere}
+.mate .ld{margin-left:auto;font-weight:400;color:var(--muted);font-size:.82rem}
 .mate .ld.over{color:var(--bad);font-weight:700}
 .summary{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.9rem;background:var(--soft);border-radius:8px;padding:8px 12px}
 
@@ -119,9 +127,11 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:560/400;max-width:100%}
 .tag.acc{color:var(--acc);border-color:var(--acc);background:var(--panel)}
 .tk-d{font-size:.9rem;color:var(--muted)}
 .tk-d q{font-style:italic;color:var(--ink)}
-.odds{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
-.odds .pct{display:grid;gap:2px;min-width:0}
-.odds .pct b{font-family:var(--f-pixel);font-size:1.7rem;line-height:1}
+.odds{display:flex;gap:4px 12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 10px 4px 4px}
+.odds .radar{width:104px;height:84px}
+.odds .pct{display:grid;gap:2px;min-width:0;flex:1}
+.odds .pct b{font-family:var(--f-pixel);font-size:1.6rem;line-height:1}
+.why{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:.78rem;color:var(--muted)}
 .odds .pct b.hi{color:var(--ok)}.odds .pct b.md{color:var(--warn)}.odds .pct b.lo{color:var(--bad)}
 .odds ul{list-style:none;padding:0;gap:2px;font-size:.8rem;color:var(--muted)}
 .acts{display:flex;flex-wrap:wrap;gap:6px}
@@ -181,8 +191,10 @@ table.dg{width:100%;border-collapse:collapse;font-size:.88rem}
 .checks{list-style:none;padding:0}
 .checks li::before{content:"✗ ";color:var(--bad);font-weight:700}
 .checks li.ok::before{content:"✓ ";color:var(--ok)}
-footer{font-size:.8rem;color:var(--muted);text-align:center}
-
+/* Tela larga: o painel cabe na altura da janela e rola por dentro; a página não precisa rolar. */
+@media (min-width:981px){
+  .panel{max-height:max(420px, calc(100dvh - var(--stage-top, 130px) - 12px));overflow:auto;overscroll-behavior:contain}
+}
 @media (max-width:980px){
   .stage{grid-template-columns:minmax(0,1fr)}
   .scenewrap{position:static}
@@ -222,7 +234,6 @@ footer{font-size:.8rem;color:var(--muted);text-align:center}
     <section class="panel" id="panel" aria-label="Decisões do sprint"></section>
   </div>
   <p class="sr" id="status" role="status" aria-live="polite"></p>
-  <footer id="foot">Jogo educativo da disciplina Qualidade de Software. O nível mostrado é um diagnóstico interno inspirado no Guia Geral MPS de Software:2024 (SOFTEX), não uma avaliação oficial.</footer>
 </div>
 
 <script>
@@ -267,14 +278,14 @@ const POOL = [
 
 // Melhorias da retrospectiva. Cada processo do MR-MPS-SW muda uma regra do jogo.
 const IMP = {
-  GPR:{nm:'Plano de sprint', grp:'G', ref:'GPR 4 · GPR 6 · GPR 11 · GPR 14', ef:'Mostra a carga de cada pessoa contra as horas disponíveis e a estimativa de custo do sprint, e avisa quando o plano é inviável.'},
-  REQ:{nm:'Checklist de requisitos', grp:'G', ref:'REQ 1 · REQ 4 · REQ 5', ef:'Esclarecer requisito vago e analisar o impacto de uma mudança passam a custar 0h.'},
-  CAP:{nm:'Plano de capacitação', grp:'G', ref:'CAP 1 · CAP 2', ef:'Cada pessoa sobe 1 nível na especialidade que você escolher, e a chance de aprender ao entregar acima do próprio nível sobe de 30% para 50%.'},
+  GPR:{nm:'Plano de sprint', grp:'G', ref:'GPR 4 · GPR 6 · GPR 11 · GPR 14', ef:'Mostra carga × horas e a estimativa de custo; avisa quando o plano é inviável.'},
+  REQ:{nm:'Checklist de requisitos', grp:'G', ref:'REQ 1 · REQ 4 · REQ 5', ef:'Esclarecer requisitos e analisar mudanças passam a custar 0h.'},
+  CAP:{nm:'Plano de capacitação', grp:'G', ref:'CAP 1 · CAP 2', ef:'Cada pessoa sobe 1 nível agora, e aprender fazendo passa de 30% para 50%.'},
   VV: {nm:'Revisão por pares', grp:'F', ref:'VV 1 a VV 4', ef:'A revisão passa a pegar 100% dos defeitos (antes, 70%).'},
-  MED:{nm:'Medição do processo', grp:'F', ref:'MED 1 a MED 5', ef:'Mostra a chance de sucesso de cada pessoa em cada demanda antes de você atribuir.'},
-  GCO:{nm:'Gerência de configuração', grp:'F', ref:'GCO 1 a GCO 4', ef:'Com baseline e controle de versões, defeito no cliente vira 1h de retrabalho (antes, 2h) e mudança sem análise deixa de somar risco.'},
-  RH: {nm:'Gestão de pessoas', grp:'RH', ref:'MR-MPS-RH · GPE 7 a 9', ef:'Sobrecarga tira metade da moral, a recuperação dobra e moral baixa deixa de reduzir as horas.'},
-  EXTRA:{nm:'Hora extra no próximo sprint', grp:'X', ref:'atalho, não é processo', ef:'+1h para cada pessoa no próximo sprint, paga a 1,5×, e −15 de moral para todos no fim dele.'}
+  MED:{nm:'Medição do processo', grp:'F', ref:'MED 1 a MED 5', ef:'Mostra a chance de cada pessoa em cada demanda antes de atribuir.'},
+  GCO:{nm:'Gerência de configuração', grp:'F', ref:'GCO 1 a GCO 4', ef:'Baseline e versões: defeito no cliente vira 1h de retrabalho e mudança sem análise não soma risco.'},
+  RH: {nm:'Gestão de pessoas', grp:'RH', ref:'MR-MPS-RH · GPE 7 a 9', ef:'Sobrecarga tira metade da moral, a recuperação dobra e moral baixa não reduz as horas.'},
+  EXTRA:{nm:'Hora extra no próximo sprint', grp:'X', ref:'atalho, não é processo', ef:'+1h para cada um no próximo sprint (paga a 1,5×) e −15 de moral para todos.'}
 };
 const G_PROCS = ['GPR', 'REQ', 'CAP'];
 const F_PROCS = ['VV', 'MED', 'GCO'];
@@ -504,13 +515,13 @@ function finish() {
   const why = x => x.causes.length ? x.causes.map(c => c.txt).join(', ') : 'falha ocasional';
   const dice = x => `dado ${x.roll} ${x.roll <= x.sp ? '≤' : '>'} ${x.sp}%`;
   S.out.forEach(x => {
-    if (x.kind === 'rw') { L.push({k:'rw', txt:`${x.who} gastou ${x.h}h em “${x.nm.replace('Retrabalho: ', '')}” sem gerar valor novo.`, cc:['custo do retrabalho']}); return; }
+    if (x.kind === 'rw') { L.push({k:'rw', txt:`${x.who} gastou ${x.h}h refazendo “${x.nm.replace('Retrabalho: ', '')}”.`, cc:['retrabalho']}); return; }
     if (x.kind === 'ok') {
       S.st.ok++;
-      L.push({k:'ok', txt:`“${x.nm}” entregue por ${x.who} (${dice(x)}): +${x.d}.` + (x.fit ? ' Atendia ao nível exigido: menos esforço e mais valor.' : ''), cc:x.fit ? ['CAP'] : []});
+      L.push({k:'ok', txt:`“${x.nm}” entregue por ${x.who} (${dice(x)}): +${x.d}.`, cc:x.fit ? ['CAP'] : []});
       if (x.grow && x.grow.ok && S.lv[x.who][x.grow.ax] < 5) {
         S.lv[x.who][x.grow.ax]++; S.st.ups++;
-        L.push({k:'up', txt:`${x.who} subiu ${x.grow.ax} para ${S.lv[x.who][x.grow.ax]} ao entregar acima do próprio nível (dado ${x.grow.r} ≤ ${x.grow.ch}%).`, cc:['CAP', 'MR-MPS-RH']});
+        L.push({k:'up', txt:`${x.who} aprendeu fazendo: ${x.grow.ax} subiu para ${S.lv[x.who][x.grow.ax]}.`, cc:['CAP', 'MR-MPS-RH']});
       }
       return;
     }
@@ -518,11 +529,11 @@ function finish() {
     S.rw.push({nm:x.nm, h:x.rwh});
     if (x.kind === 'caught') {
       S.st.caught++;
-      L.push({k:'caught', txt:`“${x.nm}”: defeito (${dice(x)}; ${why(x)}). A revisão pegou (dado ${x.rr} ≤ ${x.rp}%): entrega parcial +${x.d} e 1h de retrabalho no próximo sprint.`, cc:['VV', ...x.causes.map(c => c.cc)]});
+      L.push({k:'caught', txt:`“${x.nm}”: defeito (${dice(x)}; ${why(x)}), pego na revisão. +${x.d} e 1h de retrabalho.`, cc:['VV', ...x.causes.map(c => c.cc)]});
     } else {
       S.st.bug++;
-      L.push({k:'bug', txt:`“${x.nm}”: o defeito chegou ao cliente (${dice(x)}; ${why(x)}). ${x.rev ? `A revisão não pegou (dado ${x.rr} > ${x.rp}%).` : 'Ninguém revisou.'} ${x.d} de satisfação e ${x.rwh}h de retrabalho no próximo sprint.`, cc:x.causes.map(c => c.cc)});
-      if (!S.recycleNext[x.who]) { S.recycleNext[x.who] = x.ax; S.st.recic++; L.push({k:'rh', txt:`${x.who} vai para a reciclagem no próximo sprint: estuda ${x.ax}, rende só 1h e volta com +1 nível.`, cc:['CAP', 'VV']}); }
+      L.push({k:'bug', txt:`“${x.nm}”: defeito no cliente (${dice(x)}; ${why(x)}). ${x.rev ? 'A revisão não pegou.' : 'Ninguém revisou.'} ${x.d} e ${x.rwh}h de retrabalho.`, cc:x.causes.map(c => c.cc)});
+      if (!S.recycleNext[x.who]) { S.recycleNext[x.who] = x.ax; S.st.recic++; L.push({k:'rh', txt:`${x.who} vai para a reciclagem: só 1h no próximo sprint e +1 em ${x.ax}.`, cc:['CAP', 'VV']}); }
     }
   });
   // Quem estava em reciclagem neste sprint volta com +1 nível no eixo da falha.
@@ -534,16 +545,16 @@ function finish() {
   });
   // Moral (MR-MPS-RH): sobrecarga derruba, ritmo sustentável recupera.
   present().forEach(p => {
-    if (S.overSnap[p]) { const d = has('RH') ? 10 : 20; S.moral[p] = Math.max(0, S.moral[p] - d); L.push({k:'rh', txt:`${p} trabalhou acima das horas disponíveis: moral −${d}.`, cc:['GPR 11', 'MR-MPS-RH']}); }
+    if (S.overSnap[p]) { const d = has('RH') ? 10 : 20; S.moral[p] = Math.max(0, S.moral[p] - d); L.push({k:'rh', txt:`${p} passou das horas: moral −${d}.`, cc:['GPR 11', 'MR-MPS-RH']}); }
     else S.moral[p] = Math.min(100, S.moral[p] + (has('RH') ? 10 : 5));
   });
   if (S.absent) S.moral[S.absent] = Math.min(100, S.moral[S.absent] + 5);
-  if (S.extraNow) { S.extraUsed++; team().forEach(p => S.moral[p] = Math.max(0, S.moral[p] - 15)); L.push({k:'rh', txt:'A hora extra cobrou o preço: todos perderam 15 de moral.', cc:['MR-MPS-RH']}); }
-  if (!has('RH')) team().filter(p => S.moral[p] < 50).forEach(p => L.push({k:'rh', txt:`${p} está com moral ${S.moral[p]}: rende só 2h no próximo sprint.`, cc:['MR-MPS-RH']}));
+  if (S.extraNow) { S.extraUsed++; team().forEach(p => S.moral[p] = Math.max(0, S.moral[p] - 15)); L.push({k:'rh', txt:'Hora extra: todos perderam 15 de moral.', cc:['MR-MPS-RH']}); }
+  if (!has('RH')) team().filter(p => S.moral[p] < 50).forEach(p => L.push({k:'rh', txt:`${p} com moral ${S.moral[p]}: só 2h no próximo sprint.`, cc:['MR-MPS-RH']}));
   // Custo do sprint (indicador).
   const est = has('GPR') ? S.est : null;
   S.costTotal += S.cost.total;
-  L.push({k:'cost', txt:`Custo real do sprint: R$ ${S.cost.total}` + (est !== null ? ` (estimado R$ ${est}, desvio ${S.cost.total - est >= 0 ? '+' : '−'}R$ ${Math.abs(S.cost.total - est)}).` : '. Sem o processo de Gerência de Projetos não havia estimativa para comparar.'), cc:['GPR 4']});
+  L.push({k:'cost', txt:`Custo do sprint: R$ ${S.cost.total}` + (est !== null ? ` (estimado R$ ${est}, desvio ${S.cost.total - est >= 0 ? '+' : '−'}R$ ${Math.abs(S.cost.total - est)}).` : ' (sem estimativa: adote GPR).'), cc:['GPR 4']});
   // Diagnóstico: processos adotados + execução com evidência = nível G.
   const e = S.diag.ev, g = G_PROCS.every(k => has(k) && e[k]);
   S.diag.g = g; S.gFirst = g && !S.gEver; if (g) S.gEver = true; S.gActive = g;
@@ -591,7 +602,11 @@ const $panel = document.getElementById('panel');
 const $stats = document.getElementById('stats');
 const $rules = document.getElementById('rules');
 const $sceneWrap = document.getElementById('sceneWrap');
-const $foot = document.getElementById('foot');
+const $stage = document.querySelector('.stage');
+// Altura disponível para o painel: da linha do palco até o fim da janela.
+const setStageTop = () => document.documentElement.style.setProperty('--stage-top', Math.round($stage.getBoundingClientRect().top + window.scrollY) + 'px');
+new ResizeObserver(setStageTop).observe(document.querySelector('.hud'));
+window.addEventListener('resize', setStageTop);
 const $status = document.getElementById('status');   // aviso curto para leitores de tela a cada troca de fase
 const PHASE_NAME = {intro:'como jogar', team:'escolha da equipe', plan:'planejamento', event:'evento', exec:'execução', result:'resultado', diag:'diagnóstico', retro:'retrospectiva', train:'capacitação', end:'fim de jogo'};
 function statusText() {
@@ -628,22 +643,23 @@ function radarSVG(lv, req, color) {
   return s + '</svg>';
 }
 
+// Regras completas, só no botão "Regras". A tela inicial mostra apenas o objetivo e os passos.
 const RULES_HTML = `
 <ul>
-  <li><b>Monte a equipe:</b> escolha 3 de 5 candidatos. Cada um tem nível de 1 a 5 em cinco especialidades e um custo por hora; a equipe pode custar até R$ ${BUDGET}/h.</li>
-  <li><b>Planeje</b> cada sprint: aceite demandas do cliente e atribua cada uma a alguém. Cada pessoa tem 3h por sprint.</li>
-  <li>Cada demanda exige um nível em 1 ou 2 especialidades. O <b>radar</b> compara o exigido com a pessoa: cada nível que falta soma 10% de risco, até 30%. Quem atende ao nível gasta 1h a menos e gera +2 de valor.</li>
-  <li>Requisito <b>vago</b> soma 40% de risco e <b>esclarecer</b> custa 1h. Pessoa acima das horas soma 25%.</li>
-  <li>A etiqueta mostra a <b>chance de sucesso</b>: 100% menos o risco. Na execução, um <b>dado de 100 faces</b> decide: dá certo se o número for menor ou igual à chance.</li>
-  <li><b>Revisar</b> custa 1h. Se der defeito, outro dado pega o defeito em 70% dos casos. Defeito vira <b>retrabalho</b>; se chegar ao cliente, tira satisfação e manda quem fez para a <b>reciclagem</b> (1h no sprint seguinte, volta com +1 nível).</li>
-  <li>Entregar acima do próprio nível dá 30% de chance de subir 1 nível naquela especialidade.</li>
-  <li>Sobrecarga derruba a <b>moral</b>; abaixo de 50, a pessoa rende 2h. Do sprint 2 em diante há <b>eventos</b>: o cliente muda uma demanda ou alguém falta.</li>
-  <li>Depois de cada sprint, o <b>diagnóstico</b> mostra se os processos foram executados, e na <b>retrospectiva</b> você adota uma melhoria que muda as regras.</li>
+  <li><b>Equipe:</b> 3 de 5 candidatos, até R$ ${BUDGET}/h. Cada pessoa tem 3h por sprint.</li>
+  <li><b>Radar:</b> cada nível que falta soma 10% de risco (até 30%). Quem atende ao nível gasta 1h a menos e rende +2.</li>
+  <li><b>Risco extra:</b> requisito vago +40% (esclarecer custa 1h); pessoa acima das horas +25%.</li>
+  <li><b>Dado de 100 faces:</b> dá certo se sair menor ou igual à chance.</li>
+  <li><b>Revisar</b> (1h) pega 70% dos defeitos. Defeito no cliente tira satisfação, vira retrabalho e manda quem fez para a reciclagem.</li>
+  <li><b>Moral:</b> sobrecarga derruba; abaixo de 50, a pessoa rende 2h.</li>
+  <li>A partir do sprint 2 há <b>eventos</b>. Depois de cada sprint vêm o <b>diagnóstico</b> e uma <b>melhoria</b> de processo.</li>
 </ul>
-<div class="goal"><b>Vitória:</b> alcançar o nível G e terminar os ${SPRINTS} sprints com satisfação ≥ ${META} e moral média ≥ 40. <b>Derrota:</b> moral média abaixo de 30, a equipe se esgota. O custo do sprint é só um indicador.</div>`;
+<div class="goal"><b>Vitória:</b> nível G, satisfação ≥ ${META} e moral média ≥ 40 no fim do sprint ${SPRINTS}. <b>Derrota:</b> moral média abaixo de 30.</div>
+<p class="hint">Jogo da disciplina Qualidade de Software. O nível é um diagnóstico interno inspirado no Guia Geral MPS de Software:2024 (SOFTEX), não uma avaliação oficial.</p>`;
 $rules.innerHTML = RULES_HTML;
 document.getElementById('btnRules').addEventListener('click', e => {
   $rules.hidden = !$rules.hidden; e.currentTarget.setAttribute('aria-expanded', String(!$rules.hidden));
+  setStageTop();
 });
 
 function renderStats() {
@@ -659,117 +675,120 @@ function renderStats() {
     <div class="stat"><span>Moral média</span><b>${am}</b><div class="meter ${meterClass(am)}"><i style="width:${am}%"></i></div></div>
     <div class="stat"><span>Nível MR-MPS-SW</span><b>${lvl}</b></div>
     <div class="stat"><span>Custo acumulado</span><b>${brl(S.costTotal)}</b></div>
-    <div class="stat"><span>Processos adotados</span><b>${S.imp.length ? S.imp.map(k => `<i class="cc">${k}</i>`).join(' ') : 'nenhum'}</b></div>`;
+    <div class="stat"><span>Processos adotados</span><b>${S.imp.length ? S.imp.map(k => `<i class="cc">${k}</i>`).join(' ') : 'nenhum'}</b></div>
+    ${S.demo ? `<div class="stat"><span>Sorteio fixo</span><b>semente ${SEED}</b></div>` : ''}`;
 }
 
 function crewHTML() {
   return `<div class="crew">${team().map(p => {
     const abs = p === S.absent, h = hoursOf(p), l = loadOf(p), over = l > h;
-    const loadTxt = abs ? 'ausente neste sprint'
-      : has('GPR') ? `carga <b>${l}h</b> de ${h}h disponíveis`
-      : `${h}h disponíveis · carga não acompanhada`;
+    const hrs = abs ? 'ausente' : has('GPR') ? `${l}h de ${h}h` : `${h}h`;
     return `<div class="mate ${abs ? 'abs' : ''}">
-      <div class="nm"><i class="dot" style="background:${LOOK[p].shirt}"></i>${p} <span class="sk">${brl(rateOf(p))}/h</span></div>
+      <div class="nm"><i class="dot" style="background:${LOOK[p].shirt}"></i>${p}<span class="ld ${has('GPR') && over && !abs ? 'over' : ''}">${hrs}</span></div>
       <div class="sk">${lvLine(p)}</div>
-      <div class="meter ${meterClass(S.moral[p])}"><i style="width:${S.moral[p]}%"></i></div>
-      <div class="sk">moral ${S.moral[p]}${S.recycle[p] ? ` · em reciclagem (${S.recycle[p]})` : ''}</div>
-      <div class="ld ${has('GPR') && over && !abs ? 'over' : ''}">${loadTxt}</div></div>`;
+      <div class="meter ${meterClass(S.moral[p])}" title="moral ${S.moral[p]}"><i style="width:${S.moral[p]}%"></i></div></div>`;
   }).join('')}</div>`;
 }
 
 function planSummaryHTML() {
-  if (!has('GPR')) return `<p class="hint">Sem o processo de Gerência de Projetos ninguém soma a carga nem estima o custo. Some você mesmo pelas horas de cada demanda, ou adote o <b>Plano de sprint (GPR)</b> na retrospectiva.</p>`;
+  if (!has('GPR')) return `<p class="hint">Cada pessoa tem até 3h. Sem GPR, somar a carga é com você.</p>`;
   const tot = accepted().reduce((s, o) => s + costOf(o), 0), cap = present().reduce((s, p) => s + hoursOf(p), 0);
   const over = present().filter(overloaded);
-  return `<div class="summary"><span>Esforço planejado <b>${tot}h</b></span><span>Horas disponíveis <b>${cap}h</b></span><span>Estimativa do sprint <b>${brl(costPlan())}</b></span>
-    ${over.length ? `<span class="tag bad">plano inviável: ${over.map(p => `${p} +${loadOf(p) - hoursOf(p)}h`).join(', ')}</span>` : `<span class="tag ok">plano viável</span>`}
-    <i class="cc">GPR 4</i><i class="cc">GPR 11</i></div>`;
+  return `<div class="summary"><span><b>${tot}h</b> de ${cap}h</span><span>estimativa <b>${brl(costPlan())}</b></span>
+    ${over.length ? `<span class="tag bad">inviável: ${over.map(p => `${p} +${loadOf(p) - hoursOf(p)}h`).join(', ')}</span>` : `<span class="tag ok">plano viável</span>`}<i class="cc">GPR 11</i></div>`;
 }
 
+// Rótulo curto de cada parcela do risco, para caber no cartão.
+const shortRisk = x => x.cc === null ? 'base' : x.cc === 'REQ 1' ? 'requisito vago' : x.cc === 'GPR 11' ? 'sobrecarga'
+  : x.cc === 'REQ 5' ? 'mudança sem análise' : x.txt.replace('déficit em ', 'déficit ');
 function oddsHTML(o) {
   const sp = successPct(o), cls = sp >= 75 ? 'hi' : sp >= 50 ? 'md' : 'lo';
   return `<div class="odds">${radarSVG(S.lv[o.who], o.req, LOOK[o.who].shirt)}
     <div class="pct"><b class="${cls}">${sp}%</b><span class="hint">de sucesso com ${o.who}</span>
-    <ul>${riskParts(o).map(x => `<li>−${x.p}% ${esc(x.txt)}${x.cc ? ` <i class="cc">${x.cc}</i>` : ''}</li>`).join('')}</ul></div></div>`;
+    <span class="why">${riskParts(o).map(x => `<span>−${x.p}% ${esc(shortRisk(x))}${x.cc ? ` <i class="cc">${x.cc}</i>` : ''}</span>`).join('')}</span></div></div>`;
 }
 
 function ticketHTML(o) {
   let tags = '';
-  if (o.rw) tags = `<span class="tag bad">sem valor novo</span><span class="tag">${o.eff}h</span>`;
+  if (o.rw) tags = `<span class="tag bad">${o.eff}h · sem valor</span>`;
   else {
     tags = Object.entries(o.req).map(([ax, r]) => {
       if (!o.who) return `<span class="tag">${AX_SHORT[ax]} ${r}</span>`;
       const l = S.lv[o.who][ax];
       return `<span class="tag ${l >= r ? 'ok' : 'warn'}">${AX_SHORT[ax]} ${r}${l >= r ? ' ✓' : ` (tem ${l})`}</span>`;
-    }).join('') + `<span class="tag">${costOf(o)}h</span><span class="tag acc">valor ${valueOf(o)}</span>`;
+    }).join('') + `<span class="tag">${costOf(o)}h</span><span class="tag acc">+${valueOf(o)}</span>`;
     if (o.chg) tags += `<span class="tag warn">mudança ${o.anal ? 'analisada' : 'sem análise'}</span>`;
   }
-  const desc = o.rw
-    ? `<p class="tk-d">Correção de um defeito do sprint anterior. Ocupa horas e não gera valor.</p>`
+  const head = `<div class="tk-h"><b>${esc(o.nm)}</b>${tags}${!o.rw && !o.acc ? `<button class="b" data-a="acc" data-x="${o.id}">Aceitar</button>` : ''}</div>`;
+  const desc = o.rw ? ''
     : o.vague && !o.clar
-      ? `<p class="tk-d"><span class="tag warn">requisito vago</span> <q>${esc(o.vg)}</q></p>`
+      ? `<p class="tk-d"><span class="tag warn">vago</span> <q>${esc(o.vg)}</q></p>`
       : `<p class="tk-d">${o.vague ? '<span class="tag ok">esclarecido</span> ' : ''}${esc(o.cl)}</p>`;
   let a = '';
-  if (!o.rw) a += `<button class="b ${o.acc ? 'on' : ''}" data-a="acc" data-x="${o.id}">${o.acc ? 'Aceita' : 'Aceitar'}</button>`;
   if (o.acc) {
     a += present().concat(S.absent ? [S.absent] : []).map(p => {
       const label = has('MED') && !o.rw && p !== S.absent ? `${p} ${successIf(o, p)}%` : p;
       return `<button class="b ${o.who === p ? 'on' : ''}" data-a="who" data-x="${o.id}" data-y="${p}" ${p === S.absent ? 'disabled' : ''}>${label}</button>`;
     }).join('');
     if (!o.rw) {
-      if (o.vague && !o.clar) a += `<button class="b" data-a="clar" data-x="${o.id}">Esclarecer requisito (+${has('REQ') ? 0 : 1}h)</button>`;
-      a += `<button class="b ${o.rev ? 'on' : ''}" data-a="rev" data-x="${o.id}">${o.rev ? 'Revisão planejada' : 'Revisar (+1h)'}</button>`;
+      if (o.vague && !o.clar) a += `<button class="b" data-a="clar" data-x="${o.id}">Esclarecer (+${has('REQ') ? 0 : 1}h)</button>`;
+      a += `<button class="b ${o.rev ? 'on' : ''}" data-a="rev" data-x="${o.id}">${o.rev ? 'Revisão ✓' : 'Revisar (+1h)'}</button>`;
+      a += `<button class="b ghost" data-a="acc" data-x="${o.id}">Tirar</button>`;
     }
   }
   const odds = o.acc && o.who && !o.rw ? oddsHTML(o) : '';
-  return `<article class="tk ${o.acc ? 'acc' : ''} ${o.rw ? 'rw' : ''}"><div class="tk-h"><b>${esc(o.nm)}</b>${tags}</div>${desc}${odds}<div class="acts">${a}</div></article>`;
+  return `<article class="tk ${o.acc ? 'acc' : ''} ${o.rw ? 'rw' : ''}">${head}${desc}${odds}${a ? `<div class="acts">${a}</div>` : ''}</article>`;
 }
 
 // Linhas da execução: atualizadas sozinhas durante a animação, sem recriar o botão "Pular animação".
 const execItems = () => S.out.map(x => `<li><span class="st ${x.done ? x.kind : 'wait'}">${x.done ? LABEL[x.kind] : 'em andamento'}</span><span>${esc(x.nm)} · ${x.who}${x.kind === 'rw' ? '' : ` · <span class="dice">${x.sp}%</span>`}${x.done && x.kind !== 'rw' ? ` · <span class="dice">dado ${x.roll}</span>${x.rr ? ` · revisão <span class="dice">${x.rr}</span>` : ''}` : ''}${x.done && x.d ? ` (${x.d > 0 ? '+' : ''}${x.d})` : ''}</span></li>`).join('');
 
-const logItem = l =>`<li><span class="st ${l.k}">${LABEL[l.k]}</span><span>${esc(l.txt)}${ccs(l.cc)}</span></li>`;
+const logItem = l => `<li><span class="st ${l.k}">${LABEL[l.k]}</span><span>${esc(l.txt)}${ccs(l.cc)}</span></li>`;
+// Barra fixa no pé do painel: o botão principal fica sempre visível.
+const bar = inner => `<div class="actbar">${inner}</div>`;
 
 const VIEWS = {
   intro: () => `
     <div class="ph"><span class="eyebrow">Como jogar</span><h2>Bem-vindo à Sprint Office</h2></div>
-    <p>Você lidera uma pequena software house. A cada sprint, o cliente envia demandas. Entregue valor sem esgotar a equipe e amadureça o processo até o <b>nível G do MR-MPS-SW</b>.</p>
-    ${RULES_HTML}
-    <p class="hint">O nível do jogo é um diagnóstico interno inspirado no Guia Geral MPS de Software:2024. Não é uma avaliação oficial.</p>
-    <div class="row"><button class="go" data-a="toTeam">Escolher a equipe</button>
-    <button class="b ${S.demo ? 'on' : ''}" data-a="demo">${S.demo ? `Modo demonstração ligado (semente ${SEED})` : 'Modo demonstração: sorteio fixo'}</button></div>`,
+    <div class="goal"><b>Objetivo:</b> em ${SPRINTS} sprints, levar o processo ao <b>nível G do MR-MPS-SW</b> com o cliente satisfeito (≥ ${META}) e a equipe inteira (moral ≥ 40).</div>
+    <ol class="steps">
+      <li><b>Escolha</b> 3 pessoas para a equipe.</li>
+      <li><b>Planeje</b> cada sprint: quem faz cada demanda.</li>
+      <li><b>Veja a chance</b> de dar certo e role o dado.</li>
+      <li><b>Melhore</b> o processo depois de cada sprint.</li>
+    </ol>
+    <p class="hint">O resto o jogo explica na hora. As regras completas ficam no botão Regras.</p>
+    ${bar(`<button class="go" data-a="toTeam">Escolher a equipe</button>
+    <button class="b ${S.demo ? 'on' : ''}" data-a="demo">${S.demo ? `Sorteio fixo ligado (semente ${SEED})` : 'Sorteio fixo (demonstração)'}</button>`)}`,
 
   team: () => {
-    const best = AXES.map(ax => `${AX_SHORT[ax]} ${team().length ? Math.max(...team().map(p => S.lv[p][ax])) : 0}`).join(' · ');
     const r = teamRate(), over = r > BUDGET;
     return `
-    <div class="ph"><span class="eyebrow">Preparação</span><h2>Escolha 3 de 5 candidatos</h2></div>
-    <p>Cada pessoa tem nível de 1 a 5 em cada especialidade. Mais habilidade custa mais caro, e o orçamento da equipe é de <b>${brl(BUDGET)} por hora</b>.</p>
+    <div class="ph"><span class="eyebrow">Preparação</span><h2>Escolha 3 pessoas</h2></div>
+    <p class="hint">Clique nos cartões. Mais nível custa mais caro; o orçamento é ${brl(BUDGET)}/h para os 3.</p>
     ${msgHTML()}
-    <div class="cands">${CANDS.map(p => `<div class="cand ${team().includes(p) ? 'on' : ''}">
-      <div class="nm"><i class="dot" style="background:${LOOK[p].shirt}"></i>${p}<span class="tag">${brl(rateOf(p))}/h</span></div>
+    <div class="cands">${CANDS.map(p => { const on = team().includes(p); return `<button class="cand ${on ? 'on' : ''}" data-a="cand" data-x="${p}" aria-pressed="${on}">
+      <span class="nm"><i class="dot" style="background:${LOOK[p].shirt}"></i>${p}<span class="tag">${brl(rateOf(p))}/h</span>${on ? '<span class="tag ok">✓</span>' : ''}</span>
       ${radarSVG(S.lv[p], null, LOOK[p].shirt)}
       <span class="hint">${CANDIDATES[p].perfil}</span>
-      <span class="lvls">${lvLine(p)}</span>
-      <button class="b ${team().includes(p) ? 'on' : ''}" data-a="cand" data-x="${p}">${team().includes(p) ? 'Escolhida' : 'Escolher'}</button></div>`).join('')}</div>
-    <div class="summary"><span>Equipe <b>${team().length} de 3</b></span><span>Custo <b class="${over ? 'n' : ''}">${brl(r)} de ${brl(BUDGET)} por hora</b></span><span>Melhor nível por especialidade: ${best}</span><i class="cc">GRC</i><i class="cc">GPR 6</i></div>
-    <p class="hint">Especialidade sem ninguém de nível 3 ou mais vai gerar déficit nas demandas que a exigem.</p>
-    <button class="go" data-a="team">Contratar e começar o sprint 1</button>`;
+      <span class="lvls">${lvLine(p)}</span></button>`; }).join('')}</div>
+    ${bar(`<span>Equipe <b>${team().length} de 3</b> · <b class="${over ? 'n' : ''}">${brl(r)}</b> de ${brl(BUDGET)}/h</span>
+    <button class="go" data-a="team">Contratar</button>`)}`;
   },
 
   plan: () => {
     const n = accepted().length;
     const notes = [];
-    if (S.extraNow) notes.push('<div class="msg info">Hora extra ativa: +1h para cada pessoa neste sprint, paga a 1,5×.</div>');
-    if (S.gActive) notes.push('<div class="msg good">Nível G mantido: o risco base de defeito caiu de 10% para 5%.</div>');
-    Object.entries(S.recycle).filter(([p]) => p !== S.absent).forEach(([p, ax]) => notes.push(`<div class="msg info">${p} está em reciclagem: estuda ${ax}, rende só 1h e volta com +1 nível.</div>`));
+    if (S.extraNow) notes.push('<div class="msg info">Hora extra: +1h para cada pessoa neste sprint.</div>');
+    if (S.gActive) notes.push('<div class="msg good">Nível G mantido: risco base de 5%.</div>');
+    Object.entries(S.recycle).filter(([p]) => p !== S.absent).forEach(([p, ax]) => notes.push(`<div class="msg info">${p} em reciclagem: só 1h, estudando ${ax}.</div>`));
     return `
-    <div class="ph"><span class="eyebrow">Sprint ${S.n} de ${SPRINTS} · Planejamento</span><h2>Monte o plano do sprint</h2></div>
+    <div class="ph"><span class="eyebrow">Sprint ${S.n} de ${SPRINTS} · Planejamento</span><h2>Monte o plano</h2></div>
     ${msgHTML()}${notes.join('')}
     ${crewHTML()}
     ${planSummaryHTML()}
     <div class="tks">${S.tk.map(ticketHTML).join('')}</div>
-    <button class="go" data-a="start">Iniciar sprint (${n} ${n === 1 ? 'demanda' : 'demandas'})</button>`;
+    ${bar(`<button class="go" data-a="start">Iniciar sprint (${n} ${n === 1 ? 'demanda' : 'demandas'})</button>`)}`;
   },
 
   event: () => {
@@ -777,125 +796,114 @@ const VIEWS = {
       const o = T(S.ev);
       return `
       <div class="ph"><span class="eyebrow">Sprint ${S.n} · Evento</span><h2>O cliente pediu uma mudança</h2></div>
-      <p>Na daily, o cliente pediu uma regra a mais em <b>${esc(o.nm)}</b>, que está com ${o.who}: esforço +1h e valor +2.</p>
+      <p>Uma regra a mais em <b>${esc(o.nm)}</b> (com ${o.who}): +1h e +2 de valor.</p>
       <div class="choice">
-        <button class="opt" data-a="chg" data-x="analisar"><span class="t">Analisar impacto e replanejar ${ccs(['REQ 4', 'REQ 5'])}</span><small>Custa ${has('REQ') ? '0h, com o checklist de requisitos' : '+1h'}. Você volta ao plano para ajustar a carga e a estimativa antes de começar.</small></button>
-        <button class="opt" data-a="chg" data-x="aceitar"><span class="t">Aceitar direto, sem análise</span><small>O sprint começa já. O plano, a estimativa e os testes ficam desatualizados${has('GCO') ? '; a baseline da gerência de configuração segura o risco extra' : ' e o risco de defeito sobe 30%'}.</small></button>
-        <button class="opt" data-a="chg" data-x="recusar"><span class="t">Recusar a mudança</span><small>O sprint segue como planejado e o cliente perde 3 de satisfação.</small></button>
+        <button class="opt" data-a="chg" data-x="analisar"><span class="t">Analisar e replanejar ${ccs(['REQ 4', 'REQ 5'])}</span><small>${has('REQ') ? '0h com o checklist' : '+1h'}. Você volta ao plano.</small></button>
+        <button class="opt" data-a="chg" data-x="aceitar"><span class="t">Aceitar sem análise</span><small>${has('GCO') ? 'Começa já; a baseline segura o risco.' : 'Começa já, com +30% de risco.'}</small></button>
+        <button class="opt" data-a="chg" data-x="recusar"><span class="t">Recusar</span><small>−3 de satisfação.</small></button>
       </div>`;
     }
     const p = S.ev, strong = AXES.filter(ax => S.lv[p][ax] >= 3 && !team().filter(q => q !== p).some(q => S.lv[q][ax] >= 3));
     return `
-    <div class="ph"><span class="eyebrow">Sprint ${S.n} · Evento</span><h2>${p} vai faltar neste sprint</h2></div>
-    <p>${p} avisou na daily que precisa se ausentar. As demandas de ${p} voltam para o planejamento.</p>
-    ${strong.length ? `<div class="msg">Só ${p} tem nível 3 ou mais em <b>${strong.join(' e ')}</b>. Quem assumir essas demandas trabalha com déficit, mais risco e mais esforço.</div>`
-                    : `<div class="msg good">Outras pessoas também cobrem as especialidades fortes de ${p}.</div>`}
-    <button class="go" data-a="abs">Redistribuir as demandas</button>`;
+    <div class="ph"><span class="eyebrow">Sprint ${S.n} · Evento</span><h2>${p} vai faltar</h2></div>
+    <p>As demandas de ${p} voltam para o plano.</p>
+    ${strong.length ? `<div class="msg">Só ${p} tinha nível 3 ou mais em <b>${strong.join(' e ')}</b>: quem assumir terá déficit.</div>` : ''}
+    ${bar(`<button class="go" data-a="abs">Redistribuir</button>`)}`;
   },
 
   exec: () => `
     <div class="ph"><span class="eyebrow">Sprint ${S.n} · Execução</span><h2>Sprint em andamento</h2></div>
-    <p>Cada demanda rola um dado de 100 faces contra a chance de sucesso. Acompanhe o quadro na parede do escritório.</p>
     <ul class="log" id="execLog">${execItems()}</ul>
-    <button class="b" data-a="skip">Pular animação</button>`,
+    ${bar(`<button class="b" data-a="skip">Pular animação</button>`)}`,
 
   result: () => {
     const h = S.hist[S.hist.length - 1];
     return `
-    <div class="ph"><span class="eyebrow">Sprint ${S.n} · Resultado</span><h2>O que aconteceu no sprint</h2></div>
+    <div class="ph"><span class="eyebrow">Sprint ${S.n} · Resultado</span><h2>Resultado do sprint</h2></div>
     <div class="kpis"><div><b>${h.gain >= 0 ? '+' : ''}${h.gain}</b><span>satisfação</span></div><div><b>${h.ok}</b><span>sem defeito</span></div><div><b>${h.caught}</b><span>pegos na revisão</span></div><div><b>${h.bug}</b><span>no cliente</span></div></div>
     <ul class="log">${S.log.map(logItem).join('')}</ul>
-    <button class="go" data-a="diag">Ver diagnóstico do processo</button>`;
+    ${bar(`<button class="go" data-a="diag">Ver diagnóstico</button>`)}`;
   },
 
   diag: () => {
     const e = S.diag.ev, missingAdopt = G_PROCS.filter(k => !has(k)), noEvid = G_PROCS.filter(k => has(k) && !e[k]);
     let box;
-    if (S.diag.g && S.gFirst) box = `<div class="box win"><b>Nível G alcançado!</b><p>GPR, REQ e CAP foram adotados e executados com evidência no mesmo sprint. Com o processo gerenciado, o risco base de defeito cai de 10% para 5% e os processos do nível F aparecem na retrospectiva.</p></div>`;
-    else if (S.diag.g) box = `<div class="box win"><b>Nível G mantido.</b><p>Os resultados são cumulativos: o G continua valendo enquanto o processo for executado.</p></div>`;
+    if (S.diag.g && S.gFirst) box = `<div class="box win"><b>Nível G alcançado!</b><p>Risco base cai para 5% e os processos do nível F foram liberados.</p></div>`;
+    else if (S.diag.g) box = `<div class="box win"><b>Nível G mantido.</b></div>`;
     else {
       const parts = [];
-      if (missingAdopt.length) parts.push(`Falta adotar: <b>${missingAdopt.join(', ')}</b>. Sem processo definido, acertar uma vez não se sustenta.`);
-      if (noEvid.length) parts.push(`<b>${noEvid.join(', ')}</b> foi adotado mas não foi executado neste sprint. Processo só no papel não conta.`);
-      if (S.gEver) parts.push('O nível G não foi mantido: o bônus de risco fica suspenso até o processo voltar a ser executado.');
-      box = `<div class="box lose"><b>Nível G ainda não alcançado neste sprint.</b>${parts.map(t => `<p>${t}</p>`).join('')}</div>`;
+      if (missingAdopt.length) parts.push(`Falta adotar: <b>${missingAdopt.join(', ')}</b>.`);
+      if (noEvid.length) parts.push(`<b>${noEvid.join(', ')}</b> adotado, mas não executado: processo só no papel não conta.`);
+      if (S.gEver) parts.push('Bônus do nível G suspenso até voltar a executar.');
+      box = `<div class="box lose"><b>Sem nível G neste sprint.</b>${parts.map(t => `<p>${t}</p>`).join('')}</div>`;
     }
-    const lv = ['G','F','E','D','C','B','A'];
     return `
-    <div class="ph"><span class="eyebrow">Sprint ${S.n} · Diagnóstico interno</span><h2>O processo aconteceu de verdade?</h2></div>
-    <div class="formula"><span class="f">Processos adotados</span><span class="op">+</span><span class="f">Execução com evidência</span><span class="op">=</span><span class="f">Nível de maturidade</span></div>
-    <div class="tblw"><table class="dg"><thead><tr><th>Processo do nível G</th><th>Adotado</th><th>Evidência no sprint</th></tr></thead><tbody>
-      ${G_PROCS.map(k => `<tr><td><b>${k}</b> · ${PROC_NAME[k]}<br><small>${EVID[k]}</small></td><td class="c ${has(k) ? 'y' : 'n'}">${has(k) ? 'sim' : 'não'}</td><td class="c ${e[k] ? 'y' : 'n'}">${e[k] ? '✓ executado' : '✗ faltou'}</td></tr>`).join('')}
+    <div class="ph"><span class="eyebrow">Sprint ${S.n} · Diagnóstico interno</span><h2>O processo aconteceu?</h2></div>
+    <div class="formula"><span class="f">Processo adotado</span><span class="op">+</span><span class="f">Executado com evidência</span><span class="op">=</span><span class="f">Nível</span></div>
+    <div class="tblw"><table class="dg"><thead><tr><th>Processo do nível G</th><th>Adotado</th><th>Executado</th></tr></thead><tbody>
+      ${G_PROCS.map(k => `<tr><td><b>${k}</b> · ${PROC_NAME[k]}<br><small>${EVID[k]}</small></td><td class="c ${has(k) ? 'y' : 'n'}">${has(k) ? 'sim' : 'não'}</td><td class="c ${e[k] ? 'y' : 'n'}">${e[k] ? '✓' : '✗'}</td></tr>`).join('')}
     </tbody></table></div>
     ${box}
-    <div class="lad" aria-label="Escada de maturidade do G ao A">${lv.map((l, i) => `<div class="${i === 0 && S.gActive ? 'on' : (i === 0 || (i === 1 && S.gEver)) ? 'next' : ''}" style="height:${30 + i * 10}%">${l}</div>`).join('')}</div>
-    <p class="hint">No MR-MPS-SW:2024 o nível G reúne Gerência de Projetos, Engenharia de Requisitos e Capacitação. O F acrescenta, entre outros, Verificação e Validação, Medição e Gerência de Configuração.</p>
-    <button class="go" data-a="next">${S.n >= SPRINTS ? 'Ver resultado final' : 'Ir para a retrospectiva'}</button>`;
+    ${bar(`<button class="go" data-a="next">${S.n >= SPRINTS ? 'Ver resultado final' : 'Ir para a retrospectiva'}</button>`)}`;
   },
 
   retro: () => {
-    const opt = (k, locked) => `<button class="opt" data-a="pick" data-x="${k}" ${locked ? 'disabled' : ''}>
-      <span class="t">${IMP[k].nm} <i class="cc">${k === 'EXTRA' ? 'atalho' : k === 'RH' ? 'MR-MPS-RH' : k + ' · nível ' + IMP[k].grp}</i></span>
-      <small>${IMP[k].ef}</small><small>${IMP[k].ref}</small></button>`;
+    const opt = k => `<button class="opt" data-a="pick" data-x="${k}">
+      <span class="t">${IMP[k].nm} <i class="cc">${k === 'EXTRA' ? 'atalho' : k === 'RH' ? 'MR-MPS-RH' : k}</i></span>
+      <small>${IMP[k].ef}</small></button>`;
     const g = G_PROCS.filter(k => !has(k)), f = F_PROCS.filter(k => !has(k)), left = SPRINTS - S.n;
     return `
     <div class="ph"><span class="eyebrow">Sprint ${S.n} · Retrospectiva</span><h2>Escolha uma melhoria</h2></div>
-    <p>Até agora: <b>${S.st.caught}</b> defeitos pegos na revisão, <b>${S.st.bug}</b> que chegaram ao cliente e <b>${S.st.ups}</b> níveis aprendidos. Restam <b>${left}</b> ${left === 1 ? 'sprint' : 'sprints'}.${g.length ? ` Para alcançar o nível G ainda falta adotar <b>${g.join(', ')}</b>.` : ''}</p>
+    <p class="hint">Restam ${left} ${left === 1 ? 'sprint' : 'sprints'}.${g.length ? ` Para o nível G falta: <b>${g.join(', ')}</b>.` : ''}</p>
     <div class="choice">
-      <div class="grp">Processos do nível G · MR-MPS-SW</div>
-      ${g.length ? g.map(k => opt(k)).join('') : '<p class="hint">Todos os processos do nível G já foram adotados.</p>'}
-      <div class="grp">Processos do nível F · MR-MPS-SW</div>
-      ${S.gEver ? (f.length ? f.map(k => opt(k)).join('') : '<p class="hint">Todos adotados.</p>')
-                : `<p class="hint">Liberam quando a equipe alcançar o nível G: no modelo, os resultados são cumulativos.</p>${F_PROCS.map(k => opt(k, true)).join('')}`}
-      <div class="grp">Gestão de pessoas</div>
-      ${has('RH') ? '<p class="hint">Já adotada.</p>' : opt('RH')}
-      <div class="grp">Atalho</div>
-      ${opt('EXTRA')}
+      ${g.length ? `<div class="grp">Nível G</div>${g.map(opt).join('')}` : ''}
+      <div class="grp">Nível F</div>
+      ${S.gEver ? (f.length ? f.map(opt).join('') : '<p class="hint">Todos adotados.</p>') : '<p class="hint">VV, MED e GCO liberam quando a equipe alcançar o nível G.</p>'}
+      ${has('RH') ? '' : `<div class="grp">Pessoas</div>${opt('RH')}`}
+      <div class="grp">Atalho</div>${opt('EXTRA')}
     </div>`;
   },
 
   train: () => `
-    <div class="ph"><span class="eyebrow">Capacitação</span><h2>Plano de capacitação</h2></div>
-    <p>Escolha uma especialidade para cada pessoa subir 1 nível (máximo 5). Pessoas preparadas cobrem faltas e erram menos.</p>
+    <div class="ph"><span class="eyebrow">Capacitação</span><h2>Treinar a equipe</h2></div>
+    <p class="hint">Escolha uma especialidade para cada pessoa subir 1 nível.</p>
     ${team().map(p => `<div class="tk"><div class="tk-h"><b><i class="dot" style="background:${LOOK[p].shirt}"></i> ${p}</b><span class="tag">${lvLine(p)}</span></div>
-      <div class="acts">${AXES.filter(ax => S.lv[p][ax] < 5).map(ax => `<button class="b ${S.train[p] === ax ? 'on' : ''}" data-a="tr" data-x="${p}" data-y="${ax}">${ax} ${S.lv[p][ax]} → ${S.lv[p][ax] + 1}</button>`).join('')}</div></div>`).join('')}
-    <button class="go" data-a="trd">Concluir capacitação</button>`,
+      <div class="acts">${AXES.filter(ax => S.lv[p][ax] < 5).map(ax => `<button class="b ${S.train[p] === ax ? 'on' : ''}" data-a="tr" data-x="${p}" data-y="${ax}">${AX_SHORT[ax]} ${S.lv[p][ax]} → ${S.lv[p][ax] + 1}</button>`).join('')}</div></div>`).join('')}
+    ${bar(`<button class="go" data-a="trd">Concluir</button>`)}`,
 
   end: () => {
     const win = isWin(), am = avgMoral();
     const title = S.burn ? 'Equipe esgotada' : win ? 'Meta batida!' : 'Meta não atingida';
     const lead = S.burn ? 'A sobrecarga constante derrubou a moral. Sem gestão de pessoas, nenhum processo se sustenta.'
-      : win ? 'Você equilibrou escopo, verificação e ritmo da equipe, e o processo amadureceu até o nível G.'
-      : 'Veja abaixo onde o processo falhou e onde o retrabalho se acumulou.';
+      : win ? 'Você equilibrou escopo, verificação e ritmo da equipe, e o processo chegou ao nível G.'
+      : 'Veja onde o processo falhou e onde o retrabalho se acumulou.';
     const LESSON = {
-      'REQ 1':'Requisitos vagos sem esclarecimento foram uma fonte importante de defeitos (REQ 1).',
-      'GPR 11':'Planejar acima das horas disponíveis gerou defeitos e derrubou a moral (GPR 11).',
+      'REQ 1':'Requisitos vagos sem esclarecimento geraram defeitos (REQ 1).',
+      'GPR 11':'Planejar acima das horas gerou defeitos e derrubou a moral (GPR 11).',
       'CAP':'Demandas feitas abaixo do nível exigido erraram mais (Capacitação).',
-      'REQ 5':'Mudanças aceitas sem análise de impacto deixaram plano e testes inconsistentes (REQ 5).'
+      'REQ 5':'Mudanças aceitas sem análise deixaram plano e testes inconsistentes (REQ 5).'
     };
-    const lessons = Object.entries(S.causes).sort((a, b) => b[1] - a[1]).map(([k, v]) => LESSON[k] ? `${LESSON[k]} Aconteceu ${v} ${v === 1 ? 'vez' : 'vezes'}.` : null).filter(Boolean);
-    if (S.st.bug > S.st.caught) lessons.push('Mais defeitos chegaram ao cliente do que foram pegos na revisão. Detectar cedo custa metade e evita a reciclagem.');
-    if (S.st.ups) lessons.push(`A equipe aprendeu ${S.st.ups} ${S.st.ups === 1 ? 'nível' : 'níveis'} fazendo: arriscar com déficit hoje forma a equipe para depois.`);
-    if (S.st.recic) lessons.push(`${S.st.recic} ${S.st.recic === 1 ? 'pessoa foi' : 'vezes alguém foi'} para a reciclagem: a falha vira aprendizado, mas custa capacidade no sprint seguinte.`);
-    if (!S.gEver) lessons.push('O nível G exige os três processos adotados e executados no mesmo sprint. Adotar sem executar, ou executar sem adotar, não basta.');
-    if (S.extraUsed) lessons.push(`A hora extra foi usada ${S.extraUsed} ${S.extraUsed === 1 ? 'vez' : 'vezes'}: resolve o sprint, mas cobra moral, custa 1,5× e não muda o processo.`);
-    if (!lessons.length) lessons.push('Processo executado com disciplina: poucos defeitos, pouco retrabalho e equipe saudável.');
+    const lessons = Object.entries(S.causes).sort((a, b) => b[1] - a[1]).map(([k, v]) => LESSON[k] ? `${LESSON[k]} ${v}×.` : null).filter(Boolean);
+    if (S.st.bug > S.st.caught) lessons.push('Mais defeitos chegaram ao cliente do que foram pegos na revisão: detectar cedo custa metade.');
+    if (S.st.ups) lessons.push(`A equipe aprendeu ${S.st.ups} ${S.st.ups === 1 ? 'nível' : 'níveis'} fazendo.`);
+    if (S.st.recic) lessons.push(`${S.st.recic}× alguém foi para a reciclagem: aprende, mas perde capacidade no sprint seguinte.`);
+    if (!S.gEver) lessons.push('O nível G exige GPR, REQ e CAP adotados e executados no mesmo sprint.');
+    if (S.extraUsed) lessons.push(`Hora extra usada ${S.extraUsed}×: resolve o sprint, mas cobra moral e não muda o processo.`);
+    if (!lessons.length) lessons.push('Processo executado com disciplina: poucos defeitos e equipe saudável.');
     const yn = b => b ? '<span class="y">✓</span>' : '<span class="n">✗</span>';
     return `
     <div class="ph"><span class="eyebrow">Fim de jogo</span><h2>${title}</h2></div>
     <p>${lead}</p>
     <ul class="checks">
-      <li class="${S.gEver ? 'ok' : ''}">Alcançar o nível G do MR-MPS-SW</li>
-      <li class="${S.sat >= META ? 'ok' : ''}">Satisfação de pelo menos ${META} (terminou com ${S.sat})</li>
-      <li class="${am >= 40 && !S.burn ? 'ok' : ''}">Moral média de pelo menos 40 (terminou com ${am})</li>
+      <li class="${S.gEver ? 'ok' : ''}">Nível G do MR-MPS-SW</li>
+      <li class="${S.sat >= META ? 'ok' : ''}">Satisfação ≥ ${META} (fez ${S.sat})</li>
+      <li class="${am >= 40 && !S.burn ? 'ok' : ''}">Moral média ≥ 40 (ficou ${am})</li>
     </ul>
-    <p class="hint">Custo total da partida: <b>${brl(S.costTotal)}</b> (indicador, não conta para a vitória).</p>
-    <div class="tblw"><table class="dg end"><thead><tr><th>Sprint</th><th>Satisf.</th><th>Ok / revisão / cliente</th><th>GPR</th><th>REQ</th><th>CAP</th><th>Nível</th><th>Custo est. / real</th><th>Melhoria escolhida</th></tr></thead><tbody>
+    <div class="box"><b>O que a partida mostrou</b><ul>${lessons.map(l => `<li>${l}</li>`).join('')}</ul></div>
+    <div class="tblw"><table class="dg end"><thead><tr><th>Sprint</th><th>Satisf.</th><th>Ok / revisão / cliente</th><th>GPR</th><th>REQ</th><th>CAP</th><th>Nível</th><th>Custo est. / real</th><th>Melhoria</th></tr></thead><tbody>
       ${S.hist.map(h => `<tr><td class="c">${h.n}</td><td class="c">${h.gain >= 0 ? '+' : ''}${h.gain}</td><td class="c">${h.ok} / ${h.caught} / ${h.bug}</td><td class="c">${yn(h.ev.GPR)}</td><td class="c">${yn(h.ev.REQ)}</td><td class="c">${yn(h.ev.CAP)}</td><td class="c">${h.g ? 'G' : '—'}</td><td class="c">${h.est !== null ? brl(h.est) : '—'} / ${brl(h.real)}</td><td>${h.imp ? IMP[h.imp].nm : '—'}</td></tr>`).join('')}
     </tbody></table></div>
-    <p class="hint">GPR, REQ e CAP: evidência de execução em cada sprint. O nível só conta quando os três estão adotados e executados. A estimativa de custo só existe com o processo de Gerência de Projetos.</p>
-    <div class="box"><b>O que a partida mostrou</b><ul>${lessons.map(l => `<li>${l}</li>`).join('')}</ul></div>
-    <button class="go" data-a="again">Jogar de novo</button>`;
+    ${bar(`<button class="go" data-a="again">Jogar de novo</button><span class="hint">Custo total: ${brl(S.costTotal)} (só indicador)</span>`)}`;
   }
 };
 
@@ -906,7 +914,6 @@ function render() {
   const key = f && f.a ? `${f.a}|${f.x || ''}|${f.y || ''}` : null;
   renderStats();
   $panel.innerHTML = VIEWS[S.phase]();
-  $foot.textContent = 'Jogo educativo da disciplina Qualidade de Software. O nível mostrado é um diagnóstico interno inspirado no Guia Geral MPS de Software:2024 (SOFTEX), não uma avaliação oficial.' + (S.demo ? ` Modo demonstração: semente ${SEED}.` : '');
   if (key) { const [a, x, y] = key.split('|'); const el = [...$panel.querySelectorAll('[data-a]')].find(b => b.dataset.a === a && (b.dataset.x || '') === x && (b.dataset.y || '') === y); if (el) el.focus({preventScroll:true}); }
   if (S.phase !== lastPhase) {
     const first = lastPhase === null; lastPhase = S.phase;
@@ -917,7 +924,9 @@ function render() {
 }
 function phaseScroll() {
   const narrow = window.matchMedia('(max-width: 980px)').matches;
-  const target = narrow && S.phase === 'exec' ? $sceneWrap : $panel;
+  $panel.scrollTop = 0;                     // cada fase começa do topo do painel
+  if (!narrow) return;
+  const target = S.phase === 'exec' ? $sceneWrap : $panel;
   const r = target.getBoundingClientRect();
   if (r.top < 0 || (narrow && r.top > window.innerHeight * .5)) target.scrollIntoView({behavior: RM ? 'auto' : 'smooth', block:'start'});
 }
