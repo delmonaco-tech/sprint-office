@@ -851,7 +851,6 @@ const VIEWS = {
     ${msgHTML()}${notes.join('')}
     ${crewHTML()}
     ${planSummaryHTML()}
-    ${S.n === 1 ? `<div class="tip"><b>Como planejar:</b> clique em <b>Aceitar</b>, escolha quem faz (verde ✓ = tem o nível) e confira a chance de sucesso. Requisito vago? Esclareça. Depois, <b>Iniciar sprint</b>.</div>` : ''}
     <div class="legendrow">${ICON.target}nível exigido <span>·</span> ${ICON.clock}horas <span>·</span> ${ICON.star}satisfação e receita se der certo <span>·</span> <b>%</b> chance de dar certo</div>
     <div class="tks">${S.tk.map(ticketHTML).join('')}</div>
     ${bar(`<button class="go" data-a="start">Iniciar sprint (${n} ${n === 1 ? 'demanda' : 'demandas'})</button>`)}`;
