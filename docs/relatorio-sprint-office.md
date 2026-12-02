@@ -19,7 +19,7 @@ Atualizado em 01/12/2026. Versão em PDF: [relatorio-sprint-office.pdf](relatori
 
 - **Risco:** base 10% (5% com nível G) + requisito vago 40% + sobrecarga 25% + mudança sem análise 30% + 10% por nível de déficit, até 30%. Quem atende ao nível gasta 1h a menos e gera +2 de valor.
 - **Defeito:** a revisão pega 70% (metade do valor e 1h de retrabalho). No cliente: perde o valor, 2h de retrabalho e reciclagem de quem fez (1h no sprint seguinte e +1 nível).
-- **Pessoas e custo:** entregar acima do próprio nível dá 30% de chance de +1 nível (50% com CAP); sobrecarga tira 20 de moral. Custo real × estimado é só indicador.
+- **Pessoas e custo:** entregar acima do próprio nível dá 30% de chance de +1 nível (50% com CAP); sobrecarga tira 20 de moral. Receita de R$ 60 por ponto entregue; lucro = receita − custo (indicador).
 - **Fim:** vence com nível G, satisfação ≥ 55 e moral média ≥ 40 após o sprint 5; perde se a moral média cair abaixo de 30. Em 4.000 partidas simuladas por estilo, quem segue o processo vence 84% das vezes e quem joga sem processo não vence.
 
 ## Conceitos e como viraram mecânicas

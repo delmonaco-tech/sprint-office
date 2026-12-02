@@ -56,7 +56,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .stats{display:flex;flex-wrap:wrap;gap:8px}
 .stat{display:grid;gap:3px;min-width:92px;background:var(--soft);border-radius:8px;padding:6px 10px}
 .stat span{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
-.stat b{font-family:var(--f-pixel);font-size:1.05rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat b{font-family:var(--f-body);font-weight:700;font-size:1.02rem;font-variant-numeric:tabular-nums;line-height:1.2}
 .meter{height:5px;border-radius:3px;background:var(--line);overflow:hidden}
 .meter i{display:block;height:100%;background:var(--acc)}
 .meter.good i{background:var(--ok)}.meter.mid i{background:var(--warn)}.meter.low i{background:var(--bad)}
@@ -130,7 +130,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:560/400;max-width:100%}
 .odds{display:flex;gap:4px 12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 10px 4px 4px}
 .odds .radar{width:104px;height:84px}
 .odds .pct{display:grid;gap:2px;min-width:0;flex:1}
-.odds .pct b{font-family:var(--f-pixel);font-size:1.6rem;line-height:1}
+.odds .pct b{font-family:var(--f-body);font-weight:700;font-size:1.55rem;line-height:1}
 .why{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:.78rem;color:var(--muted)}
 .odds .pct b.hi{color:var(--ok)}.odds .pct b.md{color:var(--warn)}.odds .pct b.lo{color:var(--bad)}
 .odds ul{list-style:none;padding:0;gap:2px;font-size:.8rem;color:var(--muted)}
@@ -152,10 +152,10 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:560/400;max-width:100%}
 .st.caught,.st.warn{background:var(--warn-soft);color:var(--warn)}
 .st.bug,.st.bad{background:var(--bad-soft);color:var(--bad)}
 .st.info,.st.rh,.st.cost{background:var(--acc-soft);color:var(--acc)}
-.dice{font-family:var(--f-pixel);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dice{font-family:var(--f-body);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .kpis div{background:var(--soft);border-radius:8px;padding:8px;display:grid;text-align:center}
-.kpis b{font-family:var(--f-pixel);font-size:1.4rem;font-variant-numeric:tabular-nums}
+.kpis b{font-family:var(--f-body);font-weight:700;font-size:1.4rem;font-variant-numeric:tabular-nums}
 .kpis span{font-size:.72rem;color:var(--muted)}
 
 /* Escolhas */
@@ -191,6 +191,38 @@ table.dg{width:100%;border-collapse:collapse;font-size:.88rem}
 .checks{list-style:none;padding:0}
 .checks li::before{content:"✗ ";color:var(--bad);font-weight:700}
 .checks li.ok::before{content:"✓ ";color:var(--ok)}
+/* Ícones, níveis e guia */
+.ic{width:14px;height:14px;flex:none;vertical-align:-2px}
+.stat span{display:flex;align-items:center;gap:4px}
+.stat span .ic{width:12px;height:12px;color:var(--acc)}
+.stat small{font-size:.68rem;color:var(--muted)}
+.stat.money.pos b{color:var(--ok)}.stat.money.neg b{color:var(--bad)}
+.tag{display:inline-flex;align-items:center;gap:3px}
+.tag .ic{width:12px;height:12px}
+.pips{display:inline-flex;gap:2px;vertical-align:middle}
+.pips i{width:8px;height:8px;border-radius:2px;background:var(--line)}
+.pips i.on{background:var(--acc)}
+.lvgrid{display:grid;grid-template-columns:auto auto auto;gap:3px 6px;align-items:center;font-size:.74rem;color:var(--muted);justify-self:stretch}
+.lvgrid b{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.mrow{display:grid;grid-template-columns:14px 1fr auto;gap:6px;align-items:center;font-size:.75rem;color:var(--muted)}
+.mrow .ic{color:var(--bad);width:12px;height:12px}
+.mate .ld{display:inline-flex;align-items:center;gap:3px}
+.tip{background:var(--acc-soft);border:1px dashed var(--acc);border-radius:10px;padding:8px 12px;font-size:.9rem}
+.legendrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:.78rem;color:var(--muted)}
+.legendrow .ic{width:12px;height:12px;color:var(--acc)}
+.legendrow span{opacity:.5}
+.kpis span{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.kpis .ic{width:12px;height:12px}
+.kpis .pos b{color:var(--ok)}.kpis .neg b{color:var(--bad)}
+.kpis b{font-size:1.25rem}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.guide > div{background:var(--soft);border-radius:10px;padding:10px 12px;display:grid;gap:8px;align-content:start}
+.guide h3{margin:0;font-family:var(--f-pixel);font-size:1rem}
+.ilist{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:.88rem}
+.ilist li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:6px;align-items:start}
+.ilist li > .ic{margin-top:3px;color:var(--acc)}
+.dg.end{min-width:860px}
+
 /* Tela larga: o painel cabe na altura da janela e rola por dentro; a página não precisa rolar. */
 @media (min-width:981px){
   .panel{max-height:max(420px, calc(100dvh - var(--stage-top, 130px) - 12px));overflow:auto;overscroll-behavior:contain}
@@ -246,6 +278,8 @@ const SPRINTS = 5;           // partida curta: 5 sprints
 const META = 55;             // satisfação mínima do cliente para vencer (calibrada por simulação)
 const BUDGET = 270;          // orçamento da equipe: soma do custo por hora das 3 pessoas
 const SEED = 2026;           // semente do modo demonstração (sorteio reproduzível)
+const PRICE = 60;            // R$ que o cliente paga por ponto de valor entregue (receita)
+const money = v => (v < 0 ? '−' : '') + 'R$ ' + Math.abs(Math.round(v)).toLocaleString('pt-BR');
 const AXES = ['Frontend', 'Backend', 'API', 'Autenticação', 'Dados'];
 const AX_SHORT = {Frontend:'Front', Backend:'Back', API:'API', 'Autenticação':'Aut.', Dados:'Dados'};
 
@@ -314,7 +348,7 @@ function init(demo = false) {
     demo, n:1, phase:'intro', team:[],
     lv:Object.fromEntries(CANDS.map(p => [p, {...CANDIDATES[p].lv}])),
     moral:Object.fromEntries(CANDS.map(p => [p, 80])),
-    sat:0, satStart:0, imp:[], extraNext:false, extraNow:false, extraUsed:0,
+    sat:0, satStart:0, revTotal:0, imp:[], extraNext:false, extraNow:false, extraUsed:0,
     rw:[], tk:[], absent:null, recycle:{}, recycleNext:{},
     events:{2:'change', 3:'absence', 4:late[0], 5:late[1]},   // eventos fixos ajudam na demonstração
     evType:null, evDone:false, ev:null,
@@ -482,31 +516,32 @@ function run() {
   S.diag = {ev: evidence()};
   S.overSnap = Object.fromEntries(team().map(p => [p, p !== S.absent && overloaded(p)]));
   S.cost = costReal();
+  S.costTotal += S.cost.total;               // o salário do sprint entra quando o trabalho começa
   const order = accepted().slice().sort((a, b) => team().indexOf(a.who) - team().indexOf(b.who));
   S.out = order.map(o => {
     const base = {id:o.id, nm:o.nm, who:o.who, done:false};
-    if (o.rw) return {...base, kind:'rw', d:0, h:o.eff};
+    if (o.rw) return {...base, kind:'rw', d:0, pay:0, h:o.eff};
     const v = valueOf(o), parts = riskParts(o), sp = successPct(o), roll = d100();
     if (roll <= sp) {
       // Aprender fazendo: entregou acima do próprio nível, chance de subir 1 nível (CAP).
       const g = gaps(o, o.who).sort((a, b) => b.d - a.d)[0];
       let grow = null;
       if (g) { const ch = has('CAP') ? 50 : 30, r = d100(); grow = {ax:g.ax, ch, r, ok:r <= ch}; }
-      return {...base, kind:'ok', d:v, fit:fit(o), sp, roll, grow};
+      return {...base, kind:'ok', d:v, pay:v * PRICE, fit:fit(o), sp, roll, grow};
     }
     const causes = parts.filter(x => x.cc);
     if (o.rev) {
       const rp = has('VV') ? 100 : 70, rr = d100();
-      if (rr <= rp) return {...base, kind:'caught', d:Math.floor(v / 2), causes, rwh:1, sp, roll, rp, rr};
-      return {...base, kind:'bug', d:-v, causes, rwh:has('GCO') ? 1 : 2, sp, roll, rp, rr, rev:true, ax:failedAxis(o, o.who)};
+      if (rr <= rp) return {...base, kind:'caught', d:Math.floor(v / 2), pay:Math.floor(v / 2) * PRICE, causes, rwh:1, sp, roll, rp, rr};
+      return {...base, kind:'bug', d:-v, pay:0, causes, rwh:has('GCO') ? 1 : 2, sp, roll, rp, rr, rev:true, ax:failedAxis(o, o.who)};
     }
-    return {...base, kind:'bug', d:-v, causes, rwh:has('GCO') ? 1 : 2, sp, roll, rev:false, ax:failedAxis(o, o.who)};
+    return {...base, kind:'bug', d:-v, pay:0, causes, rwh:has('GCO') ? 1 : 2, sp, roll, rev:false, ax:failedAxis(o, o.who)};
   });
   S.phase = 'exec'; onChange();
 }
 function applyOutcome(i) {
   const x = S.out[i]; if (!x || x.done) return;
-  x.done = true; S.sat += x.d;
+  x.done = true; S.sat += x.d; S.revTotal += x.pay || 0;
   const o = T(x.id); if (o) o.status = x.kind;
 }
 function finish() {
@@ -553,14 +588,14 @@ function finish() {
   if (!has('RH')) team().filter(p => S.moral[p] < 50).forEach(p => L.push({k:'rh', txt:`${p} com moral ${S.moral[p]}: só 2h no próximo sprint.`, cc:['MR-MPS-RH']}));
   // Custo do sprint (indicador).
   const est = has('GPR') ? S.est : null;
-  S.costTotal += S.cost.total;
-  L.push({k:'cost', txt:`Custo do sprint: R$ ${S.cost.total}` + (est !== null ? ` (estimado R$ ${est}, desvio ${S.cost.total - est >= 0 ? '+' : '−'}R$ ${Math.abs(S.cost.total - est)}).` : ' (sem estimativa: adote GPR).'), cc:['GPR 4']});
+  const pay = S.out.reduce((s, x) => s + (x.pay || 0), 0);
+  L.push({k:'cost', txt:`Receita ${money(pay)} − custo ${money(S.cost.total)} = lucro ${money(pay - S.cost.total)}.` + (est !== null ? ` Custo estimado ${money(est)} (desvio ${S.cost.total - est >= 0 ? '+' : '−'}${money(Math.abs(S.cost.total - est))}).` : ' Sem estimativa de custo: adote GPR.'), cc:['GPR 4']});
   // Diagnóstico: processos adotados + execução com evidência = nível G.
   const e = S.diag.ev, g = G_PROCS.every(k => has(k) && e[k]);
   S.diag.g = g; S.gFirst = g && !S.gEver; if (g) S.gEver = true; S.gActive = g;
   S.hist.push({n:S.n, gain:S.sat - S.satStart, ok:S.out.filter(x => x.kind === 'ok').length,
     caught:S.out.filter(x => x.kind === 'caught').length, bug:S.out.filter(x => x.kind === 'bug').length,
-    ev:{...e}, g, imp:null, est, real:S.cost.total});
+    ev:{...e}, g, imp:null, est, real:S.cost.total, pay});
   S.log = L;
   S.burn = avgMoral() < 30;
   S.phase = S.burn ? 'end' : 'result';
@@ -590,13 +625,13 @@ const isWin = () => S.gEver && S.sat >= META && avgMoral() >= 40 && !S.burn;
 // =====================================================================
 const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LOOK = {
-  Ana:  {shirt:'#2A9D8F', pants:'#34495E', hair:'#4A2C1D', skin:'#F0C6A2'},
-  Bruno:{shirt:'#E0782F', pants:'#3A3F4B', hair:'#1E1A17', skin:'#B98059'},
-  Carla:{shirt:'#7B5CC4', pants:'#2E3A55', hair:'#A2461F', skin:'#F4D3B9'},
-  Diego:{shirt:'#B5527A', pants:'#2F3640', hair:'#2B1B12', skin:'#8D5A3B'},
-  Elis: {shirt:'#A88412', pants:'#3B4252', hair:'#D9B26F', skin:'#F1CFB0'}
+  Ana:  {shirt:'#2A9D8F', pants:'#34495E', hair:'#4A2C1D', skin:'#F0C6A2', style:'ponytail'},
+  Bruno:{shirt:'#E0782F', pants:'#3A3F4B', hair:'#1E1A17', skin:'#B98059', style:'short'},
+  Carla:{shirt:'#7B5CC4', pants:'#2E3A55', hair:'#A2461F', skin:'#F4D3B9', style:'bun'},
+  Diego:{shirt:'#B5527A', pants:'#2F3640', hair:'#2B1B12', skin:'#8D5A3B', style:'curly', glasses:true},
+  Elis: {shirt:'#A88412', pants:'#3B4252', hair:'#D9B26F', skin:'#F1CFB0', style:'long'}
 };
-const CLIENT = {shirt:'#455A64', pants:'#263238', hair:'#9E9E9E', skin:'#E8B896'};
+const CLIENT = {shirt:'#37474F', pants:'#263238', hair:'#A7A7A7', skin:'#E8B896', style:'gray', tie:true};
 const LABEL = {ok:'entregue', caught:'pego na revisão', bug:'no cliente', rw:'retrabalho', info:'evento', warn:'atenção', bad:'cliente', rh:'pessoas', up:'aprendizado', cost:'custo', wait:'em andamento'};
 const $panel = document.getElementById('panel');
 const $stats = document.getElementById('stats');
@@ -623,6 +658,25 @@ const msgHTML = () => S.msg ? `<div class="msg">${esc(S.msg)}</div>` : '';
 const brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
 const lvLine = p => AXES.map(ax => `${AX_SHORT[ax]} ${S.lv[p][ax]}`).join(' · ');
 
+// Ícones simples (SVG) que acompanham cada atributo.
+const ic = (d, fill = false) => `<svg class="ic" viewBox="0 0 16 16" aria-hidden="true">${fill ? `<path d="${d}" fill="currentColor"/>` : `<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`}</svg>`;
+const ICON = {
+  clock: ic('M8 1.8a6.2 6.2 0 1 0 0 12.4A6.2 6.2 0 0 0 8 1.8zM8 4.6V8l2.4 1.5'),
+  coin: ic('M8 1.8a6.2 6.2 0 1 0 0 12.4A6.2 6.2 0 0 0 8 1.8zM10 5.6H7.2a1.3 1.3 0 0 0 0 2.6h1.6a1.3 1.3 0 0 1 0 2.6H6M8 4.4v7.2'),
+  star: ic('M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.4l-3.8 2 .7-4.3-3.1-3 4.3-.6z', true),
+  heart: ic('M8 13.8S2.4 10.4 2.4 6.6A2.9 2.9 0 0 1 8 5a2.9 2.9 0 0 1 5.6 1.6c0 3.8-5.6 7.2-5.6 7.2z', true),
+  flag: ic('M3.5 14V2.5M3.5 3h8l-1.6 2.7 1.6 2.8h-8'),
+  layers: ic('M8 2 1.8 5.2 8 8.4l6.2-3.2zM1.8 8 8 11.2 14.2 8M1.8 10.8 8 14l6.2-3.2'),
+  trend: ic('M2 12.5l4-4 2.8 2.8L14 6M10.2 6H14v3.8'),
+  wallet: ic('M2.5 4.5h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-8A1.5 1.5 0 0 1 3 3h8M11 9.2h.01'),
+  gear: ic('M8 5.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8zM8 1.6v1.8M8 12.6v1.8M1.6 8h1.8M12.6 8h1.8M3.5 3.5l1.3 1.3M11.2 11.2l1.3 1.3M3.5 12.5l1.3-1.3M11.2 4.8l1.3-1.3'),
+  target: ic('M8 1.8a6.2 6.2 0 1 0 0 12.4A6.2 6.2 0 0 0 8 1.8zM8 4.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM8 7.6v.8'),
+  dice: ic('M3 2.5h10a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5H3a.5.5 0 0 1-.5-.5V3a.5.5 0 0 1 .5-.5zM5.5 5.5h.01M10.5 10.5h.01M8 8h.01')
+};
+// Níveis como bolinhas: mais fácil de comparar do que números soltos.
+const pips = (n, max = 5) => `<span class="pips" aria-label="${n} de ${max}">${Array.from({length:max}, (_, k) => `<i class="${k < n ? 'on' : ''}"></i>`).join('')}</span>`;
+const lvGrid = p => `<span class="lvgrid">${AXES.map(ax => `<span>${AX_SHORT[ax]}</span>${pips(S.lv[p][ax])}<b>${S.lv[p][ax]}</b>`).join('')}</span>`;
+
 // Radar de 5 eixos: contorno escuro = o que a demanda exige; área colorida = níveis da pessoa; círculo vermelho = déficit.
 function radarSVG(lv, req, color) {
   const cx0 = 90, cy0 = 70, R = 46, n = AXES.length;
@@ -643,18 +697,28 @@ function radarSVG(lv, req, color) {
   return s + '</svg>';
 }
 
-// Regras completas, só no botão "Regras". A tela inicial mostra apenas o objetivo e os passos.
+// Guia rápido, só no botão "Regras". A tela inicial mostra apenas o objetivo e os passos.
 const RULES_HTML = `
-<ul>
-  <li><b>Equipe:</b> 3 de 5 candidatos, até R$ ${BUDGET}/h. Cada pessoa tem 3h por sprint.</li>
-  <li><b>Radar:</b> cada nível que falta soma 10% de risco (até 30%). Quem atende ao nível gasta 1h a menos e rende +2.</li>
-  <li><b>Risco extra:</b> requisito vago +40% (esclarecer custa 1h); pessoa acima das horas +25%.</li>
-  <li><b>Dado de 100 faces:</b> dá certo se sair menor ou igual à chance.</li>
-  <li><b>Revisar</b> (1h) pega 70% dos defeitos. Defeito no cliente tira satisfação, vira retrabalho e manda quem fez para a reciclagem.</li>
-  <li><b>Moral:</b> sobrecarga derruba; abaixo de 50, a pessoa rende 2h.</li>
-  <li>A partir do sprint 2 há <b>eventos</b>. Depois de cada sprint vêm o <b>diagnóstico</b> e uma <b>melhoria</b> de processo.</li>
-</ul>
-<div class="goal"><b>Vitória:</b> nível G, satisfação ≥ ${META} e moral média ≥ 40 no fim do sprint ${SPRINTS}. <b>Derrota:</b> moral média abaixo de 30.</div>
+<div class="guide">
+  <div><h3>Atributos</h3><ul class="ilist">
+    <li>${ICON.target}<span><b>Nível</b> de 1 a 5 em Front, Back, API, Aut. e Dados. Cada demanda exige um nível; o radar compara.</span></li>
+    <li>${ICON.clock}<span><b>Horas:</b> cada pessoa tem 3h por sprint. A demanda mostra quantas horas gasta.</span></li>
+    <li>${ICON.star}<span><b>Valor:</b> pontos de satisfação do cliente se a entrega der certo.</span></li>
+    <li>${ICON.coin}<span><b>Dinheiro:</b> receita de R$ ${PRICE} por ponto entregue, custo = salário por hora, lucro = receita − custo.</span></li>
+    <li>${ICON.heart}<span><b>Moral:</b> cai com sobrecarga; abaixo de 50, a pessoa rende só 2h.</span></li>
+  </ul></div>
+  <div><h3>Chance e risco</h3><ul class="ilist">
+    <li>${ICON.dice}<span>Chance = 100% − risco. Um dado de 100 faces decide: dá certo se sair menor ou igual à chance.</span></li>
+    <li>${ICON.target}<span>Cada nível que falta soma 10% de risco (até 30%). Quem atende ao nível gasta 1h a menos e rende +2.</span></li>
+    <li>${ICON.clock}<span>Requisito vago +40% (esclarecer custa 1h). Pessoa acima das horas +25%. Mudança sem análise +30%.</span></li>
+    <li>${ICON.star}<span>Revisar (1h) pega 70% dos defeitos. Defeito no cliente: perde o valor, gera retrabalho e reciclagem.</span></li>
+  </ul></div>
+  <div><h3>Como vencer</h3><ul class="ilist">
+    <li>${ICON.layers}<span><b>Nível G</b>: adotar GPR, REQ e CAP nas retrospectivas e executá-los no mesmo sprint.</span></li>
+    <li>${ICON.star}<span>Satisfação ≥ ${META} e ${ICON.heart} moral média ≥ 40 no fim do sprint ${SPRINTS}.</span></li>
+    <li>${ICON.flag}<span><b>Derrota:</b> moral média abaixo de 30. Custo e lucro são indicadores.</span></li>
+  </ul></div>
+</div>
 <p class="hint">Jogo da disciplina Qualidade de Software. O nível é um diagnóstico interno inspirado no Guia Geral MPS de Software:2024 (SOFTEX), não uma avaliação oficial.</p>`;
 $rules.innerHTML = RULES_HTML;
 document.getElementById('btnRules').addEventListener('click', e => {
@@ -662,21 +726,22 @@ document.getElementById('btnRules').addEventListener('click', e => {
   setStageTop();
 });
 
+// Placar sempre visível, com custo acumulado e lucro desde o início. Passe o mouse para ver o que cada item significa.
+const stat = (icon, label, value, title, extra = '', cls = '') => `<div class="stat ${cls}" title="${esc(title)}"><span>${icon}${label}</span><b>${value}</b>${extra}</div>`;
 function renderStats() {
-  if (S.phase === 'intro' || S.phase === 'team') {
-    $stats.innerHTML = `<div class="stat"><span>Objetivo</span><b>Nível G + ${META} pontos</b></div><div class="stat"><span>Duração</span><b>${SPRINTS} sprints</b></div>${S.demo ? `<div class="stat"><span>Sorteio</span><b>semente ${SEED}</b></div>` : ''}`;
-    return;
-  }
+  const started = !(S.phase === 'intro' || S.phase === 'team');
   const pct = Math.max(0, Math.min(100, S.sat / META * 100)), am = avgMoral();
   const lvl = S.gActive ? 'G' : S.gEver ? 'G em risco' : 'nenhum';
-  $stats.innerHTML = `
-    <div class="stat"><span>Sprint</span><b>${S.n} de ${SPRINTS}</b></div>
-    <div class="stat"><span>Satisfação</span><b>${S.sat} / ${META}</b><div class="meter"><i style="width:${pct}%"></i></div></div>
-    <div class="stat"><span>Moral média</span><b>${am}</b><div class="meter ${meterClass(am)}"><i style="width:${am}%"></i></div></div>
-    <div class="stat"><span>Nível MR-MPS-SW</span><b>${lvl}</b></div>
-    <div class="stat"><span>Custo acumulado</span><b>${brl(S.costTotal)}</b></div>
-    <div class="stat"><span>Processos adotados</span><b>${S.imp.length ? S.imp.map(k => `<i class="cc">${k}</i>`).join(' ') : 'nenhum'}</b></div>
-    ${S.demo ? `<div class="stat"><span>Sorteio fixo</span><b>semente ${SEED}</b></div>` : ''}`;
+  const profit = S.revTotal - S.costTotal;
+  $stats.innerHTML =
+    stat(ICON.flag, 'Sprint', started ? `${S.n} de ${SPRINTS}` : `— de ${SPRINTS}`, 'A partida tem 5 sprints.') +
+    stat(ICON.star, 'Satisfação', `${S.sat} / ${META}`, `Satisfação do cliente: sobe com entregas e cai com defeitos. Meta: ${META}.`, `<div class="meter"><i style="width:${pct}%"></i></div>`) +
+    stat(ICON.heart, 'Moral', am, 'Moral média da equipe: cai com sobrecarga. Abaixo de 50 a pessoa rende 2h; abaixo de 30 a equipe se esgota.', `<div class="meter ${meterClass(am)}"><i style="width:${am}%"></i></div>`) +
+    stat(ICON.layers, 'Nível MPS', lvl, 'Nível G: GPR, REQ e CAP adotados e executados no mesmo sprint.') +
+    stat(ICON.wallet, 'Custo acumulado', brl(S.costTotal), 'Salário pago à equipe: horas trabalhadas × custo por hora (horas além do normal custam 1,5×).', '', 'money') +
+    stat(ICON.trend, 'Lucro', money(profit), `Lucro = receita − custo. A receita é R$ ${PRICE} por ponto de valor entregue.`, `<small>receita ${brl(S.revTotal)}</small>`, profit >= 0 ? 'money pos' : 'money neg') +
+    stat(ICON.gear, 'Processos', S.imp.length ? S.imp.map(k => `<i class="cc">${k}</i>`).join(' ') : 'nenhum', 'Melhorias de processo adotadas nas retrospectivas.') +
+    (S.demo ? stat(ICON.dice, 'Sorteio fixo', `semente ${SEED}`, 'Modo demonstração: o dado sai sempre igual.') : '');
 }
 
 function crewHTML() {
@@ -684,9 +749,9 @@ function crewHTML() {
     const abs = p === S.absent, h = hoursOf(p), l = loadOf(p), over = l > h;
     const hrs = abs ? 'ausente' : has('GPR') ? `${l}h de ${h}h` : `${h}h`;
     return `<div class="mate ${abs ? 'abs' : ''}">
-      <div class="nm"><i class="dot" style="background:${LOOK[p].shirt}"></i>${p}<span class="ld ${has('GPR') && over && !abs ? 'over' : ''}">${hrs}</span></div>
-      <div class="sk">${lvLine(p)}</div>
-      <div class="meter ${meterClass(S.moral[p])}" title="moral ${S.moral[p]}"><i style="width:${S.moral[p]}%"></i></div></div>`;
+      <div class="nm"><i class="dot" style="background:${LOOK[p].shirt}"></i>${p}<span class="ld ${has('GPR') && over && !abs ? 'over' : ''}" title="${has('GPR') ? 'Carga planejada de horas disponíveis' : 'Horas disponíveis no sprint (adote GPR para ver a carga)'}">${ICON.clock}${hrs}</span></div>
+      <div class="sk" title="Nível de 1 a 5 em cada especialidade">${lvLine(p)}</div>
+      <div class="mrow" title="Moral: abaixo de 50 a pessoa rende só 2h">${ICON.heart}<div class="meter ${meterClass(S.moral[p])}"><i style="width:${S.moral[p]}%"></i></div><span>${S.moral[p]}</span></div></div>`;
   }).join('')}</div>`;
 }
 
@@ -710,13 +775,13 @@ function oddsHTML(o) {
 
 function ticketHTML(o) {
   let tags = '';
-  if (o.rw) tags = `<span class="tag bad">${o.eff}h · sem valor</span>`;
+  if (o.rw) tags = `<span class="tag bad" title="Retrabalho ocupa horas e não gera valor">${ICON.clock}${o.eff}h · sem valor</span>`;
   else {
     tags = Object.entries(o.req).map(([ax, r]) => {
-      if (!o.who) return `<span class="tag">${AX_SHORT[ax]} ${r}</span>`;
+      if (!o.who) return `<span class="tag" title="Nível exigido em ${ax}">${ICON.target}${AX_SHORT[ax]} ${r}</span>`;
       const l = S.lv[o.who][ax];
-      return `<span class="tag ${l >= r ? 'ok' : 'warn'}">${AX_SHORT[ax]} ${r}${l >= r ? ' ✓' : ` (tem ${l})`}</span>`;
-    }).join('') + `<span class="tag">${costOf(o)}h</span><span class="tag acc">+${valueOf(o)}</span>`;
+      return `<span class="tag ${l >= r ? 'ok' : 'warn'}" title="Exige ${ax} ${r}; ${o.who} tem ${l}">${ICON.target}${AX_SHORT[ax]} ${r}${l >= r ? ' ✓' : ` (tem ${l})`}</span>`;
+    }).join('') + `<span class="tag" title="Esforço: horas que a pessoa gasta">${ICON.clock}${costOf(o)}h</span><span class="tag acc" title="Se der certo: +${valueOf(o)} de satisfação e ${brl(valueOf(o) * PRICE)} de receita">${ICON.star}+${valueOf(o)} · ${brl(valueOf(o) * PRICE)}</span>`;
     if (o.chg) tags += `<span class="tag warn">mudança ${o.anal ? 'analisada' : 'sem análise'}</span>`;
   }
   const head = `<div class="tk-h"><b>${esc(o.nm)}</b>${tags}${!o.rw && !o.acc ? `<button class="b" data-a="acc" data-x="${o.id}">Aceitar</button>` : ''}</div>`;
@@ -757,7 +822,7 @@ const VIEWS = {
       <li><b>Veja a chance</b> de dar certo e role o dado.</li>
       <li><b>Melhore</b> o processo depois de cada sprint.</li>
     </ol>
-    <p class="hint">O resto o jogo explica na hora. As regras completas ficam no botão Regras.</p>
+    <p class="hint">No topo ficam satisfação, moral, custo e lucro; passe o mouse sobre eles para ver o que significam. O resto o jogo explica na hora, e o guia completo fica no botão Regras.</p>
     ${bar(`<button class="go" data-a="toTeam">Escolher a equipe</button>
     <button class="b ${S.demo ? 'on' : ''}" data-a="demo">${S.demo ? `Sorteio fixo ligado (semente ${SEED})` : 'Sorteio fixo (demonstração)'}</button>`)}`,
 
@@ -768,11 +833,11 @@ const VIEWS = {
     <p class="hint">Clique nos cartões. Mais nível custa mais caro; o orçamento é ${brl(BUDGET)}/h para os 3.</p>
     ${msgHTML()}
     <div class="cands">${CANDS.map(p => { const on = team().includes(p); return `<button class="cand ${on ? 'on' : ''}" data-a="cand" data-x="${p}" aria-pressed="${on}">
-      <span class="nm"><i class="dot" style="background:${LOOK[p].shirt}"></i>${p}<span class="tag">${brl(rateOf(p))}/h</span>${on ? '<span class="tag ok">✓</span>' : ''}</span>
+      <span class="nm"><i class="dot" style="background:${LOOK[p].shirt}"></i>${p}<span class="tag" title="Custo por hora">${ICON.wallet}${brl(rateOf(p))}/h</span>${on ? '<span class="tag ok">✓</span>' : ''}</span>
       ${radarSVG(S.lv[p], null, LOOK[p].shirt)}
       <span class="hint">${CANDIDATES[p].perfil}</span>
-      <span class="lvls">${lvLine(p)}</span></button>`; }).join('')}</div>
-    ${bar(`<span>Equipe <b>${team().length} de 3</b> · <b class="${over ? 'n' : ''}">${brl(r)}</b> de ${brl(BUDGET)}/h</span>
+      ${lvGrid(p)}</button>`; }).join('')}</div>
+    ${bar(`<span>Equipe <b>${team().length} de 3</b> · <b class="${over ? 'n' : ''}">${brl(r)}</b> de ${brl(BUDGET)}/h · cerca de ${brl(r * 3)} por sprint</span>
     <button class="go" data-a="team">Contratar</button>`)}`;
   },
 
@@ -787,6 +852,8 @@ const VIEWS = {
     ${msgHTML()}${notes.join('')}
     ${crewHTML()}
     ${planSummaryHTML()}
+    ${S.n === 1 ? `<div class="tip"><b>Como planejar:</b> clique em <b>Aceitar</b>, escolha quem faz (verde ✓ = tem o nível) e confira a chance de sucesso. Requisito vago? Esclareça. Depois, <b>Iniciar sprint</b>.</div>` : ''}
+    <div class="legendrow">${ICON.target}nível exigido <span>·</span> ${ICON.clock}horas <span>·</span> ${ICON.star}satisfação e receita se der certo <span>·</span> <b>%</b> chance de dar certo</div>
     <div class="tks">${S.tk.map(ticketHTML).join('')}</div>
     ${bar(`<button class="go" data-a="start">Iniciar sprint (${n} ${n === 1 ? 'demanda' : 'demandas'})</button>`)}`;
   },
@@ -820,7 +887,13 @@ const VIEWS = {
     const h = S.hist[S.hist.length - 1];
     return `
     <div class="ph"><span class="eyebrow">Sprint ${S.n} · Resultado</span><h2>Resultado do sprint</h2></div>
-    <div class="kpis"><div><b>${h.gain >= 0 ? '+' : ''}${h.gain}</b><span>satisfação</span></div><div><b>${h.ok}</b><span>sem defeito</span></div><div><b>${h.caught}</b><span>pegos na revisão</span></div><div><b>${h.bug}</b><span>no cliente</span></div></div>
+    <div class="kpis">
+      <div><b>${h.gain >= 0 ? '+' : ''}${h.gain}</b><span>${ICON.star}satisfação</span></div>
+      <div><b>${brl(h.pay)}</b><span>${ICON.coin}receita</span></div>
+      <div><b>${brl(h.real)}</b><span>${ICON.wallet}custo</span></div>
+      <div class="${h.pay - h.real >= 0 ? 'pos' : 'neg'}"><b>${money(h.pay - h.real)}</b><span>${ICON.trend}lucro</span></div>
+    </div>
+    <p class="hint">${h.ok} ${h.ok === 1 ? 'entregue' : 'entregues'} sem defeito · ${h.caught} pego${h.caught === 1 ? '' : 's'} na revisão · ${h.bug} no cliente</p>
     <ul class="log">${S.log.map(logItem).join('')}</ul>
     ${bar(`<button class="go" data-a="diag">Ver diagnóstico</button>`)}`;
   },
@@ -899,11 +972,17 @@ const VIEWS = {
       <li class="${S.sat >= META ? 'ok' : ''}">Satisfação ≥ ${META} (fez ${S.sat})</li>
       <li class="${am >= 40 && !S.burn ? 'ok' : ''}">Moral média ≥ 40 (ficou ${am})</li>
     </ul>
+    <div class="kpis">
+      <div><b>${S.sat}</b><span>${ICON.star}satisfação</span></div>
+      <div><b>${brl(S.revTotal)}</b><span>${ICON.coin}receita</span></div>
+      <div><b>${brl(S.costTotal)}</b><span>${ICON.wallet}custo</span></div>
+      <div class="${S.revTotal - S.costTotal >= 0 ? 'pos' : 'neg'}"><b>${money(S.revTotal - S.costTotal)}</b><span>${ICON.trend}lucro</span></div>
+    </div>
     <div class="box"><b>O que a partida mostrou</b><ul>${lessons.map(l => `<li>${l}</li>`).join('')}</ul></div>
-    <div class="tblw"><table class="dg end"><thead><tr><th>Sprint</th><th>Satisf.</th><th>Ok / revisão / cliente</th><th>GPR</th><th>REQ</th><th>CAP</th><th>Nível</th><th>Custo est. / real</th><th>Melhoria</th></tr></thead><tbody>
-      ${S.hist.map(h => `<tr><td class="c">${h.n}</td><td class="c">${h.gain >= 0 ? '+' : ''}${h.gain}</td><td class="c">${h.ok} / ${h.caught} / ${h.bug}</td><td class="c">${yn(h.ev.GPR)}</td><td class="c">${yn(h.ev.REQ)}</td><td class="c">${yn(h.ev.CAP)}</td><td class="c">${h.g ? 'G' : '—'}</td><td class="c">${h.est !== null ? brl(h.est) : '—'} / ${brl(h.real)}</td><td>${h.imp ? IMP[h.imp].nm : '—'}</td></tr>`).join('')}
+    <div class="tblw"><table class="dg end"><thead><tr><th>Sprint</th><th>Satisf.</th><th>Ok / revisão / cliente</th><th>GPR</th><th>REQ</th><th>CAP</th><th>Nível</th><th>Receita</th><th>Custo</th><th>Lucro</th><th>Melhoria</th></tr></thead><tbody>
+      ${S.hist.map(h => `<tr><td class="c">${h.n}</td><td class="c">${h.gain >= 0 ? '+' : ''}${h.gain}</td><td class="c">${h.ok} / ${h.caught} / ${h.bug}</td><td class="c">${yn(h.ev.GPR)}</td><td class="c">${yn(h.ev.REQ)}</td><td class="c">${yn(h.ev.CAP)}</td><td class="c">${h.g ? 'G' : '—'}</td><td class="c">${brl(h.pay)}</td><td class="c">${brl(h.real)}</td><td class="c ${h.pay - h.real >= 0 ? 'y' : 'n'}">${money(h.pay - h.real)}</td><td>${h.imp ? IMP[h.imp].nm : '—'}</td></tr>`).join('')}
     </tbody></table></div>
-    ${bar(`<button class="go" data-a="again">Jogar de novo</button><span class="hint">Custo total: ${brl(S.costTotal)} (só indicador)</span>`)}`;
+    ${bar(`<button class="go" data-a="again">Jogar de novo</button><span class="hint">Custo e lucro são indicadores: não contam para a vitória.</span>`)}`;
   }
 };
 
@@ -919,6 +998,7 @@ function render() {
     const first = lastPhase === null; lastPhase = S.phase;
     $status.textContent = statusText();
     if (S.phase === 'exec') startAnim();
+    if (S.phase === 'diag' && S.diag && S.diag.g && S.gFirst) celebrate();
     if (!first) phaseScroll();
   }
 }
@@ -964,20 +1044,22 @@ new ResizeObserver(fitCanvas).observe(cv); fitCanvas();
 // Mudar a janela para outra tela troca a densidade de pixels sem mudar o tamanho: refaz o canvas.
 const dprNow = () => Math.min(2, window.devicePixelRatio || 1);
 
+// ---- Primitivas isométricas ----
 // Converte coordenadas do piso (i, j) e altura z para a tela.
 const iso = (i, j, z = 0) => [OX + (i - j) * TW / 2, OY + (i + j) * TH / 2 - z];
-const EDGE = 'rgba(18,26,38,.38)';
-function poly(pts, fill, stroke) {
+const EDGE = 'rgba(18,26,38,.32)';
+function poly(pts, fill, stroke, lw = .8) {
   cx.beginPath(); pts.forEach(([x, y], k) => k ? cx.lineTo(x, y) : cx.moveTo(x, y)); cx.closePath();
   if (fill) { cx.fillStyle = fill; cx.fill(); }
-  if (stroke) { cx.strokeStyle = stroke; cx.lineWidth = .8; cx.stroke(); }
+  if (stroke) { cx.strokeStyle = stroke; cx.lineWidth = lw; cx.stroke(); }
 }
+function line(a, b, color, w = .8) { cx.strokeStyle = color; cx.lineWidth = w; cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke(); }
 function shade(hex, f) {
   const n = parseInt(hex.slice(1), 16);
   const c = v => Math.max(0, Math.min(255, Math.round(v * f)));
   return `rgb(${c(n >> 16)},${c(n >> 8 & 255)},${c(n & 255)})`;
 }
-const tone = hex => ({top:shade(hex, 1.12), left:shade(hex, .93), right:shade(hex, .78)});
+const tone = hex => ({top:shade(hex, 1.12), left:shade(hex, .93), right:shade(hex, .76)});
 // Bloco isométrico: face de cima, face voltada para +j (esquerda) e para +i (direita).
 function box(i, j, w, d, h, c, z0 = 0) {
   const zt = z0 + h;
@@ -994,20 +1076,22 @@ function rrect(x, y, w, h, r, fill, stroke) {
   cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r); cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath();
   if (fill) { cx.fillStyle = fill; cx.fill(); } if (stroke) { cx.strokeStyle = stroke; cx.lineWidth = 1; cx.stroke(); }
 }
-// Desenho sobre as paredes: "a" anda ao longo da parede, "b" desce.
-const U = 0.894427, V = 0.447214;
-function onRightWall(i0, z0, fn) { const [x, y] = iso(i0, 0, z0); cx.save(); cx.transform(U, V, 0, 1, x, y); fn(); cx.restore(); }
-function onLeftWall(j0, z0, fn) { const [x, y] = iso(0, j0, z0); cx.save(); cx.transform(U, -V, 0, 1, x, y); fn(); cx.restore(); }
+// Desenho sobre um plano vertical: "a" anda ao longo do plano, "b" desce. 1 bloco do piso = 31,3 px.
+const U = 0.894427, V = 0.447214, PX = 31.305;
+function onPlaneJ(i0, j0, z0, fn) { const [x, y] = iso(i0, j0, z0); cx.save(); cx.transform(U, V, 0, 1, x, y); fn(); cx.restore(); }   // parede do fundo (j fixo)
+function onPlaneI(i0, j0, z0, fn) { const [x, y] = iso(i0, j0, z0); cx.save(); cx.transform(U, -V, 0, 1, x, y); fn(); cx.restore(); }  // parede da esquerda (i fixo)
+const hash = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
+function floorShadow(i, j, w, d, a = .16) { poly([iso(i - .03, j + .05), iso(i + w + .08, j + .05), iso(i + w + .08, j + d + .14), iso(i - .03, j + d + .14)], `rgba(40,28,18,${a})`); }
 
-// Posições no escritório: 3 mesas (uma por pessoa contratada), mesa de reunião, fila de candidatos e porta.
+// ---- Posições no escritório: 3 mesas, mesa de reunião, fila de candidatos e porta ----
 const DESK = [{i:1.2, j:1.6}, {i:3.8, j:1.6}, {i:6.4, j:1.6}];
-const AT_DESK = s => ({i:DESK[s].i + .85, j:DESK[s].j + 1.35});
+const AT_DESK = s => ({i:DESK[s].i + .85, j:DESK[s].j + 1.2});
 const AT_TABLE = [{i:4.3, j:5.0}, {i:5.3, j:5.0}, {i:6.3, j:5.0}];
 const LINEUP = {Ana:{i:1.6, j:4.3}, Bruno:{i:2.9, j:4.3}, Carla:{i:4.2, j:4.3}, Diego:{i:5.5, j:4.3}, Elis:{i:6.8, j:4.3}};
 const DOOR = {i:.7, j:6.95};
 const AISLE = 4.3;
 const CH = {};
-function resetChars() { CANDS.forEach(p => CH[p] = {i:LINEUP[p].i, j:LINEUP[p].j, path:[], face:'front', walking:false, vis:true}); }
+function resetChars() { CANDS.forEach((p, k) => CH[p] = {i:LINEUP[p].i, j:LINEUP[p].j, path:[], face:'front', walking:false, vis:true, seed:k * 1.7}); }
 resetChars();
 
 function goTo(p, t) {
@@ -1040,13 +1124,42 @@ function step(dt) {
     c.walking = c.path.length > 0;
     if (dist > .001) c.face = (dx + dy) < 0 ? 'back' : 'front';
   });
+  stepParts(dt);
 }
 
-// Animação da execução: cada demanda passa por "fazendo" e termina com o resultado do dado.
+// ---- Partículas: brilho na entrega, fumaça no defeito, confete no nível G ----
+const PARTS = [];
+function burst(i, j, z, colors, n, up = 1) {
+  if (RM) return;
+  const [x, y] = iso(i, j, z);
+  for (let k = 0; k < n; k++) PARTS.push({x, y, vx:(Math.random() - .5) * 70, vy:-(25 + Math.random() * 55) * up, g:110, life:.7 + Math.random() * .7, age:0, c:colors[k % colors.length], s:2 + Math.round(Math.random() * 2)});
+}
+function celebrate() {
+  if (RM) return;
+  const C = ['#2C59CF', '#F6D365', '#7ED69B', '#EF6B73', '#B79CED', '#FFFFFF'];
+  for (let k = 0; k < 90; k++) PARTS.push({x:30 + Math.random() * 500, y:-10 - Math.random() * 60, vx:(Math.random() - .5) * 30, vy:20 + Math.random() * 30, g:25, life:3 + Math.random() * 1.5, age:0, c:C[k % C.length], s:3, spin:Math.random() * 6});
+}
+function stepParts(dt) {
+  for (let k = PARTS.length - 1; k >= 0; k--) {
+    const p = PARTS[k]; p.age += dt;
+    if (p.age > p.life) { PARTS.splice(k, 1); continue; }
+    p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+  }
+}
+function drawParts(t) {
+  PARTS.forEach(p => {
+    cx.globalAlpha = Math.max(0, 1 - p.age / p.life);
+    const w = p.spin !== undefined ? Math.max(1, Math.abs(Math.sin(t * 6 + p.spin)) * p.s) : p.s;
+    R(p.x, p.y, w, p.s, p.c);
+  });
+  cx.globalAlpha = 1;
+}
+
+// ---- Animação da execução: cada demanda passa por "fazendo" e termina com o resultado do dado ----
 let ANIM = null;
 const POPS = [];
 function startAnim() {
-  const base = RM ? .3 : 1.2, gap = RM ? .35 : .9;
+  const base = RM ? .3 : 1.3, gap = RM ? .35 : .9;
   ANIM = {t0:performance.now() / 1000, items:S.out.map((_, k) => ({at:base + k * gap, started:false})), end:base + S.out.length * gap + (RM ? .3 : .9)};
 }
 function popupFor(x) {
@@ -1054,6 +1167,9 @@ function popupFor(x) {
   const text = x.kind === 'rw' ? `−${x.h}h` : x.kind === 'caught' ? `${x.roll} > ${x.sp}% · revisão +${x.d}` : x.kind === 'bug' ? `${x.roll} > ${x.sp}% · ${x.d}` : `${x.roll} ≤ ${x.sp}% · +${x.d}`;
   const color = {ok:'#1E9E58', caught:'#D9822B', bug:'#D93A48', rw:'#7C6BB0'}[x.kind];
   POPS.push({i:c.i, j:c.j, text, color, kind:x.kind, dice:x.kind !== 'rw', t0:performance.now() / 1000});
+  if (x.kind === 'ok') burst(c.i, c.j, 40, ['#7ED69B', '#F6D365', '#FFFFFF'], 16);
+  if (x.kind === 'caught') burst(c.i, c.j, 40, ['#F4A259', '#FFFFFF'], 10);
+  if (x.kind === 'bug') burst(c.i, c.j, 40, ['#EF6B73', '#5A1A20', '#8A94A3'], 18, .6);
 }
 function tickAnim(now) {
   if (!ANIM || S.phase !== 'exec') return;
@@ -1073,158 +1189,360 @@ function skipAnim() {
   ANIM = null; finish();
 }
 
-// ---- Cenário ----
-function drawFloor() {
-  poly([iso(0, ROWS), iso(COLS, ROWS), iso(COLS, ROWS, -12), iso(0, ROWS, -12)], '#8994A4');
-  poly([iso(COLS, 0), iso(COLS, ROWS), iso(COLS, ROWS, -12), iso(COLS, 0, -12)], '#727E8F');
-  for (let i = 0; i < COLS; i++) for (let j = 0; j < ROWS; j++)
-    poly([iso(i, j), iso(i + 1, j), iso(i + 1, j + 1), iso(i, j + 1)], (i + j) % 2 ? '#C3CCD7' : '#CBD3DD');
-  poly([iso(3.9, 4.75), iso(6.9, 4.75), iso(6.9, 7.3), iso(3.9, 7.3)], '#9FB3D4', '#8399BF');
+// ---- Piso ----
+const WOOD = ['#D8BB90', '#D2B386', '#DDC299', '#CFAE80', '#D6B88C'];
+function drawBackdrop() {
+  cx.save(); cx.shadowColor = 'rgba(10,15,30,.38)'; cx.shadowBlur = 28 * DPR; cx.shadowOffsetY = 12 * DPR;
+  poly([iso(-.25, -.25, -12), iso(COLS, -.25, -12), iso(COLS, ROWS, -12), iso(-.25, ROWS, -12)], '#6E5C48');
+  cx.restore();
 }
+function drawFloor() {
+  poly([iso(0, ROWS), iso(COLS, ROWS), iso(COLS, ROWS, -12), iso(0, ROWS, -12)], '#94795B');
+  poly([iso(COLS, 0), iso(COLS, ROWS), iso(COLS, ROWS, -12), iso(COLS, 0, -12)], '#7A6249');
+  // tábuas de madeira em fileiras desencontradas
+  for (let r = 0; r < ROWS * 2; r++) {
+    const jj = r / 2, off = (r % 3) * .5;
+    for (let i = -off; i < COLS; i += 1.5) {
+      const a = Math.max(0, i), b = Math.min(COLS, i + 1.5);
+      if (b <= a) continue;
+      poly([iso(a, jj), iso(b, jj), iso(b, jj + .5), iso(a, jj + .5)], WOOD[Math.floor(hash(r, i * 2 + 7) * WOOD.length)]);
+      if (b < COLS) line(iso(b, jj), iso(b, jj + .5), 'rgba(110,80,50,.35)', .6);
+    }
+    line(iso(0, jj), iso(COLS, jj), 'rgba(110,80,50,.2)', .6);
+  }
+  // sombra suave junto às paredes
+  let g = cx.createLinearGradient(...iso(5, 0), ...iso(5, .7)); g.addColorStop(0, 'rgba(50,35,20,.28)'); g.addColorStop(1, 'rgba(50,35,20,0)');
+  poly([iso(0, 0), iso(COLS, 0), iso(COLS, .7), iso(0, .7)], g);
+  g = cx.createLinearGradient(...iso(0, 4), ...iso(.7, 4)); g.addColorStop(0, 'rgba(50,35,20,.28)'); g.addColorStop(1, 'rgba(50,35,20,0)');
+  poly([iso(0, 0), iso(.7, 0), iso(.7, ROWS), iso(0, ROWS)], g);
+  // luz da janela no piso
+  poly([iso(6.5, .85), iso(9.05, .85), iso(8.55, 3.35), iso(6.0, 3.35)], 'rgba(255,246,215,.3)');
+  // tapete da reunião
+  poly([iso(3.85, 4.7), iso(6.95, 4.7), iso(6.95, 7.35), iso(3.85, 7.35)], '#4E6EA8');
+  poly([iso(3.98, 4.83), iso(6.82, 4.83), iso(6.82, 7.22), iso(3.98, 7.22)], '#6F8FCB');
+  poly([iso(4.2, 5.05), iso(6.6, 5.05), iso(6.6, 7.0), iso(4.2, 7.0)], null, 'rgba(255,255,255,.35)', 1);
+  // capacho da porta
+  poly([iso(.06, 6.45), iso(.8, 6.45), iso(.8, 7.65), iso(.06, 7.65)], '#6B5A49');
+}
+
+// ---- Paredes e o que está pendurado nelas ----
 function drawWalls(t) {
-  box(-.25, -.25, COLS + .25, .25, WH, {top:'#F2F4F7', left:'#DAE1EA', right:'#A7B2C0'});
-  box(-.25, 0, .25, ROWS, WH, {top:'#F2F4F7', left:'#A7B2C0', right:'#C6CFDB'});
-  poly([iso(0, 0), iso(COLS, 0), iso(COLS, 0, 7), iso(0, 0, 7)], '#8C97A6');
-  poly([iso(0, 0), iso(0, ROWS), iso(0, ROWS, 7), iso(0, 0, 7)], '#7D8898');
-  drawWindow(t); drawKanban(); drawPoster(); drawDoor(); drawClock(t);
+  box(-.25, -.25, COLS + .25, .25, WH, {top:'#F6F8FB', left:'#E4EAF1', right:'#A9B4C2'});
+  box(-.25, 0, .25, ROWS, WH, {top:'#F6F8FB', left:'#A9B4C2', right:'#CCD5E1'});
+  // luz vinda do alto
+  let g = cx.createLinearGradient(...iso(5, 0, WH), ...iso(5, 0, 30)); g.addColorStop(0, 'rgba(255,255,255,.25)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  poly([iso(0, 0, WH), iso(COLS, 0, WH), iso(COLS, 0, 30), iso(0, 0, 30)], g);
+  // lambri na parte de baixo, com frisos
+  poly([iso(0, 0, 4), iso(COLS, 0, 4), iso(COLS, 0, 30), iso(0, 0, 30)], '#C8D1DD');
+  poly([iso(0, 0, 4), iso(0, ROWS, 4), iso(0, ROWS, 30), iso(0, 0, 30)], '#B5C0CE');
+  for (let i = .5; i < COLS; i += 1) line(iso(i, 0, 6), iso(i, 0, 28), 'rgba(40,55,75,.12)');
+  for (let j = .5; j < ROWS; j += 1) line(iso(0, j, 6), iso(0, j, 28), 'rgba(40,55,75,.12)');
+  poly([iso(0, 0, 30), iso(COLS, 0, 30), iso(COLS, 0, 33), iso(0, 0, 33)], '#AEB9C8');
+  poly([iso(0, 0, 30), iso(0, ROWS, 30), iso(0, ROWS, 33), iso(0, 0, 33)], '#9EAABA');
+  poly([iso(0, 0), iso(COLS, 0), iso(COLS, 0, 4), iso(0, 0, 4)], '#7F8A99');
+  poly([iso(0, 0), iso(0, ROWS), iso(0, ROWS, 4), iso(0, 0, 4)], '#717C8B');
+  line(iso(0, 0, 0), iso(0, 0, WH), 'rgba(40,55,75,.18)', 1.2);
+  drawWindow(t); drawKanban(); drawWallScreen(); drawClock(t); drawPoster(); drawDoor(); drawShelf();
 }
 function drawWindow(t) {
-  onRightWall(6.7, 98, () => {
-    R(-3, -3, 86, 56, '#E9EEF4');
-    const g = cx.createLinearGradient(0, 0, 0, 50); g.addColorStop(0, '#8EC3EE'); g.addColorStop(1, '#D4EBFA');
+  onPlaneJ(6.7, 0, 100, () => {
+    R(-5, -5, 90, 60, '#F4F7FA'); R(-5, 49, 90, 6, '#E1E7EE');
+    const g = cx.createLinearGradient(0, 0, 0, 50); g.addColorStop(0, '#6FAEE6'); g.addColorStop(1, '#CFE8FA');
     cx.fillStyle = g; cx.fillRect(0, 0, 80, 50);
+    cx.fillStyle = 'rgba(255,240,190,.9)'; cx.beginPath(); cx.arc(64, 11, 6, 0, 7); cx.fill();
+    cx.fillStyle = 'rgba(255,240,190,.25)'; cx.beginPath(); cx.arc(64, 11, 11, 0, 7); cx.fill();
     const off = RM ? 20 : (t * 4) % 110;
-    [[off - 20, 14], [off + 25, 28]].forEach(([x, y]) => { const xx = ((x % 110) + 110) % 110 - 15; cx.fillStyle = 'rgba(255,255,255,.85)'; cx.fillRect(xx, y, 16, 5); cx.fillRect(xx + 4, y - 3, 8, 3); });
-    cx.fillStyle = '#6F8199'; cx.fillRect(0, 36, 80, 14);
-    [[4, 26, 10], [18, 30, 8], [30, 22, 12], [46, 28, 9], [60, 24, 13]].forEach(([x, y, w]) => { cx.fillStyle = '#5A6B83'; cx.fillRect(x, y, w, 50 - y); });
-    R(39, 0, 2, 50, '#E9EEF4'); R(0, 24, 80, 2, '#E9EEF4');
+    [[off - 20, 13], [off + 28, 24], [off + 70, 9]].forEach(([x, y]) => { const xx = ((x % 110) + 110) % 110 - 15; cx.fillStyle = 'rgba(255,255,255,.9)'; cx.fillRect(xx, y, 17, 5); cx.fillRect(xx + 4, y - 3, 9, 3); });
+    [[2, 27, 11, '#5B6E89'], [14, 32, 9, '#4F6280'], [24, 21, 13, '#61759A'], [38, 29, 10, '#55688A'], [49, 24, 12, '#5D7193'], [62, 31, 16, '#4C5E7C']].forEach(([x, y, w, c]) => {
+      cx.fillStyle = c; cx.fillRect(x, y, w, 50 - y);
+      for (let wy = y + 3; wy < 48; wy += 4) for (let wx = x + 2; wx < x + w - 2; wx += 3) if (hash(wx, wy) > .55) { cx.fillStyle = 'rgba(255,228,140,.85)'; cx.fillRect(wx, wy, 1.5, 1.5); }
+    });
+    R(39, 0, 2, 50, '#F4F7FA'); R(0, 24, 80, 2, '#F4F7FA');
+    R(0, 0, 80, 2, 'rgba(0,0,0,.08)');
   });
+  box(6.62, 0, 2.72, .16, 2.5, tone('#EEF2F6'), 44);
+}
+function drawLightBeam(t) {
+  const g = cx.createLinearGradient(...iso(8, 0, 90), ...iso(7.4, 3.2, 0));
+  g.addColorStop(0, 'rgba(255,248,222,.17)'); g.addColorStop(1, 'rgba(255,248,222,0)');
+  poly([iso(6.7, 0, 100), iso(9.25, 0, 100), iso(8.55, 3.35, 0), iso(6.0, 3.35, 0)], g);
+  if (RM) return;
+  for (let k = 0; k < 14; k++) {
+    const u = hash(k, 3), v = (t * .04 + hash(k, 9)) % 1;
+    const [x, y] = iso(6.6 + u * 2.3 - v * .5, v * 3.2, 95 * (1 - v));
+    cx.fillStyle = `rgba(255,255,255,${.5 * Math.sin(v * Math.PI)})`; cx.fillRect(x, y, 1.2, 1.2);
+  }
 }
 function noteColor(o) {
   if (o.rw) return o.status === 'rw' ? '#CDBFF2' : '#B79CED';
   return {todo:'#F6D365', doing:'#7FB2F0', ok:'#7ED69B', caught:'#F4A259', bug:'#EF6B73'}[o.status] || '#F6D365';
 }
 function drawKanban() {
-  onRightWall(.7, 102, () => {
-    R(-3, -3, 134, 68, '#66717F'); R(0, 0, 128, 62, '#FBFCFD');
-    ['A FAZER', 'FAZENDO', 'FEITO'].forEach((c, k) => { txt(c, 4 + k * 42.5, 9, '#4A5565', 7, 700); if (k) R(k * 42.5, 2, 1, 58, '#D5DBE3'); });
+  onPlaneJ(.7, 0, 104, () => {
+    R(-4, -4, 136, 72, '#8D97A4'); R(-3, -3, 134, 70, '#C3CBD5'); R(0, 0, 128, 64, '#FDFEFE');
+    R(0, 0, 128, 11, '#EEF2F7');
+    ['A FAZER', 'FAZENDO', 'FEITO'].forEach((c, k) => { txt(c, 4 + k * 42.7, 8.5, '#3D4757', 6.5, 700); if (k) R(k * 42.7, 0, 1, 64, '#D5DBE3'); });
+    R(12, 64, 104, 3, '#9AA4B1'); R(20, 63, 8, 2, '#2C59CF'); R(32, 63, 8, 2, '#D93A48'); R(44, 63, 8, 2, '#1E9E58');
     if (!['plan', 'event', 'exec', 'result', 'diag', 'retro', 'train', 'end'].includes(S.phase)) return;
     const cnt = [0, 0, 0];
     accepted().forEach(o => {
       const col = o.status === 'todo' ? 0 : o.status === 'doing' ? 1 : 2, k = cnt[col]++;
       if (k > 11) return;
-      const x = 3 + col * 42.5 + (k % 3) * 13, y = 14 + Math.floor(k / 3) * 11;
-      R(x, y, 11, 9, noteColor(o)); R(x, y, 11, 2, 'rgba(0,0,0,.12)');
-      if (o.status === 'bug') { R(x + 4, y + 3, 3, 4, '#5A1A20'); R(x + 3, y + 4, 1, 1, '#5A1A20'); R(x + 7, y + 4, 1, 1, '#5A1A20'); }
-      if (o.status === 'ok') { R(x + 3, y + 5, 2, 1, '#1D6B3C'); R(x + 5, y + 6, 1, 1, '#1D6B3C'); R(x + 6, y + 3, 1, 3, '#1D6B3C'); }
+      const x = 3 + col * 42.7 + (k % 3) * 13.3, y = 15 + Math.floor(k / 3) * 12;
+      R(x + 1, y + 1, 12, 10, 'rgba(0,0,0,.12)'); R(x, y, 12, 10, noteColor(o));
+      R(x + 2, y + 4, 7, 1, 'rgba(0,0,0,.22)'); R(x + 2, y + 6, 5, 1, 'rgba(0,0,0,.22)');
+      R(x + 5, y - 1, 2, 2, '#C0392B');
+      if (o.status === 'bug') { R(x + 8, y + 5, 3, 4, '#5A1A20'); R(x + 7, y + 6, 1, 1, '#5A1A20'); R(x + 11, y + 6, 1, 1, '#5A1A20'); }
+      if (o.status === 'ok') { R(x + 7, y + 7, 2, 1, '#1D6B3C'); R(x + 9, y + 8, 1, 1, '#1D6B3C'); R(x + 10, y + 5, 1, 3, '#1D6B3C'); }
     });
   });
 }
-function drawPoster() {
-  onLeftWall(4.35, 102, () => {
-    R(-2, -2, 92, 74, '#66717F'); R(0, 0, 88, 70, '#FFFFFF');
-    txt('MR-MPS-SW', 5, 10, '#2C59CF', 8, 700);
-    const g = S.gActive, ever = S.gEver;
-    ['G', 'F', 'E', 'D', 'C', 'B', 'A'].forEach((l, k) => {
-      const h = 7 + k * 4.5, x = 5 + k * 11.4, y = 56 - h;
-      const col = k === 0 ? (g ? '#2C59CF' : ever ? '#9DB3EE' : '#D3D9E2') : (k === 1 && ever) ? '#E2E9FB' : '#E3E7ED';
-      R(x, y, 9, h, col);
-      txt(l, x + 4.5, y - 2, k === 0 && g ? '#2C59CF' : '#5B6676', 7, 700, 'center');
-    });
-    txt(g ? 'nível atual: G' : ever ? 'G não mantido' : 'sem nível ainda', 5, 66, '#4A5565', 7, 500);
-  });
-}
-function drawDoor() {
-  onLeftWall(7.75, 74, () => {
-    R(-3, -3, 46, 77, '#6E5A48'); R(0, 0, 40, 74, '#9C7B5E'); R(4, 4, 32, 30, '#A88866'); R(4, 38, 32, 32, '#A88866');
-    R(32, 38, 4, 3, '#E3C46A');
+function drawWallScreen() {
+  onPlaneJ(4.95, 0, 74, () => {
+    R(-3, -3, 40, 28, '#2B313B'); R(0, 0, 34, 22, '#0E1A2C');
+    const started = !(S.phase === 'intro' || S.phase === 'team');
+    txt('SPRINT', 17, 8, '#7FB2F0', 6, 700, 'center');
+    txt(started ? `${S.n}/${SPRINTS}` : '—', 17, 18, '#FFFFFF', 9, 700, 'center');
   });
 }
 function drawClock(t) {
-  onRightWall(5.05, 104, () => {
+  onPlaneJ(5.15, 0, 106, () => {
     cx.fillStyle = '#FFFFFF'; cx.beginPath(); cx.arc(12, 12, 11, 0, 7); cx.fill(); cx.strokeStyle = '#66717F'; cx.lineWidth = 2; cx.stroke();
+    for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; R(12 + Math.sin(a) * 8.5 - .5, 12 - Math.cos(a) * 8.5 - .5, 1, 1, '#8D97A4'); }
     const a = RM ? 1 : t * .5, b = RM ? 3 : t * .04;
     cx.strokeStyle = '#2B313B'; cx.lineWidth = 1.2;
     cx.beginPath(); cx.moveTo(12, 12); cx.lineTo(12 + Math.sin(a) * 8, 12 - Math.cos(a) * 8); cx.stroke();
     cx.beginPath(); cx.moveTo(12, 12); cx.lineTo(12 + Math.sin(b) * 5, 12 - Math.cos(b) * 5); cx.stroke();
   });
 }
+function drawPoster() {
+  onPlaneI(0, 4.35, 102, () => {
+    R(-3, -3, 94, 76, '#8D97A4'); R(0, 0, 88, 70, '#FFFFFF');
+    R(0, 0, 88, 13, '#2C59CF'); txt('MR-MPS-SW', 5, 9.5, '#FFFFFF', 7.5, 700);
+    const g = S.gActive, ever = S.gEver;
+    ['G', 'F', 'E', 'D', 'C', 'B', 'A'].forEach((l, k) => {
+      const h = 6 + k * 4.4, x = 5 + k * 11.4, y = 57 - h;
+      const col = k === 0 ? (g ? '#2C59CF' : ever ? '#8FA9F0' : '#D3D9E2') : (k === 1 && ever) ? '#DCE5FB' : ['#E7EBF0', '#E3E8EE', '#DFE5EC', '#DBE2EA', '#D7DFE8', '#D3DCE6'][k - 1];
+      R(x, y, 9, h, col); R(x, y, 9, 1.5, 'rgba(255,255,255,.6)');
+      txt(l, x + 4.5, y - 2, k === 0 && g ? '#2C59CF' : '#5B6676', 7, 700, 'center');
+    });
+    if (g) { R(4, 58, 11, 1, '#2C59CF'); }
+    txt(g ? 'nível atual: G' : ever ? 'G não mantido' : 'sem nível ainda', 5, 66, '#4A5565', 7, 500);
+  });
+}
+function drawDoor() {
+  onPlaneI(0, 7.75, 78, () => {
+    R(-4, -4, 48, 82, '#5E4B3B'); R(0, 0, 40, 78, '#A07D5C');
+    R(4, 4, 32, 26, '#B9D6EE'); R(4, 4, 32, 3, 'rgba(255,255,255,.55)'); R(19, 4, 2, 26, '#A07D5C');
+    R(4, 34, 32, 40, '#A98663'); R(7, 37, 26, 16, '#B08E6B'); R(7, 56, 26, 15, '#B08E6B');
+    R(31, 40, 5, 2, '#E3C46A'); R(31, 40, 2, 4, '#E3C46A');
+  });
+}
+const BOOKS = ['#C0392B', '#2C59CF', '#1E9E58', '#E0A100', '#7B5CC4', '#E07A2F', '#2A9D8F', '#55606E'];
+function drawShelf() {
+  floorShadow(.02, 4.8, .38, 1.35, .12);
+  box(.02, 4.8, .38, 1.35, 62, tone('#8A6544'));
+  onPlaneI(.4, 6.15, 62, () => {
+    const W = 1.35 * PX;
+    R(2, 2, W - 4, 58, '#5B4330');
+    for (let s = 0; s < 3; s++) {
+      const base = 20 + s * 19;
+      R(1, base, W - 2, 2, '#A07D5C');
+      let x = 4, k = 0;
+      while (x < W - 7) {
+        const w = 3 + Math.floor(hash(s, k) * 3), h = 9 + Math.floor(hash(k, s + 4) * 6);
+        R(x, base - h, w, h, BOOKS[(s * 5 + k) % BOOKS.length]); R(x, base - h, 1, h, 'rgba(255,255,255,.18)');
+        x += w + 1; k++;
+      }
+    }
+  });
+  // planta pequena em cima da estante
+  const [x, y] = iso(.21, 5.45, 62);
+  R(x - 3, y - 6, 6, 6, '#C2673F');
+  [['#3F9A5B', 0, -10, 5], ['#4FB06C', -4, -8, 4], ['#2F7D4A', 4, -8, 4]].forEach(([c, dx, dy, r]) => { cx.fillStyle = c; cx.beginPath(); cx.arc(x + dx, y + dy, r, 0, 7); cx.fill(); });
+}
+
+// ---- Móveis ----
+const MUG = ['#E76F51', '#2A9D8F', '#F4A261'];
+function chairSeat(i, j, col) {
+  const [x, y] = iso(i, j); cx.fillStyle = 'rgba(20,30,45,.2)'; cx.beginPath(); cx.ellipse(x, y, 11, 5.5, 0, 0, 7); cx.fill();
+  box(i - .2, j - .03, .4, .06, 1, tone('#2B313B'));
+  box(i - .03, j - .2, .06, .4, 1, tone('#2B313B'));
+  box(i - .03, j - .03, .06, .06, 6, tone('#3A414D'), 1);
+  box(i - .22, j - .22, .44, .44, 2.5, tone(col), 6);
+}
+function chairBack(i, j, col) { box(i - .2, j + .2, .4, .07, 15, tone(col), 8.5); }
 function drawDesk(s, t) {
   const {i, j} = DESK[s], p = team()[s], c = p ? CH[p] : null;
-  box(i, j, 1.7, .85, 20, tone('#B5824F'));
-  box(i + .55, j + .1, .62, .1, 18, tone('#2B313B'), 20);
-  const sj = j + .2;
+  floorShadow(i, j, 1.7, .85);
+  box(i + .04, j + .06, .08, .74, 17, tone('#6F5440'));
+  box(i + 1.58, j + .06, .08, .74, 17, tone('#6F5440'));
+  box(i + .12, j + .08, 1.46, .05, 12, tone('#86664C'), 5);
+  box(i, j, 1.7, .85, 3, tone('#A8774D'), 17);
   const on = !!c && S.phase === 'exec' && c.vis && !c.walking;
-  poly([iso(i + .6, sj, 23), iso(i + 1.12, sj, 23), iso(i + 1.12, sj, 36), iso(i + .6, sj, 36)], on ? '#163556' : '#3A4A5E');
-  if (on) ['#7FDBCA', '#F6D365', '#C3A6FF', '#9AD1FF'].forEach((col, k) => {
-    const w = .1 + ((Math.sin((RM ? 1 : t) * 5 + k * 1.7 + i) + 1) / 2) * .34, z = 33.5 - k * 3;
-    const a = iso(i + .64, sj, z), b = iso(i + .64 + w, sj, z);
-    cx.strokeStyle = col; cx.lineWidth = 1.3; cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke();
-  });
-  box(i + .5, j + .45, .7, .22, 1.5, tone('#DDE2E8'), 20);
-  box(i + 1.38, j + .3, .13, .13, 5, tone('#F4F6F8'), 20);
-  if (p && S.recycle[p]) { box(i + .12, j + .35, .3, .22, 3, tone('#3B6FD6'), 20); box(i + .12, j + .35, .3, .22, 2, tone('#E9C46A'), 23); }
-  if (p && S.absent === p) { box(i + .15, j + .3, .25, .2, .5, tone('#F6D365'), 20); }
+  // monitor
+  box(i + .76, j + .2, .2, .14, 1, tone('#2B313B'), 20);
+  box(i + .83, j + .22, .06, .05, 5, tone('#3A414D'), 21);
+  box(i + .5, j + .12, .72, .08, 15, tone('#20262F'), 25);
+  const sj = j + .2, scr = [iso(i + .54, sj, 27), iso(i + 1.18, sj, 27), iso(i + 1.18, sj, 38.5), iso(i + .54, sj, 38.5)];
+  if (on) {
+    poly(scr, '#10284A');
+    ['#7FDBCA', '#F6D365', '#C3A6FF', '#9AD1FF', '#7FDBCA'].forEach((col, k) => {
+      const w = .08 + ((Math.sin((RM ? 1 : t) * 4 + k * 1.9 + i) + 1) / 2) * .4, z = 36.6 - k * 2.1, ind = (k % 2) * .06;
+      line(iso(i + .58 + ind, sj, z), iso(i + .58 + ind + w, sj, z), col, 1.2);
+    });
+    const [gx, gy] = iso(i + .86, j + .45, 20), g = cx.createRadialGradient(gx, gy, 0, gx, gy, 28);
+    g.addColorStop(0, 'rgba(120,180,255,.28)'); g.addColorStop(1, 'rgba(120,180,255,0)'); cx.fillStyle = g; cx.fillRect(gx - 28, gy - 16, 56, 32);
+  } else {
+    poly(scr, '#2C3746');
+    poly([iso(i + .62, sj, 38), iso(i + .8, sj, 38), iso(i + .7, sj, 28), iso(i + .6, sj, 28)], 'rgba(255,255,255,.08)');
+  }
+  // teclado, mouse e caneca
+  box(i + .48, j + .5, .66, .2, 1.2, tone('#E3E7EC'), 20);
+  line(iso(i + .52, j + .56, 21.3), iso(i + 1.1, j + .56, 21.3), 'rgba(0,0,0,.18)', .6);
+  line(iso(i + .52, j + .63, 21.3), iso(i + 1.1, j + .63, 21.3), 'rgba(0,0,0,.18)', .6);
+  box(i + 1.24, j + .55, .1, .13, 1, tone('#E3E7EC'), 20);
+  box(i + 1.42, j + .22, .13, .13, 5, tone(MUG[s]), 20);
+  if (on && !RM) for (let k = 0; k < 2; k++) { const f = (t * .7 + k / 2) % 1, [sx, sy] = iso(i + 1.48, j + .28, 27 + f * 10); cx.fillStyle = `rgba(255,255,255,${.45 * (1 - f)})`; cx.beginPath(); cx.arc(sx + Math.sin(f * 6 + k) * 1.5, sy, 1.2 + f * 1.5, 0, 7); cx.fill(); }
+  // um objeto diferente em cada mesa
+  if (s === 0) {
+    box(i + .1, j + .14, .2, .2, 1, tone('#2B313B'), 20); box(i + .18, j + .2, .04, .04, 12, tone('#3A414D'), 21);
+    box(i + .12, j + .15, .22, .16, 4, tone('#F4D35E'), 31);
+    if (S.phase === 'exec') { const [lx, ly] = iso(i + .25, j + .4, 20), g = cx.createRadialGradient(lx, ly, 0, lx, ly, 22); g.addColorStop(0, 'rgba(255,230,140,.35)'); g.addColorStop(1, 'rgba(255,230,140,0)'); cx.fillStyle = g; cx.fillRect(lx - 22, ly - 12, 44, 24); }
+  }
+  if (s === 1) { box(i + .1, j + .2, .28, .36, 1.5, tone('#F7F7F2'), 20); box(i + .14, j + .24, .28, .36, 1.5, tone('#FFF4C2'), 21.5); }
+  if (s === 2) { box(i + .12, j + .18, .16, .16, 4, tone('#C2673F'), 20); const [px, py] = iso(i + .2, j + .26, 24); [['#3F9A5B', 0, -4, 4], ['#4FB06C', -3, -2, 3], ['#2F7D4A', 3, -2, 3]].forEach(([cc, dx, dy, r]) => { cx.fillStyle = cc; cx.beginPath(); cx.arc(px + dx, py + dy, r, 0, 7); cx.fill(); }); }
+  if (p && S.recycle[p]) { box(i + .12, j + .42, .3, .22, 3, tone('#3B6FD6'), 20); box(i + .12, j + .42, .3, .22, 2, tone('#E9C46A'), 23); }
+  if (p && S.absent === p) { const [nx, ny] = iso(i + .9, j + .2, 34); R(nx - 5, ny - 4, 10, 8, '#F6D365'); }
 }
-function drawTable() {
-  box(4.3, 5.6, 2.0, 1.0, 15, tone('#CFA274'));
-  poly([iso(4.6, 5.8, 15.2), iso(5.0, 5.8, 15.2), iso(5.0, 6.1, 15.2), iso(4.6, 6.1, 15.2)], '#FFFFFF');
-  poly([iso(5.4, 5.9, 15.2), iso(5.9, 5.9, 15.2), iso(5.9, 6.3, 15.2), iso(5.4, 6.3, 15.2)], '#FFF4C2');
+function drawTable(t) {
+  floorShadow(4.3, 5.6, 2.0, 1.0, .18);
+  [[4.38, 5.68], [6.12, 5.68], [4.38, 6.42], [6.12, 6.42]].forEach(([a, b]) => box(a, b, .1, .1, 13, tone('#6F5440')));
+  box(4.3, 5.6, 2.0, 1.0, 2.5, tone('#C99A6B'), 13);
+  box(4.55, 5.85, .46, .3, .8, tone('#C9CED6'), 15.5);
+  box(4.55, 6.13, .46, .04, 8, tone('#AEB5C0'), 15.5);
+  poly([iso(5.25, 5.82, 15.6), iso(5.62, 5.82, 15.6), iso(5.62, 6.1, 15.6), iso(5.25, 6.1, 15.6)], '#FFFFFF');
+  poly([iso(5.3, 6.15, 15.7), iso(5.6, 6.15, 15.7), iso(5.6, 6.4, 15.7), iso(5.3, 6.4, 15.7)], '#FFF1A8');
+  box(5.85, 5.8, .12, .12, 4, tone('#FFFFFF'), 15.5); box(6.0, 6.2, .12, .12, 4, tone('#E76F51'), 15.5);
 }
 function drawCounter(t) {
-  box(8.3, .15, 1.5, .8, 22, tone('#8E9AAB'));
-  box(8.45, .25, .45, .4, 16, tone('#2E3440'), 22);
-  box(9.2, .3, .2, .2, 6, tone('#C0663E'), 22);
-  const [px, py] = iso(9.3, .4, 30); cx.fillStyle = '#3F9A5B'; cx.beginPath(); cx.arc(px, py, 5, 0, 7); cx.fill();
+  floorShadow(8.3, .15, 1.5, .8, .12);
+  box(8.3, .15, 1.5, .8, 20, tone('#8E9AAB'));
+  onPlaneJ(8.3, .95, 20, () => { for (let k = 1; k < 3; k++) R(k * 15.6, 2, 1, 16, 'rgba(0,0,0,.18)'); R(12, 8, 2, 4, '#D9DEE5'); R(18, 8, 2, 4, '#D9DEE5'); R(40, 8, 2, 4, '#D9DEE5'); });
+  box(8.28, .13, 1.54, .84, 2, tone('#E4E8ED'), 20);
+  box(8.45, .22, .42, .42, 15, tone('#2E3440'), 22);
+  onPlaneJ(8.45, .64, 37, () => { R(9, 3, 2, 2, '#E74C3C'); R(4, 8, 6, 4, '#11151B'); });
+  box(8.58, .5, .12, .12, 3, tone('#FFFFFF'), 22);
+  box(9.15, .38, .12, .12, 4, tone('#FFFFFF'), 22); box(9.32, .4, .12, .12, 4, tone('#F4A261'), 22);
   if (!RM) for (let k = 0; k < 3; k++) { const f = (t * .6 + k / 3) % 1, [sx, sy] = iso(8.67, .45, 40 + f * 16); cx.fillStyle = `rgba(255,255,255,${.6 * (1 - f)})`; cx.beginPath(); cx.arc(sx + Math.sin(f * 6 + k) * 2, sy, 2 + f * 2, 0, 7); cx.fill(); }
 }
-function drawPlant(i, j) {
-  box(i, j, .42, .42, 11, tone('#C0663E'));
-  const [x, y] = iso(i + .21, j + .21, 11);
-  [['#2F7D4A', 0, -12, 9], ['#3F9A5B', -6, -8, 7], ['#4FB06C', 6, -9, 7], ['#3F9A5B', 0, -20, 6]].forEach(([c, dx, dy, r]) => { cx.fillStyle = c; cx.beginPath(); cx.arc(x + dx, y + dy, r, 0, 7); cx.fill(); });
+function drawCooler() {
+  floorShadow(9.35, 1.25, .4, .4, .14);
+  box(9.35, 1.25, .4, .4, 20, tone('#E8EDF3'));
+  onPlaneJ(9.35, 1.65, 16, () => { R(4, 2, 3, 2, '#2C59CF'); R(8, 2, 3, 2, '#D93A48'); });
+  box(9.39, 1.29, .32, .32, 12, tone('#9BCDF2'), 20);
+  box(9.47, 1.37, .16, .16, 2, tone('#5A9BD0'), 32);
 }
-function drawChar(i, j, L, face, o) {
-  const [x, y0] = iso(i, j), t = o.t;
-  const bob = o.walking && !RM ? Math.abs(Math.sin(t * 10)) * 1.6 : 0, y = y0 - bob;
-  if (o.ring) { cx.strokeStyle = o.ring; cx.lineWidth = 2; cx.beginPath(); cx.ellipse(x, y0, 13, 6.5, 0, 0, 7); cx.stroke(); }
-  cx.fillStyle = 'rgba(20,30,45,.22)'; cx.beginPath(); cx.ellipse(x, y0, 9, 4.2, 0, 0, 7); cx.fill();
-  const ls = o.walking && !RM ? Math.sin(t * 10) * 2 : 0;
-  R(x - 6, y - 13 - Math.max(0, ls), 5, 13, L.pants); R(x + 1, y - 13 - Math.max(0, -ls), 5, 13, shade(L.pants, .85));
-  R(x - 6, y - 2, 5, 2, '#1F2328'); R(x + 1, y - 2, 5, 2, '#1F2328');
-  R(x - 8, y - 31, 16, 19, L.shirt); R(x + 4, y - 31, 4, 19, shade(L.shirt, .8));
-  if (o.typing) { const a = RM ? 0 : Math.sin(t * 16) * 1.2; R(x - 11, y - 29 + a, 4, 9, L.shirt); R(x + 7, y - 29 - a, 4, 9, shade(L.shirt, .8)); }
-  else { R(x - 11, y - 30, 4, 14, L.shirt); R(x + 7, y - 30, 4, 14, shade(L.shirt, .8)); R(x - 11, y - 16, 4, 3, L.skin); R(x + 7, y - 16, 4, 3, shade(L.skin, .9)); }
-  R(x - 7, y - 46, 14, 15, L.skin);
-  if (face === 'back') R(x - 7, y - 47, 14, 13, L.hair);
-  else {
-    R(x - 7, y - 47, 14, 5, L.hair); R(x - 7, y - 44, 2, 7, L.hair); R(x + 5, y - 44, 2, 7, L.hair);
-    R(x - 4, y - 40, 2, 2, '#1B1B1B'); R(x + 2, y - 40, 2, 2, '#1B1B1B');
-    const m = o.mood, mc = '#7A3B2E';
-    if (m >= 60) { R(x - 2, y - 35, 4, 1, mc); R(x - 3, y - 36, 1, 1, mc); R(x + 2, y - 36, 1, 1, mc); }
-    else if (m >= 35) R(x - 2, y - 35, 4, 1, mc);
-    else { R(x - 2, y - 36, 4, 1, mc); R(x - 3, y - 35, 1, 1, mc); R(x + 2, y - 35, 1, 1, mc); }
+function drawPlant(i, j, t) {
+  floorShadow(i, j, .42, .42, .14);
+  box(i, j, .42, .42, 10, tone('#C2673F'));
+  box(i - .03, j - .03, .48, .48, 2.5, tone('#D07A50'), 10);
+  poly([iso(i, j, 12.6), iso(i + .42, j, 12.6), iso(i + .42, j + .42, 12.6), iso(i, j + .42, 12.6)], '#5A3E2B');
+  const [x, y] = iso(i + .21, j + .21, 12), sw = RM ? 0 : Math.sin(t * 1.3 + i) * 1.2;
+  [['#2F7D4A', 0, -12, 9, 0], ['#3F9A5B', -7, -9, 7, .5], ['#4FB06C', 7, -10, 7, .5], ['#3F9A5B', -3, -20, 6, 1], ['#58BC76', 4, -19, 5, 1], ['#2F7D4A', 0, -27, 4, 1.4]].forEach(([c, dx, dy, r, k]) => { cx.fillStyle = c; cx.beginPath(); cx.ellipse(x + dx + sw * k, y + dy, r, r * .8, 0, 0, 7); cx.fill(); });
+}
+
+// ---- Personagens em pixel art ----
+function drawHair(x, hy, L, face) {
+  const H = L.hair, Hd = shade(L.hair, .78), s = L.style;
+  if (face === 'back') {
+    R(x - 7, hy - 1, 14, 13, H); R(x + 4, hy - 1, 3, 13, Hd);
+    if (s === 'ponytail') { R(x - 2, hy + 11, 4, 8, H); R(x - 2, hy + 10, 4, 2, '#D94F70'); }
+    if (s === 'bun') R(x - 3, hy - 5, 6, 5, H);
+    if (s === 'long') { R(x - 8, hy - 1, 16, 19, H); R(x + 4, hy - 1, 4, 19, Hd); }
+    if (s === 'curly') for (let k = 0; k < 6; k++) R(x - 8 + k * 3, hy - 3 + (k % 2), 3, 3, H);
+    return;
   }
-  cx.strokeStyle = 'rgba(18,26,38,.35)'; cx.lineWidth = .8; cx.strokeRect(Math.round(x - 8) + .4, Math.round(y - 31) + .4, 16, 19); cx.strokeRect(Math.round(x - 7) + .4, Math.round(y - 47) + .4, 14, 16);
+  R(x - 7, hy - 1, 14, 4, H); R(x + 4, hy - 1, 3, 4, Hd);
+  if (s === 'short') { R(x - 7, hy + 3, 2, 3, H); R(x + 5, hy + 3, 2, 3, Hd); }
+  if (s === 'ponytail') { R(x - 7, hy + 3, 2, 5, H); R(x + 5, hy + 3, 2, 5, Hd); R(x + 7, hy + 2, 2, 9, Hd); R(x - 4, hy + 3, 5, 1, H); }
+  if (s === 'bun') { R(x - 3, hy - 5, 6, 5, H); R(x - 7, hy + 3, 2, 4, H); R(x + 5, hy + 3, 2, 4, Hd); }
+  if (s === 'long') { R(x - 8, hy + 1, 3, 15, H); R(x + 5, hy + 1, 3, 15, Hd); R(x - 5, hy + 3, 4, 1, H); }
+  if (s === 'curly') { R(x - 8, hy - 2, 16, 4, H); for (let k = 0; k < 6; k++) R(x - 8 + k * 3, hy - 4 + (k % 2), 3, 2, H); R(x - 8, hy + 2, 2, 5, H); R(x + 6, hy + 2, 2, 5, Hd); }
+  if (s === 'gray') { R(x - 7, hy - 1, 14, 2, H); R(x - 7, hy + 1, 2, 6, H); R(x + 5, hy + 1, 2, 6, Hd); }
+}
+function drawSprite(x, y0, L, face, o) {
+  const t = o.t || 0;
+  x = Math.round(x);
+  const breathe = !o.walking && !RM && Math.sin(t * 2.2 + (o.seed || 0)) > .6 ? 1 : 0;
+  const bob = o.walking && !RM ? Math.round(Math.abs(Math.sin(t * 10)) * 1.5) : 0;
+  const y = Math.round(y0) - bob + (o.seated ? 5 : 0);
+  if (o.ring) { cx.strokeStyle = o.ring; cx.lineWidth = 2; cx.beginPath(); cx.ellipse(x, y0, 14, 7, 0, 0, 7); cx.stroke(); }
+  if (!o.seated) { cx.fillStyle = 'rgba(20,30,45,.24)'; cx.beginPath(); cx.ellipse(x, y0, 9, 4.2, 0, 0, 7); cx.fill(); }
+  if (!o.seated) {
+    const ls = o.walking && !RM ? Math.round(Math.sin(t * 10) * 2) : 0;
+    const la = Math.max(0, ls), ra = Math.max(0, -ls);
+    R(x - 6, y - 14 - la, 5, 12, L.pants); R(x + 1, y - 14 - ra, 5, 12, shade(L.pants, .82));
+    R(x - 7, y - 2 - la, 6, 2, '#1F2328'); R(x + 1, y - 2 - ra, 6, 2, '#1F2328'); R(x - 6, y - 2 - la, 2, 1, '#4A515C');
+  }
+  const top = y - 32 + breathe;
+  R(x - 8, top, 16, 18 - breathe, L.shirt); R(x + 4, top, 4, 18 - breathe, shade(L.shirt, .8));
+  R(x - 8, y - 15, 16, 1, shade(L.pants, .7));
+  if (face === 'front') { R(x - 2, top, 4, 2, shade(L.shirt, 1.25)); if (L.tie) R(x - 1, top + 2, 2, 10, '#B03A3A'); }
+  if (o.typing) {
+    const a = RM ? 0 : Math.round(Math.sin(t * 16) * 1.2);
+    R(x - 11, y - 29 + a, 4, 8, L.shirt); R(x + 7, y - 29 - a, 4, 8, shade(L.shirt, .8));
+    R(x - 11, y - 21 + a, 4, 2, L.skin); R(x + 7, y - 21 - a, 4, 2, shade(L.skin, .9));
+  } else {
+    const sw = o.walking && !RM ? Math.round(Math.sin(t * 10) * 2) : 0;
+    R(x - 11, y - 30 + sw, 4, 13, L.shirt); R(x + 7, y - 30 - sw, 4, 13, shade(L.shirt, .8));
+    R(x - 11, y - 17 + sw, 4, 3, L.skin); R(x + 7, y - 17 - sw, 4, 3, shade(L.skin, .9));
+  }
+  const hy = y - 47 + breathe;
+  R(x - 2, hy + 14, 4, 2, shade(L.skin, .85));
+  R(x - 7, hy, 14, 15, L.skin); R(x + 4, hy, 3, 15, shade(L.skin, .9));
+  if (face === 'front') { R(x - 8, hy + 6, 1, 3, L.skin); R(x + 7, hy + 6, 1, 3, shade(L.skin, .9)); }
+  drawHair(x, hy, L, face);
+  if (face === 'front') {
+    const blink = !RM && ((t + (o.seed || 0)) % 4.2) < .13;
+    if (blink) { R(x - 4, hy + 8, 2, 1, '#1B1B1B'); R(x + 2, hy + 8, 2, 1, '#1B1B1B'); }
+    else { R(x - 4, hy + 7, 2, 2, '#1B1B1B'); R(x + 2, hy + 7, 2, 2, '#1B1B1B'); R(x - 4, hy + 7, 1, 1, '#FFFFFF'); R(x + 2, hy + 7, 1, 1, '#FFFFFF'); }
+    if (L.glasses) { cx.strokeStyle = '#1B1B1B'; cx.lineWidth = .8; cx.strokeRect(x - 5.5, hy + 6.5, 4, 3); cx.strokeRect(x + .5, hy + 6.5, 4, 3); R(x - 1, hy + 7, 2, 1, '#1B1B1B'); }
+    R(x - 6, hy + 10, 2, 1, 'rgba(230,110,100,.35)'); R(x + 4, hy + 10, 2, 1, 'rgba(230,110,100,.35)');
+    const m = o.mood ?? 80, mc = '#7A3B2E';
+    if (m >= 60) { R(x - 2, hy + 12, 4, 1, mc); R(x - 3, hy + 11, 1, 1, mc); R(x + 2, hy + 11, 1, 1, mc); }
+    else if (m >= 35) R(x - 2, hy + 12, 4, 1, mc);
+    else { R(x - 2, hy + 11, 4, 1, mc); R(x - 3, hy + 12, 1, 1, mc); R(x + 2, hy + 12, 1, 1, mc); }
+  }
+  cx.strokeStyle = 'rgba(16,22,32,.55)'; cx.lineWidth = .8;
+  cx.strokeRect(x - 8 + .4, top + .4, 16, 18 - breathe); cx.strokeRect(x - 7 + .4, hy + .4, 14, 15);
 }
 function drawPerson(p, t) {
-  const c = CH[p], atWork = S.phase === 'exec' && !c.walking && team().includes(p);
-  const ring = S.phase === 'team' && team().includes(p) ? '#2C59CF' : null;
-  drawChar(c.i, c.j, LOOK[p], c.walking ? c.face : (atWork ? 'back' : 'front'), {t, walking:c.walking, typing:atWork, mood:S.moral[p], ring});
+  const c = CH[p], s = team().indexOf(p);
+  const atDesk = s >= 0 && S.phase === 'exec' && !c.walking && Math.abs(c.i - AT_DESK(s).i) < .02 && Math.abs(c.j - AT_DESK(s).j) < .02;
+  const [x, y] = iso(c.i, c.j);
+  drawSprite(x, y, LOOK[p], c.walking ? c.face : (atDesk ? 'back' : 'front'),
+    {t, walking:c.walking, typing:atDesk, seated:atDesk, mood:S.moral[p], seed:c.seed, ring:S.phase === 'team' && team().includes(p) ? '#2C59CF' : null});
 }
+
+// ---- Etiquetas, balões e números que sobem ----
 function bubble(x, y, text) {
   cx.font = '600 9px "Pixelify Sans", ui-monospace, monospace';
   const w = cx.measureText(text).width + 12, bx = Math.max(4, Math.min(LW - w - 4, x - w / 2));
+  rrect(bx + 1, y - 15, w, 16, 4, 'rgba(0,0,0,.18)');
   rrect(bx, y - 16, w, 16, 4, '#FFFFFF', '#2B313B');
   poly([[x - 4, y], [x + 4, y], [x, y + 6]], '#FFFFFF');
-  cx.strokeStyle = '#2B313B'; cx.beginPath(); cx.moveTo(x - 4, y); cx.lineTo(x, y + 6); cx.lineTo(x + 4, y); cx.stroke();
+  cx.strokeStyle = '#2B313B'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(x - 4, y); cx.lineTo(x, y + 6); cx.lineTo(x + 4, y); cx.stroke();
   txt(text, bx + w / 2, y - 5, '#1B2430', 9, 600, 'center');
 }
 function drawOverlay(t) {
   CANDS.forEach(p => {
     const c = CH[p]; if (!c.vis) return;
-    const [x, y] = iso(c.i, c.j);
+    const s = team().indexOf(p), seated = s >= 0 && S.phase === 'exec' && !c.walking;
+    const [x, yy] = iso(c.i, c.j), y = yy + (seated ? 5 : 0);
     cx.font = '700 8px "Pixelify Sans", ui-monospace, monospace';
     const w = cx.measureText(p).width + 10;
+    rrect(x - w / 2 + .5, y - 61, w, 11, 3, 'rgba(0,0,0,.22)');
     rrect(x - w / 2, y - 62, w, 11, 3, LOOK[p].shirt); txt(p, x, y - 53.5, '#FFFFFF', 8, 700, 'center');
     if (!team().includes(p)) return;
     if (S.phase === 'exec' && S.recycle[p] && !c.walking) bubble(x, y - 66, `estudando ${AX_SHORT[S.recycle[p]]}`);
@@ -1250,27 +1568,40 @@ function drawOverlay(t) {
     cx.font = '700 10px "Pixelify Sans", ui-monospace, monospace';
     const pad = P.dice ? 20 : 12, w = cx.measureText(P.text).width + pad, py = y - 84 - age * 12;
     const bx = Math.max(4, Math.min(LW - w - 4, x - w / 2));
+    rrect(bx + 1, py + 1, w, 15, 4, 'rgba(0,0,0,.25)');
     rrect(bx, py, w, 15, 4, P.color);
     if (P.dice) { R(bx + 4, py + 3, 9, 9, '#FFFFFF'); R(bx + 6, py + 5, 2, 2, P.color); R(bx + 9, py + 8, 2, 2, P.color); }
     txt(P.text, bx + pad - 4 + (w - pad) / 2, py + 11, '#FFFFFF', 10, 700, 'center');
     cx.globalAlpha = 1;
   }
 }
+function drawVignette() {
+  const g = cx.createRadialGradient(LW / 2, LH / 2 + 20, 170, LW / 2, LH / 2 + 20, 380);
+  g.addColorStop(0, 'rgba(8,12,22,0)'); g.addColorStop(1, 'rgba(8,12,22,.2)');
+  cx.fillStyle = g; cx.fillRect(0, 0, LW, LH);
+}
 function draw(now) {
   const t = now / 1000;
   cx.setTransform(DPR * SC, 0, 0, DPR * SC, 0, 0);
   cx.clearRect(0, 0, LW, LH);
-  drawFloor(); drawWalls(t);
+  drawBackdrop(); drawFloor(); drawWalls(t);
   const items = [];
-  DESK.forEach((d, s) => items.push({k:d.i + .85 + d.j + .42, f:() => drawDesk(s, t)}));
-  items.push({k:5.3 + 6.1, f:drawTable});
+  DESK.forEach((d, s) => {
+    const a = AT_DESK(s);
+    items.push({k:d.i + .85 + d.j + .42, f:() => drawDesk(s, t)});
+    items.push({k:a.i + a.j - .02, f:() => chairSeat(a.i, a.j, '#2F3A4A')});
+    items.push({k:a.i + a.j + .02, f:() => chairBack(a.i, a.j, '#2F3A4A')});
+  });
+  items.push({k:5.3 + 6.1, f:() => drawTable(t)});
+  [4.6, 5.3, 6.0].forEach(ci => { items.push({k:ci + 6.9 - .02, f:() => chairSeat(ci, 6.9, '#3F6FB5')}); items.push({k:ci + 6.9 + .02, f:() => chairBack(ci, 6.9, '#3F6FB5')}); });
   items.push({k:9.05 + .55, f:() => drawCounter(t)});
-  items.push({k:9.5 + 6.9, f:() => drawPlant(9.25, 6.75)});
-  items.push({k:.55 + 3.6, f:() => drawPlant(.3, 3.4)});
+  items.push({k:9.55 + 1.45, f:() => drawCooler()});
+  items.push({k:9.5 + 6.9, f:() => drawPlant(9.25, 6.75, t)});
+  items.push({k:.55 + 3.6, f:() => drawPlant(.3, 3.4, t)});
   CANDS.forEach(p => { if (CH[p].vis) items.push({k:CH[p].i + CH[p].j, f:() => drawPerson(p, t)}); });
-  if (S.phase === 'event' && S.evType === 'change') items.push({k:DOOR.i + DOOR.j, f:() => drawChar(DOOR.i, DOOR.j, CLIENT, 'front', {t, mood:40})});
+  if (S.phase === 'event' && S.evType === 'change') items.push({k:DOOR.i + DOOR.j, f:() => { const [x, y] = iso(DOOR.i, DOOR.j); drawSprite(x, y, CLIENT, 'front', {t, mood:40, seed:3}); }});
   items.sort((a, b) => a.k - b.k).forEach(x => x.f());
-  drawOverlay(t);
+  drawLightBeam(t); drawParts(t); drawOverlay(t); drawVignette();
 }
 let last = performance.now();
 function loop(now) {
