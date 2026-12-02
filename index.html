@@ -177,7 +177,6 @@ table.dg{width:100%;border-collapse:collapse;font-size:.88rem}
 .dg th{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .dg small{color:var(--muted)}
 .dg td.c{text-align:center;white-space:nowrap}
-.dg.end{min-width:720px}
 .dg.end th{white-space:nowrap}
 .dg.end td:last-child{min-width:10rem}
 .y{color:var(--ok);font-weight:700}.n{color:var(--bad);font-weight:700}
@@ -646,7 +645,7 @@ const $status = document.getElementById('status');   // aviso curto para leitore
 const PHASE_NAME = {intro:'como jogar', team:'escolha da equipe', plan:'planejamento', event:'evento', exec:'execução', result:'resultado', diag:'diagnóstico', retro:'retrospectiva', train:'capacitação', end:'fim de jogo'};
 function statusText() {
   if (S.phase === 'intro' || S.phase === 'team') return `Sprint Office: ${PHASE_NAME[S.phase]}.`;
-  if (S.phase === 'result') { const h = S.hist[S.hist.length - 1]; return `Sprint ${S.n}: ${h.gain >= 0 ? '+' : ''}${h.gain} de satisfação, ${h.ok} sem defeito, ${h.caught} pegos na revisão, ${h.bug} no cliente.`; }
+  if (S.phase === 'result') { const h = S.hist[S.hist.length - 1]; return `Sprint ${S.n}: ${h.gain >= 0 ? '+' : ''}${h.gain} de satisfação, ${h.ok} sem defeito, ${h.caught} pegos na revisão, ${h.bug} no cliente. Receita ${money(h.pay)}, custo ${money(h.real)}, lucro ${money(h.pay - h.real)}.`; }
   if (S.phase === 'end') return isWin() ? 'Fim de jogo: meta batida.' : 'Fim de jogo: meta não atingida.';
   return `Sprint ${S.n}: ${PHASE_NAME[S.phase]}.`;
 }
@@ -822,7 +821,7 @@ const VIEWS = {
       <li><b>Veja a chance</b> de dar certo e role o dado.</li>
       <li><b>Melhore</b> o processo depois de cada sprint.</li>
     </ol>
-    <p class="hint">No topo ficam satisfação, moral, custo e lucro; passe o mouse sobre eles para ver o que significam. O resto o jogo explica na hora, e o guia completo fica no botão Regras.</p>
+    <p class="hint">No topo ficam satisfação, moral, custo e lucro; passe o mouse sobre eles (ou abra o botão Regras, no celular) para ver o que significam. O resto o jogo explica na hora, e o guia completo fica no botão Regras.</p>
     ${bar(`<button class="go" data-a="toTeam">Escolher a equipe</button>
     <button class="b ${S.demo ? 'on' : ''}" data-a="demo">${S.demo ? `Sorteio fixo ligado (semente ${SEED})` : 'Sorteio fixo (demonstração)'}</button>`)}`,
 
@@ -1069,8 +1068,9 @@ function box(i, j, w, d, h, c, z0 = 0) {
   poly([A(zt), B(zt), C(zt), D(zt)], c.top, EDGE);
 }
 const R = (x, y, w, h, c) => { cx.fillStyle = c; cx.fillRect(Math.round(x), Math.round(y), w, h); };
-function txt(s, x, y, color, size, weight = 500, align = 'left') {
-  cx.fillStyle = color; cx.font = `${weight} ${size}px "Pixelify Sans", ui-monospace, monospace`; cx.textAlign = align; cx.textBaseline = 'alphabetic'; cx.fillText(s, x, y);
+// num = true usa a fonte legível (números); senão, a fonte pixelada dos rótulos.
+function txt(s, x, y, color, size, weight = 500, align = 'left', num = false) {
+  cx.fillStyle = color; cx.font = num ? `${weight} ${size}px "Atkinson Hyperlegible", "Segoe UI", sans-serif` : `${weight} ${size}px "Pixelify Sans", ui-monospace, monospace`; cx.textAlign = align; cx.textBaseline = 'alphabetic'; cx.fillText(s, x, y);
 }
 function rrect(x, y, w, h, r, fill, stroke) {
   cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r); cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath();
@@ -1192,9 +1192,12 @@ function skipAnim() {
 // ---- Piso ----
 const WOOD = ['#D8BB90', '#D2B386', '#DDC299', '#CFAE80', '#D6B88C'];
 function drawBackdrop() {
-  cx.save(); cx.shadowColor = 'rgba(10,15,30,.38)'; cx.shadowBlur = 28 * DPR; cx.shadowOffsetY = 12 * DPR;
+  // sombra suave sob a sala: camadas translúcidas (sem shadowBlur, que pesa a cada quadro)
+  for (let k = 4; k >= 1; k--) {
+    const e = k * .22;
+    poly([iso(-.25 - e, -.25 - e, -14 - k * 3), iso(COLS + e, -.25 - e, -14 - k * 3), iso(COLS + e, ROWS + e, -14 - k * 3), iso(-.25 - e, ROWS + e, -14 - k * 3)], 'rgba(10,15,30,.07)');
+  }
   poly([iso(-.25, -.25, -12), iso(COLS, -.25, -12), iso(COLS, ROWS, -12), iso(-.25, ROWS, -12)], '#6E5C48');
-  cx.restore();
 }
 function drawFloor() {
   poly([iso(0, ROWS), iso(COLS, ROWS), iso(COLS, ROWS, -12), iso(0, ROWS, -12)], '#94795B');
@@ -1302,7 +1305,7 @@ function drawWallScreen() {
     R(-3, -3, 40, 28, '#2B313B'); R(0, 0, 34, 22, '#0E1A2C');
     const started = !(S.phase === 'intro' || S.phase === 'team');
     txt('SPRINT', 17, 8, '#7FB2F0', 6, 700, 'center');
-    txt(started ? `${S.n}/${SPRINTS}` : '—', 17, 18, '#FFFFFF', 9, 700, 'center');
+    txt(started ? `${S.n}/${SPRINTS}` : '—', 17, 18, '#FFFFFF', 10, 700, 'center', true);
   });
 }
 function drawClock(t) {
@@ -1565,13 +1568,13 @@ function drawOverlay(t) {
     if (age > 2) { POPS.splice(k, 1); continue; }
     const [x, y] = iso(P.i, P.j);
     cx.globalAlpha = Math.max(0, 1 - Math.max(0, age - 1.3) / .7);
-    cx.font = '700 10px "Pixelify Sans", ui-monospace, monospace';
+    cx.font = '700 10px "Atkinson Hyperlegible", "Segoe UI", sans-serif';
     const pad = P.dice ? 20 : 12, w = cx.measureText(P.text).width + pad, py = y - 84 - age * 12;
     const bx = Math.max(4, Math.min(LW - w - 4, x - w / 2));
     rrect(bx + 1, py + 1, w, 15, 4, 'rgba(0,0,0,.25)');
     rrect(bx, py, w, 15, 4, P.color);
     if (P.dice) { R(bx + 4, py + 3, 9, 9, '#FFFFFF'); R(bx + 6, py + 5, 2, 2, P.color); R(bx + 9, py + 8, 2, 2, P.color); }
-    txt(P.text, bx + pad - 4 + (w - pad) / 2, py + 11, '#FFFFFF', 10, 700, 'center');
+    txt(P.text, bx + pad - 4 + (w - pad) / 2, py + 11, '#FFFFFF', 10, 700, 'center', true);
     cx.globalAlpha = 1;
   }
 }
@@ -1601,7 +1604,7 @@ function draw(now) {
   CANDS.forEach(p => { if (CH[p].vis) items.push({k:CH[p].i + CH[p].j, f:() => drawPerson(p, t)}); });
   if (S.phase === 'event' && S.evType === 'change') items.push({k:DOOR.i + DOOR.j, f:() => { const [x, y] = iso(DOOR.i, DOOR.j); drawSprite(x, y, CLIENT, 'front', {t, mood:40, seed:3}); }});
   items.sort((a, b) => a.k - b.k).forEach(x => x.f());
-  drawLightBeam(t); drawParts(t); drawOverlay(t); drawVignette();
+  drawLightBeam(t); drawParts(t); drawVignette(); drawOverlay(t);
 }
 let last = performance.now();
 function loop(now) {
